@@ -73,9 +73,10 @@ header symbol_index_mapping_message_t {
     bit<32> prev_close_volume;
     bit<8> price_resolution;
     bit<8> round_lot;
-    bit<16> reserved_2;
-    bit<16> second_reserved_2;
-    bit<16> third_reserved_2;
+    bit<16> mpv;
+    bit<16> unit_of_trade;
+    bit<8> late_close_eligible;
+    bit<8> eth_eligible;
 }
 
 header symbol_clear_message_t {
@@ -126,7 +127,7 @@ header options_status_message_t {
     bit<32> series_index;
     bit<32> series_seq_num;
     bit<8> series_status;
-    bit<8> market_state;
+    bit<8> options_status_market_state;
     bit<8> options_status_halt_condition;
 }
 

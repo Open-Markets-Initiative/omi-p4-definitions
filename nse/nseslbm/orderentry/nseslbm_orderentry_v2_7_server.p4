@@ -1386,7 +1386,7 @@ header gateway_router_response_message_t {
     bit<32> port;
     bit<64> session_key;
     bit<256> cryptographic_key;
-    bit<128> cryptographic_iv_initialization_vector;
+    bit<128> cryptographic_iv;
 }
 
 header box_sign_on_response_message_t {
