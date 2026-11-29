@@ -172,6 +172,55 @@ header message_record_message_t {
     bit<16> inner_message_length;
 }
 
+header broadcast_journal_vct_message_t {
+    bit<16> branch_number;
+    bit<40> broker_number;
+    bit<24> action_code;
+    bit<1> trader_work_station;
+    bit<1> control_work_station;
+    bit<1> tandem;
+    bit<1> journalling_required;
+    bit<12> reserved_112;
+    bit<208> reserved_26;
+    bit<16> broad_cast_message_length;
+    bit<1912> broad_cast_message;
+}
+
+header turnover_vct_messages_body_t {
+    bit<32> token;
+    bit<48> instrument_name;
+    bit<80> symbol;
+    bit<16> series;
+    bit<32> expiry_date;
+    bit<32> strike_price;
+    bit<16> option_type;
+    bit<16> ca_level;
+    bit<16> market_type;
+    bit<1> trader_work_station;
+    bit<1> control_work_station;
+    bit<1> tandem;
+    bit<1> journalling_required;
+    bit<12> reserved_112;
+    bit<16> broad_cast_message_length;
+    bit<1912> broad_cast_message;
+}
+
+header download_reference_price_t {
+    bit<16> reference_price_records;
+}
+
+header download_reference_price_reference_price_record_t {
+    bit<48> reference_price_instrument_name;
+    bit<80> reference_price_symbol;
+    bit<16> reference_price_series;
+    bit<32> reference_price_expiry_date;
+    bit<32> reference_price_strike_price;
+    bit<16> reference_price_option_type;
+    bit<16> reference_price_ca_level;
+    bit<32> reference_price_token;
+    bit<32> reference_price_amount;
+}
+
 header order_confirmation_message_t {
     bit<8> participant_type;
     bit<8> reserved_1;
@@ -967,6 +1016,7 @@ header spread_order_body_ms_spd_leg_info_t {
 
 struct metadata_t {
     bit<1> dispatched;
+    bit<16> download_reference_price_reference_price_record_remaining;
     bit<16> user_order_limit_update_message_instrument_user_remaining;
     bit<16> report_statistics_body_mkt_stats_data_remaining;
     bit<16> enhanced_market_statistics_report_message_enhncd_mkt_stats_data_remaining;
@@ -988,6 +1038,10 @@ struct headers_t {
     update_local_database_trailer_message_t update_local_database_trailer_message;
     update_local_database_data_message_t update_local_database_data_message;
     message_record_message_t message_record_message;
+    broadcast_journal_vct_message_t broadcast_journal_vct_message;
+    turnover_vct_messages_body_t turnover_vct_messages_body;
+    download_reference_price_t download_reference_price;
+    download_reference_price_reference_price_record_t download_reference_price_reference_price_record[MAX_MESSAGES];
     order_confirmation_message_t order_confirmation_message;
     order_modification_confirmation_message_t order_modification_confirmation_message;
     order_response_message_t order_response_message;
@@ -1148,6 +1202,49 @@ parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
     state parse_message_record_message {
         packet.extract(hdr.message_record_message);
         meta.dispatched = 1;
+        transition select(hdr.message_record_message.inner_transaction_code) {
+            16w6501: parse_broadcast_journal_vct_message;
+            16w6511: parse_turnover_vct_messages_body;
+            16w6521: parse_turnover_vct_messages_body;
+            16w6531: parse_turnover_vct_messages_body;
+            16w6571: parse_turnover_vct_messages_body;
+            16w7338: parse_download_reference_price;
+            default: parse_download_record_bytes;
+        }
+    }
+
+    state parse_broadcast_journal_vct_message {
+        packet.extract(hdr.broadcast_journal_vct_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_turnover_vct_messages_body {
+        packet.extract(hdr.turnover_vct_messages_body);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_download_reference_price {
+        packet.extract(hdr.download_reference_price);
+        meta.dispatched = 1;
+        meta.download_reference_price_reference_price_record_remaining = hdr.download_reference_price.reference_price_records;
+        transition select(meta.download_reference_price_reference_price_record_remaining) {
+            16w0: accept;
+            default: parse_download_reference_price_reference_price_record;
+        }
+    }
+
+    state parse_download_reference_price_reference_price_record {
+        packet.extract(hdr.download_reference_price_reference_price_record.next);
+        meta.download_reference_price_reference_price_record_remaining = meta.download_reference_price_reference_price_record_remaining - 1;
+        transition select(meta.download_reference_price_reference_price_record_remaining) {
+            16w0: accept;
+            default: parse_download_reference_price_reference_price_record;
+        }
+    }
+
+    state parse_download_record_bytes {
         transition accept;
     }
 
@@ -1483,6 +1580,10 @@ control NsefoOrderentryServerDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.update_local_database_trailer_message);
         packet.emit(hdr.update_local_database_data_message);
         packet.emit(hdr.message_record_message);
+        packet.emit(hdr.broadcast_journal_vct_message);
+        packet.emit(hdr.turnover_vct_messages_body);
+        packet.emit(hdr.download_reference_price);
+        packet.emit(hdr.download_reference_price_reference_price_record);
         packet.emit(hdr.order_confirmation_message);
         packet.emit(hdr.order_modification_confirmation_message);
         packet.emit(hdr.order_response_message);
