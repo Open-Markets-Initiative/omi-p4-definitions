@@ -659,6 +659,10 @@ header rfq_message_t {
     bit<8> side;
 }
 
+header fragment_wrapper_message_fragment_bytes_t {
+    varbit<2048> fragment_bytes;
+}
+
 struct metadata_t {
     bit<1> dispatched;
     bit<8> new_futures_strategy_definition_message_leg_definition_remaining;
@@ -718,6 +722,7 @@ struct headers_t {
     change_price_level_message_t change_price_level_message[MAX_MESSAGES];
     delete_price_level_message_t delete_price_level_message[MAX_MESSAGES];
     rfq_message_t rfq_message[MAX_MESSAGES];
+    fragment_wrapper_message_fragment_bytes_t fragment_wrapper_message_fragment_bytes;
 }
 
 parser IcefuturesMdfParser(packet_in packet, out headers_t hdr, inout metadata_t meta, inout standard_metadata_t standard_metadata) {
@@ -1010,6 +1015,7 @@ parser IcefuturesMdfParser(packet_in packet, out headers_t hdr, inout metadata_t
     state parse_fragment_wrapper_message {
         packet.extract(hdr.fragment_wrapper_message.next);
         meta.dispatched = 1;
+        packet.extract(hdr.fragment_wrapper_message_fragment_bytes, (bit<32>)hdr.fragment_wrapper_message.last.fragment_length * 8);
         transition parse_packet_header_message;
     }
 
@@ -1221,6 +1227,7 @@ control IcefuturesMdfDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.special_field_message);
         packet.emit(hdr.special_field_message_special_field);
         packet.emit(hdr.fragment_wrapper_message);
+        packet.emit(hdr.fragment_wrapper_message_fragment_bytes);
         packet.emit(hdr.new_options_strategy_definition_message);
         packet.emit(hdr.new_options_strategy_definition_message_strategy_leg_definition);
         packet.emit(hdr.new_options_strategy_definition_message_hedge_definition_header);

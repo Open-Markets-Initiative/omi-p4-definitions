@@ -671,6 +671,10 @@ header user_address_unlock_request_message_t {
     bit<560> reserved_70;
 }
 
+header exchange_portfolio_request_message_t {
+    bit<32> last_update_dt_time;
+}
+
 header client_session_packet_t {
     bit<128> checksum;
 }
@@ -970,6 +974,7 @@ struct headers_t {
     collateral_user_status_change_request_message_t collateral_user_status_change_request_message;
     user_trade_modify_cancel_status_change_request_message_t user_trade_modify_cancel_status_change_request_message;
     user_address_unlock_request_message_t user_address_unlock_request_message;
+    exchange_portfolio_request_message_t exchange_portfolio_request_message;
     client_session_packet_t client_session_packet;
     trimmed_message_t trimmed_message;
     board_lot_in_trimmed_message_t board_lot_in_trimmed_message;
@@ -994,6 +999,7 @@ parser NsefoOrderentryClientParser(packet_in packet, out headers_t hdr, inout me
         meta.dispatched = 1;
         transition select(hdr.client_registration_packet.transaction_code) {
             16w2300: parse_sign_on_request_in_message;
+            16w5584: parse_sign_on_request_in_message;
             16w1600: parse_system_information_in_message;
             16w2400: parse_gateway_router_request_message;
             16w2320: parse_sign_off_request_in_message;
@@ -1007,26 +1013,11 @@ parser NsefoOrderentryClientParser(packet_in packet, out headers_t hdr, inout me
             16w20406: parse_price_modification_message;
             16w5445: parse_trade_inquiry_message;
             16w5440: parse_trade_inquiry_message;
-            16w5441: parse_trade_inquiry_message;
-            16w2223: parse_trade_inquiry_message;
             16w2100: parse_spread_order_entry_message;
             16w2102: parse_spread_order_entry_message;
             16w2104: parse_spread_order_entry_message;
             16w2106: parse_spread_order_entry_message;
             16w2118: parse_spread_order_entry_message;
-            16w2124: parse_spread_order_entry_message;
-            16w2125: parse_spread_order_entry_message;
-            16w2126: parse_spread_order_entry_message;
-            16w2127: parse_spread_order_entry_message;
-            16w2130: parse_spread_order_entry_message;
-            16w2131: parse_spread_order_entry_message;
-            16w2132: parse_spread_order_entry_message;
-            16w2133: parse_spread_order_entry_message;
-            16w2136: parse_spread_order_entry_message;
-            16w2154: parse_spread_order_entry_message;
-            16w2155: parse_spread_order_entry_message;
-            16w2156: parse_spread_order_entry_message;
-            16w9004: parse_spread_order_entry_message;
             16w20408: parse_spread_order_entry_message;
             16w20410: parse_spread_order_entry_message;
             16w20412: parse_spread_order_entry_message;
@@ -1039,10 +1030,12 @@ parser NsefoOrderentryClientParser(packet_in packet, out headers_t hdr, inout me
             16w5716: parse_branch_order_value_limit_update_message;
             16w5730: parse_user_order_value_limit_update_message;
             16w5732: parse_normal_order_limit_update_message;
+            16w5771: parse_normal_order_limit_update_message;
             16w5740: parse_reset_user_password_message;
             16w5744: parse_collateral_user_status_change_request_message;
             16w5738: parse_user_trade_modify_cancel_status_change_request_message;
             16w5427: parse_user_address_unlock_request_message;
+            16w1775: parse_exchange_portfolio_request_message;
             default: accept;
         }
     }
@@ -1219,6 +1212,12 @@ parser NsefoOrderentryClientParser(packet_in packet, out headers_t hdr, inout me
         transition accept;
     }
 
+    state parse_exchange_portfolio_request_message {
+        packet.extract(hdr.exchange_portfolio_request_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
     state parse_client_session_packet {
         packet.extract(hdr.client_session_packet);
         transition select(packet.lookahead<bit<16>>()) {
@@ -1295,6 +1294,7 @@ parser NsefoOrderentryClientParser(packet_in packet, out headers_t hdr, inout me
         packet.extract(hdr.client_full_message);
         transition select(hdr.client_full_message.transaction_code) {
             16w2300: parse_sign_on_request_in_message;
+            16w5584: parse_sign_on_request_in_message;
             16w1600: parse_system_information_in_message;
             16w2400: parse_gateway_router_request_message;
             16w2320: parse_sign_off_request_in_message;
@@ -1308,26 +1308,11 @@ parser NsefoOrderentryClientParser(packet_in packet, out headers_t hdr, inout me
             16w20406: parse_price_modification_message;
             16w5445: parse_trade_inquiry_message;
             16w5440: parse_trade_inquiry_message;
-            16w5441: parse_trade_inquiry_message;
-            16w2223: parse_trade_inquiry_message;
             16w2100: parse_spread_order_entry_message;
             16w2102: parse_spread_order_entry_message;
             16w2104: parse_spread_order_entry_message;
             16w2106: parse_spread_order_entry_message;
             16w2118: parse_spread_order_entry_message;
-            16w2124: parse_spread_order_entry_message;
-            16w2125: parse_spread_order_entry_message;
-            16w2126: parse_spread_order_entry_message;
-            16w2127: parse_spread_order_entry_message;
-            16w2130: parse_spread_order_entry_message;
-            16w2131: parse_spread_order_entry_message;
-            16w2132: parse_spread_order_entry_message;
-            16w2133: parse_spread_order_entry_message;
-            16w2136: parse_spread_order_entry_message;
-            16w2154: parse_spread_order_entry_message;
-            16w2155: parse_spread_order_entry_message;
-            16w2156: parse_spread_order_entry_message;
-            16w9004: parse_spread_order_entry_message;
             16w20408: parse_spread_order_entry_message;
             16w20410: parse_spread_order_entry_message;
             16w20412: parse_spread_order_entry_message;
@@ -1340,10 +1325,12 @@ parser NsefoOrderentryClientParser(packet_in packet, out headers_t hdr, inout me
             16w5716: parse_branch_order_value_limit_update_message;
             16w5730: parse_user_order_value_limit_update_message;
             16w5732: parse_normal_order_limit_update_message;
+            16w5771: parse_normal_order_limit_update_message;
             16w5740: parse_reset_user_password_message;
             16w5744: parse_collateral_user_status_change_request_message;
             16w5738: parse_user_trade_modify_cancel_status_change_request_message;
             16w5427: parse_user_address_unlock_request_message;
+            16w1775: parse_exchange_portfolio_request_message;
             default: accept;
         }
     }
@@ -1405,6 +1392,7 @@ control NsefoOrderentryClientDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.collateral_user_status_change_request_message);
         packet.emit(hdr.user_trade_modify_cancel_status_change_request_message);
         packet.emit(hdr.user_address_unlock_request_message);
+        packet.emit(hdr.exchange_portfolio_request_message);
         packet.emit(hdr.client_session_packet);
         packet.emit(hdr.trimmed_message);
         packet.emit(hdr.board_lot_in_trimmed_message);

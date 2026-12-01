@@ -191,7 +191,7 @@ header order_cancel_message_t {
     bit<16> tracking_number;
     bit<48> timestamp;
     bit<64> order_reference_number;
-    bit<32> canceled_shares;
+    bit<32> cancelled_shares;
 }
 
 header order_delete_message_t {

@@ -183,25 +183,25 @@ header symbol_txt_x_t {
     bit<160> prod_id;
 }
 
-header multi_leg_num_t {
-    bit<8> no_leg;
+header multi_leg_report_num_t {
     bit<8> comb_op;
 }
 
-header multi_leg_num_leg_entry_num_t {
+header multi_leg_report_num_leg_report_num_t {
     bit<32> pseq;
     bit<8> leg_side;
+    bit<32> leg_px;
     bit<16> leg_qty;
 }
 
-header multi_leg_txt_t {
-    bit<8> no_leg;
+header multi_leg_report_txt_t {
     bit<8> comb_op;
 }
 
-header multi_leg_txt_leg_entry_txt_t {
+header multi_leg_report_txt_leg_report_txt_t {
     bit<160> prod_id;
     bit<8> leg_side;
+    bit<32> leg_px;
     bit<16> leg_qty;
 }
 
@@ -242,8 +242,8 @@ header flex_clearing_member_initiate_operation_confirmed_message_t {
 
 struct metadata_t {
     bit<1> dispatched;
-    bit<8> multi_leg_num_leg_entry_num_remaining;
-    bit<8> multi_leg_txt_leg_entry_txt_remaining;
+    bit<8> multi_leg_report_num_leg_report_num_remaining;
+    bit<8> multi_leg_report_txt_leg_report_txt_remaining;
 }
 
 struct headers_t {
@@ -268,10 +268,10 @@ struct headers_t {
     flex_order_status_report_message_t flex_order_status_report_message;
     symbol_num_x_t symbol_num_x;
     symbol_txt_x_t symbol_txt_x;
-    multi_leg_num_t multi_leg_num;
-    multi_leg_num_leg_entry_num_t multi_leg_num_leg_entry_num[MAX_MESSAGES];
-    multi_leg_txt_t multi_leg_txt;
-    multi_leg_txt_leg_entry_txt_t multi_leg_txt_leg_entry_txt[MAX_MESSAGES];
+    multi_leg_report_num_t multi_leg_report_num;
+    multi_leg_report_num_leg_report_num_t multi_leg_report_num_leg_report_num[MAX_MESSAGES];
+    multi_leg_report_txt_t multi_leg_report_txt;
+    multi_leg_report_txt_leg_report_txt_t multi_leg_report_txt_leg_report_txt[MAX_MESSAGES];
     clearing_member_initiate_operation_message_t clearing_member_initiate_operation_message;
     clearing_member_initiate_operation_confirmed_message_t clearing_member_initiate_operation_confirmed_message;
     flex_clearing_member_initiate_operation_message_t flex_clearing_member_initiate_operation_message;
@@ -430,8 +430,8 @@ parser TaifexderivativesClearingmemberParser(packet_in packet, out headers_t hdr
         transition select(hdr.flex_order_status_report_message.msg_type_ext) {
             8w1: parse_symbol_num_x;
             8w2: parse_symbol_txt_x;
-            8w3: parse_multi_leg_num;
-            8w4: parse_multi_leg_txt;
+            8w3: parse_multi_leg_report_num;
+            8w4: parse_multi_leg_report_txt;
             default: accept;
         }
     }
@@ -448,41 +448,41 @@ parser TaifexderivativesClearingmemberParser(packet_in packet, out headers_t hdr
         transition accept;
     }
 
-    state parse_multi_leg_num {
-        packet.extract(hdr.multi_leg_num);
+    state parse_multi_leg_report_num {
+        packet.extract(hdr.multi_leg_report_num);
         meta.dispatched = 1;
-        meta.multi_leg_num_leg_entry_num_remaining = hdr.multi_leg_num.no_leg;
-        transition select(meta.multi_leg_num_leg_entry_num_remaining) {
+        meta.multi_leg_report_num_leg_report_num_remaining = hdr.flex_order_status_report_message.no_leg;
+        transition select(meta.multi_leg_report_num_leg_report_num_remaining) {
             8w0: accept;
-            default: parse_multi_leg_num_leg_entry_num;
+            default: parse_multi_leg_report_num_leg_report_num;
         }
     }
 
-    state parse_multi_leg_num_leg_entry_num {
-        packet.extract(hdr.multi_leg_num_leg_entry_num.next);
-        meta.multi_leg_num_leg_entry_num_remaining = meta.multi_leg_num_leg_entry_num_remaining - 1;
-        transition select(meta.multi_leg_num_leg_entry_num_remaining) {
+    state parse_multi_leg_report_num_leg_report_num {
+        packet.extract(hdr.multi_leg_report_num_leg_report_num.next);
+        meta.multi_leg_report_num_leg_report_num_remaining = meta.multi_leg_report_num_leg_report_num_remaining - 1;
+        transition select(meta.multi_leg_report_num_leg_report_num_remaining) {
             8w0: accept;
-            default: parse_multi_leg_num_leg_entry_num;
+            default: parse_multi_leg_report_num_leg_report_num;
         }
     }
 
-    state parse_multi_leg_txt {
-        packet.extract(hdr.multi_leg_txt);
+    state parse_multi_leg_report_txt {
+        packet.extract(hdr.multi_leg_report_txt);
         meta.dispatched = 1;
-        meta.multi_leg_txt_leg_entry_txt_remaining = hdr.multi_leg_txt.no_leg;
-        transition select(meta.multi_leg_txt_leg_entry_txt_remaining) {
+        meta.multi_leg_report_txt_leg_report_txt_remaining = hdr.flex_order_status_report_message.no_leg;
+        transition select(meta.multi_leg_report_txt_leg_report_txt_remaining) {
             8w0: accept;
-            default: parse_multi_leg_txt_leg_entry_txt;
+            default: parse_multi_leg_report_txt_leg_report_txt;
         }
     }
 
-    state parse_multi_leg_txt_leg_entry_txt {
-        packet.extract(hdr.multi_leg_txt_leg_entry_txt.next);
-        meta.multi_leg_txt_leg_entry_txt_remaining = meta.multi_leg_txt_leg_entry_txt_remaining - 1;
-        transition select(meta.multi_leg_txt_leg_entry_txt_remaining) {
+    state parse_multi_leg_report_txt_leg_report_txt {
+        packet.extract(hdr.multi_leg_report_txt_leg_report_txt.next);
+        meta.multi_leg_report_txt_leg_report_txt_remaining = meta.multi_leg_report_txt_leg_report_txt_remaining - 1;
+        transition select(meta.multi_leg_report_txt_leg_report_txt_remaining) {
             8w0: accept;
-            default: parse_multi_leg_txt_leg_entry_txt;
+            default: parse_multi_leg_report_txt_leg_report_txt;
         }
     }
 
@@ -561,10 +561,10 @@ control TaifexderivativesClearingmemberDeparser(packet_out packet, in headers_t 
         packet.emit(hdr.flex_order_status_report_message);
         packet.emit(hdr.symbol_num_x);
         packet.emit(hdr.symbol_txt_x);
-        packet.emit(hdr.multi_leg_num);
-        packet.emit(hdr.multi_leg_num_leg_entry_num);
-        packet.emit(hdr.multi_leg_txt);
-        packet.emit(hdr.multi_leg_txt_leg_entry_txt);
+        packet.emit(hdr.multi_leg_report_num);
+        packet.emit(hdr.multi_leg_report_num_leg_report_num);
+        packet.emit(hdr.multi_leg_report_txt);
+        packet.emit(hdr.multi_leg_report_txt_leg_report_txt);
         packet.emit(hdr.clearing_member_initiate_operation_message);
         packet.emit(hdr.clearing_member_initiate_operation_confirmed_message);
         packet.emit(hdr.flex_clearing_member_initiate_operation_message);

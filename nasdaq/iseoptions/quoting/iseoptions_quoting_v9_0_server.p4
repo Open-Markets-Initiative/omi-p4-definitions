@@ -713,7 +713,7 @@ parser IseoptionsQuotingServerParser(packet_in packet, out headers_t hdr, inout 
     state parse_quote_block_reply_message {
         packet.extract(hdr.quote_block_reply_message);
         meta.dispatched = 1;
-        meta.quote_block_reply_message_quote_responses_remaining = hdr.quote_block_reply_message.valid_quote_count;
+        meta.quote_block_reply_message_quote_responses_remaining = hdr.quote_block_reply_message.quote_count;
         transition select(meta.quote_block_reply_message_quote_responses_remaining) {
             16w0: accept;
             default: parse_quote_block_reply_message_quote_responses;
@@ -732,7 +732,7 @@ parser IseoptionsQuotingServerParser(packet_in packet, out headers_t hdr, inout 
     state parse_detailed_quote_block_reply_message {
         packet.extract(hdr.detailed_quote_block_reply_message);
         meta.dispatched = 1;
-        meta.detailed_quote_block_reply_message_detailed_quote_responses_remaining = hdr.detailed_quote_block_reply_message.valid_quote_count;
+        meta.detailed_quote_block_reply_message_detailed_quote_responses_remaining = hdr.detailed_quote_block_reply_message.quote_count;
         transition select(meta.detailed_quote_block_reply_message_detailed_quote_responses_remaining) {
             16w0: accept;
             default: parse_detailed_quote_block_reply_message_detailed_quote_responses;

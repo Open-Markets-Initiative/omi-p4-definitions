@@ -67,7 +67,7 @@ header modify_order_message_t {
     bit<32> volume;
     bit<8> side;
     bit<8> order_idgtc_indicator;
-    bit<8> reason_code;
+    bit<8> modify_reason_code;
 }
 
 header delete_order_message_t {
@@ -77,7 +77,7 @@ header delete_order_message_t {
     bit<32> order_id;
     bit<8> side;
     bit<8> order_idgtc_indicator;
-    bit<8> reason_code;
+    bit<8> delete_reason_code;
 }
 
 header execution_message_t {
@@ -88,7 +88,7 @@ header execution_message_t {
     bit<32> price;
     bit<32> volume;
     bit<8> order_idgtc_indicator;
-    bit<8> reason_code;
+    bit<8> execution_reason_code;
     bit<32> trade_id;
 }
 

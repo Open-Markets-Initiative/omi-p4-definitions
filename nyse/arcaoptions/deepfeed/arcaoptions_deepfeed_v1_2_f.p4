@@ -211,10 +211,17 @@ header options_delete_order_message_t {
 }
 
 header options_order_execution_message_t {
+    bit<32> source_time_ns;
     bit<32> series_index;
     bit<32> series_seq_num;
     bit<64> order_id;
+    bit<32> trade_id;
+    bit<32> price;
+    bit<32> volume;
+    bit<8> printable_flag;
     bit<8> reserved_1;
+    bit<8> trade_cond_1;
+    bit<24> reserved_3;
 }
 
 header options_replace_order_message_t {
@@ -231,6 +238,7 @@ header options_replace_order_message_t {
 }
 
 header options_imbalance_message_t {
+    bit<32> source_time;
     bit<32> source_time_ns;
     bit<32> series_index;
     bit<32> series_seq_num;
@@ -251,6 +259,7 @@ header options_imbalance_message_t {
 }
 
 header options_add_order_refresh_message_t {
+    bit<32> source_time;
     bit<32> source_time_ns;
     bit<32> series_index;
     bit<32> series_seq_num;
@@ -264,6 +273,7 @@ header options_add_order_refresh_message_t {
 }
 
 header options_series_rfq_message_t {
+    bit<32> source_time;
     bit<32> source_time_ns;
     bit<32> series_index;
     bit<32> series_seq_num;
@@ -308,6 +318,7 @@ header options_trade_cancel_message_t {
 }
 
 header options_outright_series_summary_message_t {
+    bit<32> source_time;
     bit<32> source_time_ns;
     bit<32> series_index;
     bit<32> high_price;

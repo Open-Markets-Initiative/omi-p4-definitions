@@ -386,7 +386,6 @@ header fragment_wrapper_message_t {
     bit<16> total_length;
     bit<16> fragment_offset;
     bit<16> fragment_length;
-    bit<72> fragment_bytes;
 }
 
 header market_snapshot_order_message_t {
@@ -673,6 +672,10 @@ header old_style_options_trade_and_market_stats_message_t {
     bit<64> vwap;
 }
 
+header fragment_wrapper_message_fragment_bytes_t {
+    varbit<2048> fragment_bytes;
+}
+
 struct metadata_t {
     bit<1> dispatched;
     bit<8> new_futures_strategy_definition_message_leg_definition_remaining;
@@ -733,6 +736,7 @@ struct headers_t {
     option_open_interest_message_t option_open_interest_message[MAX_MESSAGES];
     option_settlement_price_message_t option_settlement_price_message[MAX_MESSAGES];
     old_style_options_trade_and_market_stats_message_t old_style_options_trade_and_market_stats_message[MAX_MESSAGES];
+    fragment_wrapper_message_fragment_bytes_t fragment_wrapper_message_fragment_bytes;
 }
 
 parser IcefuturesMdfParser(packet_in packet, out headers_t hdr, inout metadata_t meta, inout standard_metadata_t standard_metadata) {
@@ -1001,6 +1005,7 @@ parser IcefuturesMdfParser(packet_in packet, out headers_t hdr, inout metadata_t
     state parse_fragment_wrapper_message {
         packet.extract(hdr.fragment_wrapper_message.next);
         meta.dispatched = 1;
+        packet.extract(hdr.fragment_wrapper_message_fragment_bytes, (bit<32>)hdr.fragment_wrapper_message.last.fragment_length * 8);
         transition parse_message;
     }
 
@@ -1213,6 +1218,7 @@ control IcefuturesMdfDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.special_field_message);
         packet.emit(hdr.special_field_message_special_field);
         packet.emit(hdr.fragment_wrapper_message);
+        packet.emit(hdr.fragment_wrapper_message_fragment_bytes);
         packet.emit(hdr.market_snapshot_order_message);
         packet.emit(hdr.add_or_modify_order_message);
         packet.emit(hdr.delete_order_message);

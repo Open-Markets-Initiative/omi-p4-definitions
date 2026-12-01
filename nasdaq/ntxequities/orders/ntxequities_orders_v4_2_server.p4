@@ -101,7 +101,7 @@ header canceled_message_t {
     bit<8> canceled_reason;
 }
 
-header aiq_canceled_message_t {
+header aiq_cancelled_message_t {
     bit<64> timestamp;
     bit<112> order_token;
     bit<32> decrement_shares;
@@ -109,6 +109,7 @@ header aiq_canceled_message_t {
     bit<32> quantity_prevented_from_trading;
     bit<32> execution_price;
     bit<8> liquidity_flag;
+    bit<8> aiq_strategy;
 }
 
 header executed_message_t {
@@ -175,7 +176,7 @@ struct headers_t {
     accepted_message_t accepted_message;
     replaced_message_t replaced_message;
     canceled_message_t canceled_message;
-    aiq_canceled_message_t aiq_canceled_message;
+    aiq_cancelled_message_t aiq_cancelled_message;
     executed_message_t executed_message;
     broken_trade_message_t broken_trade_message;
     rejected_message_t rejected_message;
@@ -226,7 +227,7 @@ parser NtxequitiesOrdersServerParser(packet_in packet, out headers_t hdr, inout 
             8w0x41: parse_accepted_message;
             8w0x55: parse_replaced_message;
             8w0x43: parse_canceled_message;
-            8w0x44: parse_aiq_canceled_message;
+            8w0x44: parse_aiq_cancelled_message;
             8w0x45: parse_executed_message;
             8w0x42: parse_broken_trade_message;
             8w0x4a: parse_rejected_message;
@@ -262,8 +263,8 @@ parser NtxequitiesOrdersServerParser(packet_in packet, out headers_t hdr, inout 
         transition accept;
     }
 
-    state parse_aiq_canceled_message {
-        packet.extract(hdr.aiq_canceled_message);
+    state parse_aiq_cancelled_message {
+        packet.extract(hdr.aiq_cancelled_message);
         meta.dispatched = 1;
         transition accept;
     }
@@ -359,7 +360,7 @@ control NtxequitiesOrdersServerDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.accepted_message);
         packet.emit(hdr.replaced_message);
         packet.emit(hdr.canceled_message);
-        packet.emit(hdr.aiq_canceled_message);
+        packet.emit(hdr.aiq_cancelled_message);
         packet.emit(hdr.executed_message);
         packet.emit(hdr.broken_trade_message);
         packet.emit(hdr.rejected_message);

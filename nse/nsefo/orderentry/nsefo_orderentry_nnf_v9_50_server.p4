@@ -160,6 +160,75 @@ header update_local_database_data_message_t {
     bit<16> inner_message_length;
 }
 
+header security_master_change_message_t {
+    bit<32> token;
+    bit<48> instrument_name;
+    bit<80> symbol;
+    bit<16> series;
+    bit<32> expiry_date;
+    bit<32> strike_price;
+    bit<16> option_type;
+    bit<16> ca_level;
+    bit<16> permitted_to_trade;
+    bit<64> issued_capital;
+    bit<32> warning_quantity;
+    bit<32> freeze_quantity;
+    bit<96> credit_rating;
+}
+
+header security_master_change_message_st_sec_eligibility_per_mkt_t {
+    bit<1> eligibility;
+    bit<7> reserved_17;
+    bit<8> filler;
+    bit<16> status;
+}
+
+header participant_master_change_message_t {
+    bit<96> participant_id;
+    bit<200> participant_name;
+    bit<8> participant_status;
+    bit<32> participant_update_date_time;
+    bit<8> delete_flag;
+}
+
+header security_status_change_message_t {
+    bit<16> number_of_records;
+}
+
+header security_status_change_message_token_and_eligibility_t {
+    bit<32> token;
+}
+
+header instrument_master_change_message_t {
+    bit<16> instrument_id;
+    bit<48> instrument_name;
+    bit<200> instrument_description;
+    bit<32> instrument_update_time;
+    bit<8> delete_flag;
+}
+
+header download_index_t {
+    bit<16> no_of_records;
+}
+
+header download_index_download_index_details_t {
+    bit<120> index_name;
+    bit<32> token;
+    bit<32> last_update_date_time;
+    bit<8> reserved_1;
+}
+
+header download_index_map_t {
+    bit<16> no_of_records;
+}
+
+header download_index_map_bcast_index_map_details_t {
+    bit<208> bcast_name;
+    bit<80> changed_name;
+    bit<8> delete_flag;
+    bit<32> last_update_date_time;
+}
+
 header message_record_message_t {
     bit<16> inner_transaction_code;
     bit<32> inner_log_time;
@@ -186,7 +255,7 @@ header broadcast_journal_vct_message_t {
     bit<1912> broad_cast_message;
 }
 
-header turnover_vct_messages_body_t {
+header market_status_body_t {
     bit<32> token;
     bit<48> instrument_name;
     bit<80> symbol;
@@ -219,6 +288,10 @@ header download_reference_price_reference_price_record_t {
     bit<16> reference_price_ca_level;
     bit<32> reference_price_token;
     bit<32> reference_price_amount;
+}
+
+header download_logon_record_t {
+    bit<32> download_user_id;
 }
 
 header order_confirmation_message_t {
@@ -453,6 +526,130 @@ header order_response_message_t {
     bit<16> second_reserved_2;
     bit<64> last_activity_reference;
     bit<416> reserved_52;
+}
+
+header spread_order_response_message_t {
+    bit<8> participant_type_1;
+    bit<8> filler_1;
+    bit<16> competitor_period_1;
+    bit<16> solicitor_period_1;
+    bit<8> mod_cxl_by_1;
+    bit<8> filler_9;
+    bit<16> reason_code_1;
+    bit<16> start_alpha_1;
+    bit<16> end_alpha_1;
+    bit<32> token_1;
+    bit<48> instrument_name;
+    bit<80> symbol;
+    bit<32> expiry_date;
+    bit<32> strike_price;
+    bit<16> option_type;
+    bit<16> ca_level;
+    bit<40> op_broker_id_1;
+    bit<8> fillerx_1;
+    bit<24> filler_options_1;
+    bit<8> fillery_1;
+    bit<16> order_type_1;
+    bit<64> order_number_1;
+    bit<80> account_number_1;
+    bit<16> book_type_1;
+    bit<16> buy_sell_1;
+    bit<32> disclosed_vol_1;
+    bit<32> disclosed_vol_remaining_1;
+    bit<32> total_vol_remaining_1;
+    bit<32> volume_1;
+    bit<32> volume_filled_today_1;
+    bit<32> price_1;
+    bit<32> trigger_price_1;
+    bit<32> good_till_date_1;
+    bit<32> entry_date_time_1;
+    bit<32> min_fill_aon_1;
+    bit<32> last_modified_1;
+    bit<1> ato;
+    bit<1> market;
+    bit<1> sl;
+    bit<1> mit;
+    bit<1> day;
+    bit<1> gtc;
+    bit<1> ioc;
+    bit<1> aon;
+    bit<1> mf;
+    bit<1> matched_ind;
+    bit<1> traded;
+    bit<1> modified;
+    bit<1> frozen;
+    bit<1> order_pre_open;
+    bit<2> reserved_12;
+    bit<16> branch_id_1;
+    bit<32> trader_id_1;
+    bit<40> broker_id_1;
+    bit<192> c_ord_filler;
+    bit<8> open_close_1;
+    bit<96> settlor_1;
+    bit<16> pro_client_1;
+    bit<16> settlement_period_1;
+    bit<3> reserved_68;
+    bit<1> stpc;
+    bit<2> reserved_34;
+    bit<1> col;
+    bit<1> boc;
+    bit<8> reserved_1;
+    bit<16> filler_116;
+    bit<8> filler_17;
+    bit<8> filler_18;
+    bit<64> nnf_field;
+    bit<64> mkt_replay;
+    bit<80> pan;
+    bit<32> algo_id;
+    bit<16> reserved_2;
+    bit<64> last_activity_reference;
+    bit<416> reserved_52;
+    bit<32> price_diff;
+}
+
+header spread_order_response_message_ms_spd_leg_info_t {
+    bit<32> token_2;
+    bit<48> instrument_name;
+    bit<80> symbol;
+    bit<32> expiry_date;
+    bit<32> strike_price;
+    bit<16> option_type;
+    bit<16> ca_level;
+    bit<40> op_broker_id_2;
+    bit<8> fillerx_2;
+    bit<16> order_type_2;
+    bit<16> buy_sell_2;
+    bit<32> disclosed_vol_2;
+    bit<32> disclosed_vol_remaining_2;
+    bit<32> total_vol_remaining_2;
+    bit<32> volume_2;
+    bit<32> volume_filled_today_2;
+    bit<32> price_2;
+    bit<32> trigger_price_2;
+    bit<32> min_fill_aon_2;
+    bit<1> ato;
+    bit<1> market;
+    bit<1> sl;
+    bit<1> mit;
+    bit<1> day;
+    bit<1> gtc;
+    bit<1> ioc;
+    bit<1> aon;
+    bit<1> mf;
+    bit<1> matched_ind;
+    bit<1> traded;
+    bit<1> modified;
+    bit<1> frozen;
+    bit<1> order_pre_open;
+    bit<2> reserved_12;
+    bit<8> open_close_2;
+    bit<3> reserved_68;
+    bit<1> stpc;
+    bit<2> reserved_34;
+    bit<1> col;
+    bit<1> boc;
+    bit<8> reserved_1;
+    bit<8> filler_y;
 }
 
 header trade_confirmation_message_t {
@@ -761,7 +958,7 @@ header box_sign_on_request_out_message_t {
 
 header contingency_broadcast_message_t {
     bit<16> stream_number;
-    bit<16> status;
+    bit<16> outage_status;
     bit<1600> reserved_200;
 }
 
@@ -1014,9 +1211,78 @@ header spread_order_body_ms_spd_leg_info_t {
     bit<8> filler_y;
 }
 
+header exchange_portfolio_response_message_t {
+    bit<16> no_of_records;
+    bit<8> more_records;
+    bit<8> filler;
+}
+
+header exchange_portfolio_response_message_portfolio_data_t {
+    bit<80> portfolio;
+    bit<32> token;
+    bit<32> last_update_dt_time;
+    bit<8> delete_flag;
+}
+
+header error_response_message_t {
+    bit<112> key_;
+    bit<1024> error_message;
+}
+
+header branch_order_value_limit_update_response_message_t {
+    bit<40> broker_id;
+    bit<200> reserved_25;
+    bit<16> branch_id;
+}
+
+header branch_order_value_limit_update_response_message_branch_limits_t {
+    bit<64> branch_buy_value_limit;
+    bit<64> branch_sell_value_limit;
+    bit<128> reserved_16;
+}
+
+header reset_user_password_response_message_t {
+    bit<32> user_id;
+    bit<112> reserved_14;
+}
+
+header trade_inquiry_message_t {
+    bit<32> token_no;
+    bit<48> instrument_name;
+    bit<80> symbol;
+    bit<32> expiry_date;
+    bit<32> strike_price;
+    bit<16> option_type;
+    bit<16> ca_level;
+    bit<32> fill_number;
+    bit<32> fill_quantity;
+    bit<32> fill_price;
+    bit<8> mkt_type;
+    bit<8> buy_open_close;
+    bit<32> reserved_4;
+    bit<40> buy_broker_id;
+    bit<40> sell_broker_id;
+    bit<32> trader_id;
+    bit<8> requested_by;
+    bit<8> sell_open_close;
+    bit<80> buy_account_number;
+    bit<80> sell_account_number;
+    bit<192> reserved_24;
+    bit<16> reserved_2;
+    bit<16> second_reserved_2;
+    bit<80> buy_pan;
+    bit<80> sell_pan;
+    bit<480> reserved_60;
+}
+
 struct metadata_t {
     bit<1> dispatched;
+    bit<16> security_master_change_message_st_sec_eligibility_per_mkt_remaining;
+    bit<16> security_status_change_message_token_and_eligibility_remaining;
+    bit<16> download_index_download_index_details_remaining;
+    bit<16> download_index_map_bcast_index_map_details_remaining;
     bit<16> download_reference_price_reference_price_record_remaining;
+    bit<16> spread_order_response_message_ms_spd_leg_info_remaining;
     bit<16> user_order_limit_update_message_instrument_user_remaining;
     bit<16> report_statistics_body_mkt_stats_data_remaining;
     bit<16> enhanced_market_statistics_report_message_enhncd_mkt_stats_data_remaining;
@@ -1024,6 +1290,8 @@ struct metadata_t {
     bit<16> sector_index_report_message_index_data_remaining;
     bit<16> spread_report_statistics_body_spd_stats_data_remaining;
     bit<16> spread_order_body_ms_spd_leg_info_remaining;
+    bit<16> exchange_portfolio_response_message_portfolio_data_remaining;
+    bit<16> branch_order_value_limit_update_response_message_branch_limits_remaining;
 }
 
 struct headers_t {
@@ -1037,14 +1305,27 @@ struct headers_t {
     update_local_database_header_message_t update_local_database_header_message;
     update_local_database_trailer_message_t update_local_database_trailer_message;
     update_local_database_data_message_t update_local_database_data_message;
+    security_master_change_message_t security_master_change_message;
+    security_master_change_message_st_sec_eligibility_per_mkt_t security_master_change_message_st_sec_eligibility_per_mkt[MAX_MESSAGES];
+    participant_master_change_message_t participant_master_change_message;
+    security_status_change_message_t security_status_change_message;
+    security_status_change_message_token_and_eligibility_t security_status_change_message_token_and_eligibility[MAX_MESSAGES];
+    instrument_master_change_message_t instrument_master_change_message;
+    download_index_t download_index;
+    download_index_download_index_details_t download_index_download_index_details[MAX_MESSAGES];
+    download_index_map_t download_index_map;
+    download_index_map_bcast_index_map_details_t download_index_map_bcast_index_map_details[MAX_MESSAGES];
     message_record_message_t message_record_message;
     broadcast_journal_vct_message_t broadcast_journal_vct_message;
-    turnover_vct_messages_body_t turnover_vct_messages_body;
+    market_status_body_t market_status_body;
     download_reference_price_t download_reference_price;
     download_reference_price_reference_price_record_t download_reference_price_reference_price_record[MAX_MESSAGES];
+    download_logon_record_t download_logon_record;
     order_confirmation_message_t order_confirmation_message;
     order_modification_confirmation_message_t order_modification_confirmation_message;
     order_response_message_t order_response_message;
+    spread_order_response_message_t spread_order_response_message;
+    spread_order_response_message_ms_spd_leg_info_t spread_order_response_message_ms_spd_leg_info[MAX_MESSAGES];
     trade_confirmation_message_t trade_confirmation_message;
     user_order_limit_update_message_t user_order_limit_update_message;
     user_order_limit_update_message_instrument_user_t user_order_limit_update_message_instrument_user[MAX_MESSAGES];
@@ -1079,6 +1360,13 @@ struct headers_t {
     order_entry_body_t order_entry_body;
     spread_order_body_t spread_order_body;
     spread_order_body_ms_spd_leg_info_t spread_order_body_ms_spd_leg_info[MAX_MESSAGES];
+    exchange_portfolio_response_message_t exchange_portfolio_response_message;
+    exchange_portfolio_response_message_portfolio_data_t exchange_portfolio_response_message_portfolio_data[MAX_MESSAGES];
+    error_response_message_t error_response_message;
+    branch_order_value_limit_update_response_message_t branch_order_value_limit_update_response_message;
+    branch_order_value_limit_update_response_message_branch_limits_t branch_order_value_limit_update_response_message_branch_limits[MAX_MESSAGES];
+    reset_user_password_response_message_t reset_user_password_response_message;
+    trade_inquiry_message_t trade_inquiry_message;
 }
 
 parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout metadata_t meta, inout standard_metadata_t standard_metadata) {
@@ -1086,6 +1374,7 @@ parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
         packet.extract(hdr.message_header);
         transition select(hdr.message_header.transaction_code) {
             16w2301: parse_sign_on_request_out_message;
+            16w5585: parse_sign_on_request_out_message;
             16w2321: parse_sign_off_request_out_message;
             16w1601: parse_system_information_out_message;
             16w7321: parse_system_information_out_message;
@@ -1104,6 +1393,19 @@ parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
             16w2170: parse_order_response_message;
             16w2231: parse_order_response_message;
             16w9002: parse_order_response_message;
+            16w2124: parse_spread_order_response_message;
+            16w2125: parse_spread_order_response_message;
+            16w2126: parse_spread_order_response_message;
+            16w2127: parse_spread_order_response_message;
+            16w2130: parse_spread_order_response_message;
+            16w2131: parse_spread_order_response_message;
+            16w2132: parse_spread_order_response_message;
+            16w2133: parse_spread_order_response_message;
+            16w2136: parse_spread_order_response_message;
+            16w2154: parse_spread_order_response_message;
+            16w2155: parse_spread_order_response_message;
+            16w2156: parse_spread_order_response_message;
+            16w9004: parse_spread_order_response_message;
             16w2222: parse_trade_confirmation_message;
             16w2212: parse_trade_confirmation_message;
             16w2282: parse_trade_confirmation_message;
@@ -1129,9 +1431,17 @@ parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
             16w5739: parse_user_trade_modify_cancel_status_change_response_message;
             16w5428: parse_user_address_unlock_confirm_message;
             16w5483: parse_user_address_unlock_approve_message;
+            16w5484: parse_user_address_unlock_approve_message;
             16w4506: parse_giveup_confirmation_message;
             16w4507: parse_giveup_confirmation_message;
             16w2075: parse_order_cancellation_confirmation_message;
+            16w1776: parse_exchange_portfolio_response_message;
+            16w2302: parse_error_response_message;
+            16w5717: parse_branch_order_value_limit_update_response_message;
+            16w5741: parse_reset_user_password_response_message;
+            16w2322: parse_invalid_message_length_response_message;
+            16w5441: parse_trade_inquiry_message;
+            16w2223: parse_trade_inquiry_message;
             default: accept;
         }
     }
@@ -1191,6 +1501,94 @@ parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
     state parse_update_local_database_data_message {
         packet.extract(hdr.update_local_database_data_message);
         meta.dispatched = 1;
+        transition select(hdr.update_local_database_data_message.inner_transaction_code) {
+            16w7305: parse_security_master_change_message;
+            16w7306: parse_participant_master_change_message;
+            16w7320: parse_security_status_change_message;
+            16w7324: parse_instrument_master_change_message;
+            16w7325: parse_download_index;
+            16w7326: parse_download_index_map;
+            default: parse_local_database_record_bytes;
+        }
+    }
+
+    state parse_security_master_change_message {
+        packet.extract(hdr.security_master_change_message);
+        meta.dispatched = 1;
+        meta.security_master_change_message_st_sec_eligibility_per_mkt_remaining = 16w4;
+        transition parse_security_master_change_message_st_sec_eligibility_per_mkt;
+    }
+
+    state parse_security_master_change_message_st_sec_eligibility_per_mkt {
+        packet.extract(hdr.security_master_change_message_st_sec_eligibility_per_mkt.next);
+        meta.security_master_change_message_st_sec_eligibility_per_mkt_remaining = meta.security_master_change_message_st_sec_eligibility_per_mkt_remaining - 1;
+        transition select(meta.security_master_change_message_st_sec_eligibility_per_mkt_remaining) {
+            16w0: accept;
+            default: parse_security_master_change_message_st_sec_eligibility_per_mkt;
+        }
+    }
+
+    state parse_participant_master_change_message {
+        packet.extract(hdr.participant_master_change_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_security_status_change_message {
+        packet.extract(hdr.security_status_change_message);
+        meta.dispatched = 1;
+        meta.security_status_change_message_token_and_eligibility_remaining = 16w35;
+        transition parse_security_status_change_message_token_and_eligibility;
+    }
+
+    state parse_security_status_change_message_token_and_eligibility {
+        packet.extract(hdr.security_status_change_message_token_and_eligibility.next);
+        meta.security_status_change_message_token_and_eligibility_remaining = meta.security_status_change_message_token_and_eligibility_remaining - 1;
+        transition select(meta.security_status_change_message_token_and_eligibility_remaining) {
+            16w0: accept;
+            default: parse_security_status_change_message_token_and_eligibility;
+        }
+    }
+
+    state parse_instrument_master_change_message {
+        packet.extract(hdr.instrument_master_change_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_download_index {
+        packet.extract(hdr.download_index);
+        meta.dispatched = 1;
+        meta.download_index_download_index_details_remaining = 16w17;
+        transition parse_download_index_download_index_details;
+    }
+
+    state parse_download_index_download_index_details {
+        packet.extract(hdr.download_index_download_index_details.next);
+        meta.download_index_download_index_details_remaining = meta.download_index_download_index_details_remaining - 1;
+        transition select(meta.download_index_download_index_details_remaining) {
+            16w0: accept;
+            default: parse_download_index_download_index_details;
+        }
+    }
+
+    state parse_download_index_map {
+        packet.extract(hdr.download_index_map);
+        meta.dispatched = 1;
+        meta.download_index_map_bcast_index_map_details_remaining = 16w10;
+        transition parse_download_index_map_bcast_index_map_details;
+    }
+
+    state parse_download_index_map_bcast_index_map_details {
+        packet.extract(hdr.download_index_map_bcast_index_map_details.next);
+        meta.download_index_map_bcast_index_map_details_remaining = meta.download_index_map_bcast_index_map_details_remaining - 1;
+        transition select(meta.download_index_map_bcast_index_map_details_remaining) {
+            16w0: accept;
+            default: parse_download_index_map_bcast_index_map_details;
+        }
+    }
+
+    state parse_local_database_record_bytes {
         transition accept;
     }
 
@@ -1204,11 +1602,13 @@ parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
         meta.dispatched = 1;
         transition select(hdr.message_record_message.inner_transaction_code) {
             16w6501: parse_broadcast_journal_vct_message;
-            16w6511: parse_turnover_vct_messages_body;
-            16w6521: parse_turnover_vct_messages_body;
-            16w6531: parse_turnover_vct_messages_body;
-            16w6571: parse_turnover_vct_messages_body;
+            16w6511: parse_market_status_body;
+            16w6521: parse_market_status_body;
+            16w6531: parse_market_status_body;
+            16w6571: parse_market_status_body;
             16w7338: parse_download_reference_price;
+            16w2301: parse_download_logon_record;
+            16w2321: parse_download_logon_record;
             default: parse_download_record_bytes;
         }
     }
@@ -1219,8 +1619,8 @@ parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
         transition accept;
     }
 
-    state parse_turnover_vct_messages_body {
-        packet.extract(hdr.turnover_vct_messages_body);
+    state parse_market_status_body {
+        packet.extract(hdr.market_status_body);
         meta.dispatched = 1;
         transition accept;
     }
@@ -1242,6 +1642,12 @@ parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
             16w0: accept;
             default: parse_download_reference_price_reference_price_record;
         }
+    }
+
+    state parse_download_logon_record {
+        packet.extract(hdr.download_logon_record);
+        meta.dispatched = 1;
+        transition accept;
     }
 
     state parse_download_record_bytes {
@@ -1269,6 +1675,22 @@ parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
         packet.extract(hdr.order_response_message);
         meta.dispatched = 1;
         transition accept;
+    }
+
+    state parse_spread_order_response_message {
+        packet.extract(hdr.spread_order_response_message);
+        meta.dispatched = 1;
+        meta.spread_order_response_message_ms_spd_leg_info_remaining = 16w2;
+        transition parse_spread_order_response_message_ms_spd_leg_info;
+    }
+
+    state parse_spread_order_response_message_ms_spd_leg_info {
+        packet.extract(hdr.spread_order_response_message_ms_spd_leg_info.next);
+        meta.spread_order_response_message_ms_spd_leg_info_remaining = meta.spread_order_response_message_ms_spd_leg_info_remaining - 1;
+        transition select(meta.spread_order_response_message_ms_spd_leg_info_remaining) {
+            16w0: accept;
+            default: parse_spread_order_response_message_ms_spd_leg_info;
+        }
     }
 
     state parse_trade_confirmation_message {
@@ -1539,6 +1961,61 @@ parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
         }
     }
 
+    state parse_exchange_portfolio_response_message {
+        packet.extract(hdr.exchange_portfolio_response_message);
+        meta.dispatched = 1;
+        meta.exchange_portfolio_response_message_portfolio_data_remaining = 16w15;
+        transition parse_exchange_portfolio_response_message_portfolio_data;
+    }
+
+    state parse_exchange_portfolio_response_message_portfolio_data {
+        packet.extract(hdr.exchange_portfolio_response_message_portfolio_data.next);
+        meta.exchange_portfolio_response_message_portfolio_data_remaining = meta.exchange_portfolio_response_message_portfolio_data_remaining - 1;
+        transition select(meta.exchange_portfolio_response_message_portfolio_data_remaining) {
+            16w0: accept;
+            default: parse_exchange_portfolio_response_message_portfolio_data;
+        }
+    }
+
+    state parse_error_response_message {
+        packet.extract(hdr.error_response_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_branch_order_value_limit_update_response_message {
+        packet.extract(hdr.branch_order_value_limit_update_response_message);
+        meta.dispatched = 1;
+        meta.branch_order_value_limit_update_response_message_branch_limits_remaining = 16w2;
+        transition parse_branch_order_value_limit_update_response_message_branch_limits;
+    }
+
+    state parse_branch_order_value_limit_update_response_message_branch_limits {
+        packet.extract(hdr.branch_order_value_limit_update_response_message_branch_limits.next);
+        meta.branch_order_value_limit_update_response_message_branch_limits_remaining = meta.branch_order_value_limit_update_response_message_branch_limits_remaining - 1;
+        transition select(meta.branch_order_value_limit_update_response_message_branch_limits_remaining) {
+            16w0: accept;
+            default: parse_branch_order_value_limit_update_response_message_branch_limits;
+        }
+    }
+
+    state parse_reset_user_password_response_message {
+        packet.extract(hdr.reset_user_password_response_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_invalid_message_length_response_message {
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_trade_inquiry_message {
+        packet.extract(hdr.trade_inquiry_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
 }
 
 control NsefoOrderentryServerVerifyChecksum(inout headers_t hdr, inout metadata_t meta) {
@@ -1579,14 +2056,27 @@ control NsefoOrderentryServerDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.update_local_database_header_message);
         packet.emit(hdr.update_local_database_trailer_message);
         packet.emit(hdr.update_local_database_data_message);
+        packet.emit(hdr.security_master_change_message);
+        packet.emit(hdr.security_master_change_message_st_sec_eligibility_per_mkt);
+        packet.emit(hdr.participant_master_change_message);
+        packet.emit(hdr.security_status_change_message);
+        packet.emit(hdr.security_status_change_message_token_and_eligibility);
+        packet.emit(hdr.instrument_master_change_message);
+        packet.emit(hdr.download_index);
+        packet.emit(hdr.download_index_download_index_details);
+        packet.emit(hdr.download_index_map);
+        packet.emit(hdr.download_index_map_bcast_index_map_details);
         packet.emit(hdr.message_record_message);
         packet.emit(hdr.broadcast_journal_vct_message);
-        packet.emit(hdr.turnover_vct_messages_body);
+        packet.emit(hdr.market_status_body);
         packet.emit(hdr.download_reference_price);
         packet.emit(hdr.download_reference_price_reference_price_record);
+        packet.emit(hdr.download_logon_record);
         packet.emit(hdr.order_confirmation_message);
         packet.emit(hdr.order_modification_confirmation_message);
         packet.emit(hdr.order_response_message);
+        packet.emit(hdr.spread_order_response_message);
+        packet.emit(hdr.spread_order_response_message_ms_spd_leg_info);
         packet.emit(hdr.trade_confirmation_message);
         packet.emit(hdr.user_order_limit_update_message);
         packet.emit(hdr.user_order_limit_update_message_instrument_user);
@@ -1621,6 +2111,13 @@ control NsefoOrderentryServerDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.order_entry_body);
         packet.emit(hdr.spread_order_body);
         packet.emit(hdr.spread_order_body_ms_spd_leg_info);
+        packet.emit(hdr.exchange_portfolio_response_message);
+        packet.emit(hdr.exchange_portfolio_response_message_portfolio_data);
+        packet.emit(hdr.error_response_message);
+        packet.emit(hdr.branch_order_value_limit_update_response_message);
+        packet.emit(hdr.branch_order_value_limit_update_response_message_branch_limits);
+        packet.emit(hdr.reset_user_password_response_message);
+        packet.emit(hdr.trade_inquiry_message);
     }
 }
 
