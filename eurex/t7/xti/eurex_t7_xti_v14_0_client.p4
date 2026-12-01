@@ -358,7 +358,7 @@ header modify_order_request_t {
     bit<160> fix_cl_ord_id;
     bit<8> executing_trader_qualifier;
     bit<8> party_id_investment_decision_maker_qualifier;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
     bit<64> party_id_investment_decision_maker;
     bit<8> order_attribute_liquidity_provision;
     bit<8> trading_capacity;
@@ -410,7 +410,7 @@ header modify_order_short_request_t {
     bit<8> time_in_force;
     bit<8> mid_point_type;
     bit<16> check_sum_correction;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header modify_order_single_request_t {
@@ -613,7 +613,7 @@ header new_order_short_request_t {
     bit<8> time_in_force;
     bit<8> mid_point_type;
     bit<16> check_sum_correction;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header new_order_single_request_t {
@@ -750,7 +750,7 @@ header pre_trade_risk_limits_definition_request_t {
     bit<8> party_detail_status;
     bit<24> risk_limit_group;
     bit<40> party_detail_executing_unit;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header pre_trade_risk_limits_definition_request_risk_limit_amount_grp_comp_t {

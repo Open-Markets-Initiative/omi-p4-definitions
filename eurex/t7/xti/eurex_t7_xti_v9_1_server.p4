@@ -135,7 +135,7 @@ header delete_all_order_quote_event_broadcast_t {
     bit<32> market_segment_id;
     bit<8> mass_action_reason;
     bit<8> exec_inst;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header delete_all_order_response_t {
@@ -154,7 +154,7 @@ header delete_all_order_response_t {
     bit<16> no_not_affected_orders;
     bit<16> no_affected_orders;
     bit<16> no_affected_order_requests;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header delete_all_order_response_not_affected_orders_grp_comp_t {
@@ -253,7 +253,7 @@ header delete_order_broadcast_t {
     bit<160> fix_cl_ord_id;
     bit<40> party_entering_firm;
     bit<48> party_entering_trader;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header delete_order_nr_response_t {
@@ -366,7 +366,7 @@ header extended_deletion_report_t {
     bit<48> party_executing_trader;
     bit<160> fix_cl_ord_id;
     bit<8> triggered;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header forced_logout_notification_t {
@@ -514,7 +514,7 @@ header logon_response_t {
     bit<8> trad_ses_mode;
     bit<240> default_cstm_appl_ver_id;
     bit<40> default_cstm_appl_ver_sub_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header logout_response_t {
@@ -715,7 +715,7 @@ header order_exec_notification_t {
     bit<8> crossed_indicator;
     bit<160> fix_cl_ord_id;
     bit<8> no_fills;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header order_exec_notification_fills_grp_comp_t {
@@ -1152,7 +1152,7 @@ header specialist_delete_all_order_broadcast_t {
     bit<16> no_not_affected_orders;
     bit<8> party_id_entering_firm;
     bit<8> mass_action_reason;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header specialist_delete_all_order_broadcast_affected_ord_grp_comp_t {
@@ -1420,7 +1420,7 @@ header tes_delete_broadcast_t {
     bit<8> trd_rpt_status;
     bit<8> message_event_source;
     bit<160> trade_report_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header tes_execution_broadcast_t {
@@ -1443,7 +1443,7 @@ header tes_execution_broadcast_t {
     bit<8> side;
     bit<8> trd_rpt_status;
     bit<8> message_event_source;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header tes_response_t {
@@ -1951,7 +1951,7 @@ header xetra_en_light_open_negotiation_requester_notification_t {
     bit<48> party_entering_trader;
     bit<160> firm_negotiation_id;
     bit<1056> free_text_5;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header xetra_en_light_open_negotiation_requester_notification_xetra_en_light_target_parties_comp_t {

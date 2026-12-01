@@ -47,7 +47,7 @@ header add_complex_instrument_request_t {
     bit<8> product_complex;
     bit<8> no_legs;
     bit<160> compliance_text;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header add_complex_instrument_request_instrmt_leg_grp_comp_t {
@@ -174,7 +174,7 @@ header delete_order_complex_request_t {
     bit<8> party_id_investment_decision_maker_qualifier;
     bit<8> executing_trader_qualifier;
     bit<160> fix_cl_ord_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header delete_order_single_request_t {
@@ -448,7 +448,7 @@ header modify_order_complex_request_t {
     bit<96> free_text_3;
     bit<160> fix_cl_ord_id;
     bit<8> no_legs;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header modify_order_complex_request_leg_ord_grp_comp_t {
@@ -582,7 +582,7 @@ header modify_tes_trade_request_t {
     bit<8> no_legs;
     bit<160> trade_report_text;
     bit<160> trade_report_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header modify_tes_trade_request_side_alloc_grp_comp_t {

@@ -95,7 +95,7 @@ header delete_order_single_request_t {
     bit<8> party_id_investment_decision_maker_qualifier;
     bit<8> executing_trader_qualifier;
     bit<160> fix_cl_ord_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header enter_best_quote_request_t {
@@ -339,7 +339,7 @@ header new_order_single_request_t {
     bit<96> free_text_2;
     bit<128> free_text_4;
     bit<160> fix_cl_ord_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header new_order_single_short_request_t {

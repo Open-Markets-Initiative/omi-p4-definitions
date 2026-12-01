@@ -1378,7 +1378,7 @@ header new_order_single_request_t {
     bit<96> free_text_3;
     bit<160> fix_cl_ord_id;
     bit<160> party_end_client_identification;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header new_order_single_short_request_t {
@@ -1546,7 +1546,7 @@ header srqs_enter_quote_request_t {
     bit<16> party_id_location_id;
     bit<160> compliance_text;
     bit<40> party_id_take_up_trading_firm;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header srqs_hit_quote_request_t {
@@ -1778,7 +1778,7 @@ header tes_compression_run_status_request_t {
     bit<32> market_segment_id;
     bit<8> compression_action;
     bit<8> trade_publish_indicator;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header unsubscribe_request_t {

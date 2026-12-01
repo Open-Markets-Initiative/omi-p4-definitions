@@ -47,7 +47,7 @@ header add_complex_instrument_request_t {
     bit<8> product_complex;
     bit<8> no_legs;
     bit<160> compliance_text;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header add_complex_instrument_request_instrmt_leg_grp_comp_t {
@@ -691,7 +691,7 @@ header modify_basket_trade_request_t {
     bit<8> no_basket_side_alloc;
     bit<160> basket_trade_report_text;
     bit<160> trade_report_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header modify_basket_trade_request_basket_root_party_grp_comp_t {
@@ -813,7 +813,7 @@ header modify_order_complex_short_request_t {
     bit<8> order_origination;
     bit<8> party_id_investment_decision_maker_qualifier;
     bit<8> executing_trader_qualifier;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header modify_order_single_request_t {
@@ -913,7 +913,7 @@ header modify_tes_trade_request_t {
     bit<8> no_legs;
     bit<160> trade_report_text;
     bit<160> trade_report_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header modify_tes_trade_request_side_alloc_grp_comp_t {
@@ -1009,7 +1009,7 @@ header new_order_complex_short_request_t {
     bit<8> order_origination;
     bit<8> party_id_investment_decision_maker_qualifier;
     bit<8> executing_trader_qualifier;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header new_order_single_request_t {
@@ -1210,7 +1210,7 @@ header srqs_enter_quote_request_t {
     bit<16> party_id_location_id;
     bit<160> compliance_text;
     bit<40> party_id_take_up_trading_firm;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header srqs_hit_quote_request_t {
@@ -1252,7 +1252,7 @@ header srqs_hit_quote_request_t {
     bit<16> party_id_location_id;
     bit<160> compliance_text;
     bit<40> party_id_take_up_trading_firm;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header srqs_inquire_smart_respondent_request_t {
@@ -1420,7 +1420,7 @@ header tes_compression_run_status_request_t {
     bit<32> market_segment_id;
     bit<8> compression_action;
     bit<8> trade_publish_indicator;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header unsubscribe_request_t {

@@ -47,7 +47,7 @@ header add_complex_instrument_request_t {
     bit<8> product_complex;
     bit<8> no_legs;
     bit<160> compliance_text;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header add_complex_instrument_request_instrmt_leg_grp_comp_t {
@@ -150,7 +150,7 @@ header approve_basket_trade_request_t {
     bit<160> basket_trade_report_text;
     bit<160> trade_report_id;
     bit<160> basket_side_trade_report_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header approve_basket_trade_request_basket_side_alloc_ext_grp_comp_t {
@@ -293,7 +293,7 @@ header delete_clip_request_t {
     bit<32> market_segment_id;
     bit<8> executing_trader_qualifier;
     bit<8> party_id_investment_decision_maker_qualifier;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
     bit<32> cross_request_id;
     bit<32> pad4;
 }
@@ -682,7 +682,7 @@ header modify_basket_trade_request_t {
     bit<8> no_basket_side_alloc;
     bit<160> basket_trade_report_text;
     bit<160> trade_report_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header modify_basket_trade_request_basket_root_party_grp_comp_t {
@@ -804,7 +804,7 @@ header modify_order_complex_short_request_t {
     bit<8> order_origination;
     bit<8> party_id_investment_decision_maker_qualifier;
     bit<8> executing_trader_qualifier;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header modify_order_single_request_t {
@@ -1007,7 +1007,7 @@ header new_order_complex_short_request_t {
     bit<8> order_origination;
     bit<8> party_id_investment_decision_maker_qualifier;
     bit<8> executing_trader_qualifier;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header new_order_single_request_t {
@@ -1236,7 +1236,7 @@ header srqs_hit_quote_request_t {
     bit<16> party_id_location_id;
     bit<160> compliance_text;
     bit<40> party_id_take_up_trading_firm;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header srqs_inquire_smart_respondent_request_t {
@@ -1280,7 +1280,7 @@ header srqs_open_negotiation_request_t {
     bit<48> party_executing_trader;
     bit<1056> free_text_5;
     bit<160> quote_req_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header srqs_open_negotiation_request_quot_req_legs_grp_comp_t {

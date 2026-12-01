@@ -146,7 +146,7 @@ header delete_all_order_broadcast_t {
     bit<8> mass_action_reason;
     bit<8> exec_inst;
     bit<8> side;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header delete_all_order_broadcast_not_affected_orders_grp_comp_t {
@@ -185,7 +185,7 @@ header delete_all_order_quote_event_broadcast_t {
     bit<32> market_segment_id;
     bit<8> mass_action_reason;
     bit<8> exec_inst;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header delete_all_order_response_t {
@@ -503,7 +503,7 @@ header logon_response_t {
     bit<8> trad_ses_mode;
     bit<240> default_cstm_appl_ver_id;
     bit<40> default_cstm_appl_ver_sub_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header logout_response_t {
@@ -797,7 +797,7 @@ header order_exec_report_broadcast_t {
     bit<8> no_legs;
     bit<8> triggered;
     bit<8> crossed_indicator;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header order_exec_report_broadcast_leg_ord_grp_comp_t {
@@ -1550,7 +1550,7 @@ header tes_approve_broadcast_t {
     bit<240> underlying_security_desc;
     bit<24> underlying_currency;
     bit<240> underlying_issuer;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header tes_approve_broadcast_trd_instrmnt_leg_grp_comp_t {

@@ -276,7 +276,7 @@ header basket_roll_request_t {
     bit<8> no_old_basket_instrmt_match_sides;
     bit<8> no_new_basket_instrmt_match_sides;
     bit<160> trade_report_id;
-    bit<16> pad2v2;
+    bit<16> pad2v4;
     bit<64> basket_trd_match_id;
     bit<32> basket_exec_id;
     bit<160> trade_report_id_2;
@@ -487,7 +487,7 @@ header enter_basket_trade_request_t {
     bit<8> basket_anonymity;
     bit<160> basket_trade_report_text;
     bit<160> trade_report_id;
-    bit<16> pad2v2;
+    bit<16> pad2v4;
 }
 
 header enter_basket_trade_request_basket_root_party_grp_comp_t {
@@ -1026,7 +1026,7 @@ header modify_order_short_request_t {
     bit<8> time_in_force;
     bit<8> pad1v1;
     bit<16> check_sum_correction;
-    bit<16> pad2v2;
+    bit<16> pad2v4;
 }
 
 header modify_tes_trade_request_t {
@@ -1163,7 +1163,7 @@ header new_order_short_request_t {
     bit<8> time_in_force;
     bit<8> pad1v1;
     bit<16> check_sum_correction;
-    bit<16> pad2v2;
+    bit<16> pad2v4;
 }
 
 header ping_request_t {
@@ -1301,7 +1301,7 @@ header srqs_enter_quote_request_t {
     bit<16> party_id_location_id;
     bit<160> compliance_text;
     bit<40> party_id_take_up_trading_firm;
-    bit<16> pad2v2;
+    bit<16> pad2v4;
 }
 
 header srqs_hit_quote_request_t {

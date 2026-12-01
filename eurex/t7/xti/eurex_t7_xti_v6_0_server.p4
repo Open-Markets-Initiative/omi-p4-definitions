@@ -60,7 +60,7 @@ header best_quote_execution_report_t {
     bit<32> reserved_size;
     bit<8> quote_event_type;
     bit<8> quote_event_side;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header best_quote_response_t {
@@ -176,7 +176,7 @@ header delete_all_order_quote_event_broadcast_t {
     bit<32> market_segment_id;
     bit<8> mass_action_reason;
     bit<8> exec_inst;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header delete_all_order_response_t {
@@ -285,7 +285,7 @@ header delete_order_broadcast_t {
     bit<8> exec_type;
     bit<8> side;
     bit<160> fix_cl_ord_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header delete_order_nr_response_t {
@@ -521,7 +521,7 @@ header logon_response_t {
     bit<8> trad_ses_mode;
     bit<240> default_cstm_appl_ver_id;
     bit<40> default_cstm_appl_ver_sub_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header logout_response_t {
@@ -989,7 +989,7 @@ header rfq_broadcast_t {
     bit<32> order_qty;
     bit<8> side;
     bit<40> party_executing_firm;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header rfq_response_t {

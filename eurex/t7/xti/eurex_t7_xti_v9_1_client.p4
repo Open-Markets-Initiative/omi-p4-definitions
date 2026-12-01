@@ -440,7 +440,7 @@ header new_order_single_request_t {
     bit<96> free_text_2;
     bit<128> free_text_4;
     bit<160> fix_cl_ord_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header new_order_single_short_request_t {

@@ -134,7 +134,7 @@ header delete_all_order_quote_event_broadcast_t {
     bit<32> market_segment_id;
     bit<8> mass_action_reason;
     bit<8> exec_inst;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header delete_all_order_response_t {
@@ -153,7 +153,7 @@ header delete_all_order_response_t {
     bit<16> no_not_affected_orders;
     bit<16> no_affected_orders;
     bit<16> no_affected_order_requests;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header delete_all_order_response_not_affected_orders_grp_comp_t {
@@ -252,7 +252,7 @@ header delete_order_broadcast_t {
     bit<160> fix_cl_ord_id;
     bit<40> party_entering_firm;
     bit<48> party_entering_trader;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header delete_order_nr_response_t {
@@ -1312,7 +1312,7 @@ header specialist_delete_all_order_broadcast_t {
     bit<16> no_not_affected_orders;
     bit<8> party_id_entering_firm;
     bit<8> mass_action_reason;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header specialist_delete_all_order_broadcast_affected_ord_grp_comp_t {
@@ -1595,7 +1595,7 @@ header tes_delete_broadcast_t {
     bit<8> trd_rpt_status;
     bit<8> message_event_source;
     bit<160> trade_report_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header tes_execution_broadcast_t {
@@ -1618,7 +1618,7 @@ header tes_execution_broadcast_t {
     bit<8> side;
     bit<8> trd_rpt_status;
     bit<8> message_event_source;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header tes_response_t {
@@ -1996,7 +1996,7 @@ header xetra_en_light_deal_status_notification_t {
     bit<32> trade_id;
     bit<8> message_event_source;
     bit<8> trd_rpt_status;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header xetra_en_light_delete_all_quote_notification_t {
@@ -2252,7 +2252,7 @@ header xetra_en_light_quote_notification_t {
     bit<96> free_text_1;
     bit<96> free_text_2;
     bit<128> free_text_4;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header xetra_en_light_quote_requester_notification_t {

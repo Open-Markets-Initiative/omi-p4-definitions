@@ -47,7 +47,7 @@ header add_complex_instrument_request_t {
     bit<8> product_complex;
     bit<8> no_legs;
     bit<160> compliance_text;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header add_complex_instrument_request_instrmt_leg_grp_comp_t {
@@ -1224,7 +1224,7 @@ header srqs_enter_quote_request_t {
     bit<16> party_id_location_id;
     bit<160> compliance_text;
     bit<40> party_id_take_up_trading_firm;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header srqs_hit_quote_request_t {
@@ -1264,7 +1264,7 @@ header srqs_hit_quote_request_t {
     bit<16> party_id_location_id;
     bit<160> compliance_text;
     bit<40> party_id_take_up_trading_firm;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header srqs_hit_quote_request_srqs_hit_quote_grp_comp_t {
@@ -1320,7 +1320,7 @@ header srqs_open_negotiation_request_t {
     bit<1056> free_text_5;
     bit<160> quote_req_id;
     bit<1056> party_order_origination_trader;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header srqs_open_negotiation_request_quot_req_legs_grp_comp_t {
@@ -1445,7 +1445,7 @@ header tes_compression_run_status_request_t {
     bit<32> market_segment_id;
     bit<8> compression_action;
     bit<8> trade_publish_indicator;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header unsubscribe_request_t {

@@ -357,7 +357,7 @@ header clip_execution_notification_t {
     bit<8> exec_type;
     bit<8> match_type;
     bit<8> no_fills;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header clip_execution_notification_fills_grp_comp_t {
@@ -485,7 +485,7 @@ header delete_all_order_quote_event_broadcast_t {
     bit<32> market_segment_id;
     bit<8> mass_action_reason;
     bit<8> exec_inst;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header delete_all_order_response_t {
@@ -618,7 +618,7 @@ header delete_order_nr_response_t {
     bit<16> exec_restatement_reason;
     bit<8> product_complex;
     bit<8> transaction_delay_indicator;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header delete_order_response_t {
@@ -645,7 +645,7 @@ header delete_order_response_t {
     bit<16> exec_restatement_reason;
     bit<8> product_complex;
     bit<8> transaction_delay_indicator;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header forced_logout_notification_t {
@@ -788,7 +788,7 @@ header logon_response_t {
     bit<8> trad_ses_mode;
     bit<240> default_cstm_appl_ver_id;
     bit<40> default_cstm_appl_ver_sub_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header logout_response_t {
@@ -1076,7 +1076,7 @@ header order_exec_report_broadcast_t {
     bit<8> no_legs;
     bit<8> triggered;
     bit<8> crossed_indicator;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header order_exec_report_broadcast_leg_ord_grp_comp_t {
@@ -1251,7 +1251,7 @@ header quote_activation_notification_t {
     bit<8> mass_action_type;
     bit<8> mass_action_sub_type;
     bit<8> mass_action_reason;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header quote_activation_notification_not_affected_securities_grp_comp_t {
@@ -1532,7 +1532,7 @@ header srqs_inquire_smart_respondent_response_t {
     bit<32> pad4;
     bit<32> market_segment_id;
     bit<16> no_party_details;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header srqs_inquire_smart_respondent_response_smart_party_detail_grp_comp_t {
@@ -1691,7 +1691,7 @@ header srqs_open_negotiation_notification_t {
     bit<48> target_party_executing_trader;
     bit<160> firm_negotiation_id;
     bit<1056> free_text_5;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header srqs_open_negotiation_notification_quot_req_legs_grp_comp_t {
@@ -1794,7 +1794,7 @@ header srqs_quote_notification_t {
     bit<32> negotiation_id;
     bit<8> quoting_status;
     bit<8> trading_capacity;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
     bit<32> party_id_executing_trader;
     bit<40> party_executing_firm;
     bit<48> party_executing_trader;
@@ -2436,7 +2436,7 @@ header trade_broadcast_t {
     bit<40> root_party_clearing_firm;
     bit<416> regulatory_trade_id;
     bit<32> root_party_id_execution_venue;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header trading_session_status_broadcast_t {

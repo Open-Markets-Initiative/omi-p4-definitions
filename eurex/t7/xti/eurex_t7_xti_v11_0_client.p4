@@ -451,7 +451,7 @@ header new_order_single_request_t {
     bit<96> free_text_2;
     bit<128> free_text_4;
     bit<160> fix_cl_ord_id;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header new_order_single_short_request_t {
@@ -502,7 +502,7 @@ header pre_trade_risk_limits_definition_request_t {
     bit<8> party_detail_status;
     bit<24> risk_limit_group;
     bit<40> party_detail_executing_unit;
-    bit<16> pad2v2;
+    bit<16> pad2v3;
 }
 
 header pre_trade_risk_limits_definition_request_risk_limit_amount_grp_comp_t {
