@@ -567,6 +567,8 @@ parser NsecmOrderentryClientParser(packet_in packet, out headers_t hdr, inout me
             16w5424: parse_user_unlock_request_message;
             16w5719: parse_user_order_value_limit_update_in_message;
             16w1600: parse_system_information_request_message;
+            16w2320: parse_sign_off_request_message;
+            16w23506: parse_heartbeat_message;
             default: accept;
         }
     }
@@ -678,6 +680,16 @@ parser NsecmOrderentryClientParser(packet_in packet, out headers_t hdr, inout me
         transition accept;
     }
 
+    state parse_sign_off_request_message {
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_heartbeat_message {
+        meta.dispatched = 1;
+        transition accept;
+    }
+
     state parse_client_session_packet {
         packet.extract(hdr.client_session_packet);
         transition select(packet.lookahead<bit<16>>()) {
@@ -772,6 +784,8 @@ parser NsecmOrderentryClientParser(packet_in packet, out headers_t hdr, inout me
             16w5424: parse_user_unlock_request_message;
             16w5719: parse_user_order_value_limit_update_in_message;
             16w1600: parse_system_information_request_message;
+            16w2320: parse_sign_off_request_message;
+            16w23506: parse_heartbeat_message;
             default: accept;
         }
     }

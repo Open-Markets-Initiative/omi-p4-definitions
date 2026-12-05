@@ -1281,6 +1281,10 @@ header trade_inquiry_message_t {
     bit<480> reserved_60;
 }
 
+header box_sign_off_message_t {
+    bit<16> box_id;
+}
+
 header server_session_packet_t {
     bit<128> checksum;
 }
@@ -1638,6 +1642,7 @@ struct headers_t {
     branch_order_value_limit_update_response_message_branch_limits_t branch_order_value_limit_update_response_message_branch_limits[MAX_MESSAGES];
     reset_user_password_response_message_t reset_user_password_response_message;
     trade_inquiry_message_t trade_inquiry_message;
+    box_sign_off_message_t box_sign_off_message;
     server_session_packet_t server_session_packet;
     trimmed_message_t trimmed_message;
     board_lot_in_trimmed_message_t board_lot_in_trimmed_message;
@@ -1730,6 +1735,8 @@ parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
             16w2322: parse_invalid_message_length_response_message;
             16w5441: parse_trade_inquiry_message;
             16w2223: parse_trade_inquiry_message;
+            16w23506: parse_heartbeat_message;
+            16w20322: parse_box_sign_off_message;
             default: accept;
         }
     }
@@ -2304,6 +2311,17 @@ parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
         transition accept;
     }
 
+    state parse_heartbeat_message {
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_box_sign_off_message {
+        packet.extract(hdr.box_sign_off_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
     state parse_server_session_packet {
         packet.extract(hdr.server_session_packet);
         transition select(packet.lookahead<bit<16>>()) {
@@ -2454,6 +2472,8 @@ parser NsefoOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
             16w2322: parse_invalid_message_length_response_message;
             16w5441: parse_trade_inquiry_message;
             16w2223: parse_trade_inquiry_message;
+            16w23506: parse_heartbeat_message;
+            16w20322: parse_box_sign_off_message;
             default: accept;
         }
     }
@@ -2561,6 +2581,7 @@ control NsefoOrderentryServerDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.branch_order_value_limit_update_response_message_branch_limits);
         packet.emit(hdr.reset_user_password_response_message);
         packet.emit(hdr.trade_inquiry_message);
+        packet.emit(hdr.box_sign_off_message);
         packet.emit(hdr.server_session_packet);
         packet.emit(hdr.trimmed_message);
         packet.emit(hdr.board_lot_in_trimmed_message);

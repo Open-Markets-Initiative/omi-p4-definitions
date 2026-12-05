@@ -32,7 +32,7 @@
 #define MAX_MESSAGES 64
 #define FORWARD_PORT 1
 
-header metadata_t {
+header metadata_header_t {
     bit<24> magic;
     bit<8> version;
     bit<32> metadata_length;
@@ -379,7 +379,7 @@ struct metadata_t {
 }
 
 struct headers_t {
-    metadata_t metadata;
+    metadata_header_t metadata;
     trade_msg_t trade_msg;
     mbp_1_msg_t mbp_1_msg;
     mbp_10_msg_t mbp_10_msg;

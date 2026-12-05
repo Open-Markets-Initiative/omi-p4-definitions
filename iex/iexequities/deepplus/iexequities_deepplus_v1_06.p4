@@ -127,8 +127,8 @@ header add_order_message_t {
 }
 
 header order_modify_message_t {
-    bit<1> priority;
     bit<7> unused_7;
+    bit<1> priority;
     bit<64> timestamp;
     bit<64> symbol;
     bit<64> order_id_reference;

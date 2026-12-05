@@ -301,6 +301,158 @@ header neg_order_to_bl_message_t {
     bit<416> reserved_52;
 }
 
+header neg_order_by_cpid_message_t {
+    bit<8> participant_type;
+    bit<8> reserved_1;
+    bit<16> competitor_period;
+    bit<16> solicitor_period;
+    bit<8> modified_cancelled_by;
+    bit<8> second_reserved_1;
+    bit<16> reason_code;
+    bit<32> reserved_4;
+    bit<32> token_no;
+    bit<48> instrument_name;
+    bit<80> symbol;
+    bit<32> expiry_date;
+    bit<32> strike_price;
+    bit<16> option_type;
+    bit<16> ca_level;
+    bit<40> counter_party_broker_id;
+    bit<8> third_reserved_1;
+    bit<16> reserved_2;
+    bit<8> closeout_flag;
+    bit<8> fourth_reserved_1;
+    bit<16> order_type;
+    bit<64> order_number;
+    bit<80> account_number;
+    bit<16> book_type;
+    bit<16> buy_sell_indicator;
+    bit<32> disclosed_volume;
+    bit<32> disclosed_volume_remaining;
+    bit<32> total_volume_remaining;
+    bit<32> volume;
+    bit<32> volume_filled_today;
+    bit<32> price;
+    bit<32> trigger_price;
+    bit<32> good_till_date;
+    bit<32> entry_date_time;
+    bit<32> minimum_fill_aon_volume;
+    bit<32> last_modified;
+    bit<1> ato;
+    bit<1> market;
+    bit<1> sl;
+    bit<1> mit;
+    bit<1> day;
+    bit<1> gtc;
+    bit<1> ioc;
+    bit<1> aon;
+    bit<1> mf;
+    bit<1> matched_ind;
+    bit<1> traded;
+    bit<1> modified;
+    bit<1> frozen;
+    bit<3> reserved_13;
+    bit<16> branch_id;
+    bit<32> trader_id;
+    bit<40> broker_id;
+    bit<192> c_ord_filler;
+    bit<8> open_close;
+    bit<96> settlor;
+    bit<16> pro_client_indicator;
+    bit<16> settlement_period;
+    bit<3> additional_order_flags_reserved_68;
+    bit<1> stpc;
+    bit<1> additional_order_flags_reserved_4;
+    bit<1> additional_order_flags_reserved_3;
+    bit<1> col;
+    bit<1> boc;
+    bit<8> giveup_flag;
+    bit<32> reference;
+    bit<64> nnf_field;
+    bit<64> mkt_replay;
+    bit<80> pan;
+    bit<32> algo_id;
+    bit<16> second_reserved_2;
+    bit<64> last_activity_reference;
+    bit<416> reserved_52;
+}
+
+header price_confirmation_message_t {
+    bit<8> participant_type;
+    bit<8> reserved_1;
+    bit<16> competitor_period;
+    bit<16> solicitor_period;
+    bit<8> modified_cancelled_by;
+    bit<8> second_reserved_1;
+    bit<16> reason_code;
+    bit<32> reserved_4;
+    bit<32> token_no;
+    bit<48> instrument_name;
+    bit<80> symbol;
+    bit<32> expiry_date;
+    bit<32> strike_price;
+    bit<16> option_type;
+    bit<16> ca_level;
+    bit<40> counter_party_broker_id;
+    bit<8> third_reserved_1;
+    bit<16> reserved_2;
+    bit<8> closeout_flag;
+    bit<8> fourth_reserved_1;
+    bit<16> order_type;
+    bit<64> order_number;
+    bit<80> account_number;
+    bit<16> book_type;
+    bit<16> buy_sell_indicator;
+    bit<32> disclosed_volume;
+    bit<32> disclosed_volume_remaining;
+    bit<32> total_volume_remaining;
+    bit<32> volume;
+    bit<32> volume_filled_today;
+    bit<32> price;
+    bit<32> trigger_price;
+    bit<32> good_till_date;
+    bit<32> entry_date_time;
+    bit<32> minimum_fill_aon_volume;
+    bit<32> last_modified;
+    bit<1> ato;
+    bit<1> market;
+    bit<1> sl;
+    bit<1> mit;
+    bit<1> day;
+    bit<1> gtc;
+    bit<1> ioc;
+    bit<1> aon;
+    bit<1> mf;
+    bit<1> matched_ind;
+    bit<1> traded;
+    bit<1> modified;
+    bit<1> frozen;
+    bit<3> reserved_13;
+    bit<16> branch_id;
+    bit<32> trader_id;
+    bit<40> broker_id;
+    bit<192> c_ord_filler;
+    bit<8> open_close;
+    bit<96> settlor;
+    bit<16> pro_client_indicator;
+    bit<16> settlement_period;
+    bit<3> additional_order_flags_reserved_68;
+    bit<1> stpc;
+    bit<1> additional_order_flags_reserved_4;
+    bit<1> additional_order_flags_reserved_3;
+    bit<1> col;
+    bit<1> boc;
+    bit<8> giveup_flag;
+    bit<32> reference;
+    bit<64> nnf_field;
+    bit<64> mkt_replay;
+    bit<80> pan;
+    bit<32> algo_id;
+    bit<16> second_reserved_2;
+    bit<64> last_activity_reference;
+    bit<416> reserved_52;
+}
+
 header order_mod_out_message_t {
     bit<8> participant_type;
     bit<8> reserved_1;
@@ -3419,6 +3571,169 @@ header sp_order_mod_con_out_message_t {
     bit<8> filler_y_2;
 }
 
+header sp_order_error_message_t {
+    bit<8> participant_type_1;
+    bit<8> filler_1;
+    bit<16> competitor_period_1;
+    bit<16> solicitor_period_1;
+    bit<8> mod_cxl_by_1;
+    bit<8> filler_9;
+    bit<16> reason_code_1;
+    bit<16> start_alpha_1;
+    bit<16> end_alpha_1;
+    bit<32> token_1;
+    bit<48> instrument_name;
+    bit<80> symbol;
+    bit<32> expiry_date;
+    bit<32> strike_price;
+    bit<16> option_type;
+    bit<16> ca_level;
+    bit<40> op_broker_id_1;
+    bit<8> fillerx_1;
+    bit<24> filler_options_1;
+    bit<8> fillery_1;
+    bit<16> order_type_1;
+    bit<64> order_number_1;
+    bit<80> account_number_1;
+    bit<16> book_type_1;
+    bit<16> buy_sell_1;
+    bit<32> disclosed_vol_1;
+    bit<32> disclosed_vol_remaining_1;
+    bit<32> total_vol_remaining_1;
+    bit<32> volume_1;
+    bit<32> volume_filled_today_1;
+    bit<32> price_1;
+    bit<32> trigger_price_1;
+    bit<32> good_till_date_1;
+    bit<32> entry_date_time_1;
+    bit<32> min_fill_aon_1;
+    bit<32> last_modified_1;
+    bit<1> ato;
+    bit<1> market;
+    bit<1> sl;
+    bit<1> mit;
+    bit<1> day;
+    bit<1> gtc;
+    bit<1> ioc;
+    bit<1> aon;
+    bit<1> mf;
+    bit<1> matched_ind;
+    bit<1> traded;
+    bit<1> modified;
+    bit<1> frozen;
+    bit<3> reserved_13;
+    bit<16> branch_id_1;
+    bit<32> trader_id_1;
+    bit<40> broker_id_1;
+    bit<192> c_ord_filler;
+    bit<8> open_close_1;
+    bit<96> settlor_1;
+    bit<16> pro_client_1;
+    bit<16> settlement_period_1;
+    bit<3> additional_order_flags_reserved_68;
+    bit<1> stpc;
+    bit<1> additional_order_flags_reserved_4;
+    bit<1> additional_order_flags_reserved_3;
+    bit<1> col;
+    bit<1> boc;
+    bit<8> giveup_flag_1;
+    bit<16> reserved_2;
+    bit<8> filler_17;
+    bit<8> filler_18;
+    bit<64> nnf_field;
+    bit<64> mkt_replay;
+    bit<80> pan;
+    bit<32> algo_id;
+    bit<16> second_reserved_2;
+    bit<64> last_activity_reference;
+    bit<416> reserved_52;
+    bit<32> price_diff;
+    bit<32> token_2;
+    bit<48> instrument_name_2;
+    bit<80> symbol_2;
+    bit<32> expiry_date_2;
+    bit<32> strike_price_2;
+    bit<16> option_type_2;
+    bit<16> ca_level_2;
+    bit<40> op_broker_id_2;
+    bit<8> fillerx_2;
+    bit<16> order_type_2;
+    bit<16> buy_sell_2;
+    bit<32> disclosed_vol_2;
+    bit<32> disclosed_vol_remaining_2;
+    bit<32> total_vol_remaining_2;
+    bit<32> volume_2;
+    bit<32> volume_filled_today_2;
+    bit<32> price_2;
+    bit<32> trigger_price_2;
+    bit<32> min_fill_aon_2;
+    bit<1> ato_2;
+    bit<1> market_2;
+    bit<1> sl_2;
+    bit<1> mit_2;
+    bit<1> day_2;
+    bit<1> gtc_2;
+    bit<1> ioc_2;
+    bit<1> aon_2;
+    bit<1> mf_2;
+    bit<1> matched_ind_2;
+    bit<1> traded_2;
+    bit<1> modified_2;
+    bit<1> frozen_2;
+    bit<3> reserved_13_2;
+    bit<8> open_close_2;
+    bit<3> additional_order_flags_reserved_68_2;
+    bit<1> stpc_2;
+    bit<1> additional_order_flags_reserved_4_2;
+    bit<1> additional_order_flags_reserved_3_2;
+    bit<1> col_2;
+    bit<1> boc_2;
+    bit<8> giveup_flag_2;
+    bit<8> filler_y;
+    bit<32> token_2_2;
+    bit<48> instrument_name_3;
+    bit<80> symbol_3;
+    bit<32> expiry_date_3;
+    bit<32> strike_price_3;
+    bit<16> option_type_3;
+    bit<16> ca_level_3;
+    bit<40> op_broker_id_2_2;
+    bit<8> fillerx_2_2;
+    bit<16> order_type_2_2;
+    bit<16> buy_sell_2_2;
+    bit<32> disclosed_vol_2_2;
+    bit<32> disclosed_vol_remaining_2_2;
+    bit<32> total_vol_remaining_2_2;
+    bit<32> volume_2_2;
+    bit<32> volume_filled_today_2_2;
+    bit<32> price_2_2;
+    bit<32> trigger_price_2_2;
+    bit<32> min_fill_aon_2_2;
+    bit<1> ato_3;
+    bit<1> market_3;
+    bit<1> sl_3;
+    bit<1> mit_3;
+    bit<1> day_3;
+    bit<1> gtc_3;
+    bit<1> ioc_3;
+    bit<1> aon_3;
+    bit<1> mf_3;
+    bit<1> matched_ind_3;
+    bit<1> traded_3;
+    bit<1> modified_3;
+    bit<1> frozen_3;
+    bit<3> reserved_13_3;
+    bit<8> open_close_2_2;
+    bit<3> additional_order_flags_reserved_68_3;
+    bit<1> stpc_3;
+    bit<1> additional_order_flags_reserved_4_3;
+    bit<1> additional_order_flags_reserved_3_3;
+    bit<1> col_3;
+    bit<1> boc_3;
+    bit<8> giveup_flag_2_2;
+    bit<8> filler_y_2;
+}
+
 header twol_order_error_message_t {
     bit<8> participant_type_1;
     bit<8> filler_1;
@@ -3583,6 +3898,169 @@ header twol_order_error_message_t {
 }
 
 header thrl_order_error_message_t {
+    bit<8> participant_type_1;
+    bit<8> filler_1;
+    bit<16> competitor_period_1;
+    bit<16> solicitor_period_1;
+    bit<8> mod_cxl_by_1;
+    bit<8> filler_9;
+    bit<16> reason_code_1;
+    bit<16> start_alpha_1;
+    bit<16> end_alpha_1;
+    bit<32> token_1;
+    bit<48> instrument_name;
+    bit<80> symbol;
+    bit<32> expiry_date;
+    bit<32> strike_price;
+    bit<16> option_type;
+    bit<16> ca_level;
+    bit<40> op_broker_id_1;
+    bit<8> fillerx_1;
+    bit<24> filler_options_1;
+    bit<8> fillery_1;
+    bit<16> order_type_1;
+    bit<64> order_number_1;
+    bit<80> account_number_1;
+    bit<16> book_type_1;
+    bit<16> buy_sell_1;
+    bit<32> disclosed_vol_1;
+    bit<32> disclosed_vol_remaining_1;
+    bit<32> total_vol_remaining_1;
+    bit<32> volume_1;
+    bit<32> volume_filled_today_1;
+    bit<32> price_1;
+    bit<32> trigger_price_1;
+    bit<32> good_till_date_1;
+    bit<32> entry_date_time_1;
+    bit<32> min_fill_aon_1;
+    bit<32> last_modified_1;
+    bit<1> ato;
+    bit<1> market;
+    bit<1> sl;
+    bit<1> mit;
+    bit<1> day;
+    bit<1> gtc;
+    bit<1> ioc;
+    bit<1> aon;
+    bit<1> mf;
+    bit<1> matched_ind;
+    bit<1> traded;
+    bit<1> modified;
+    bit<1> frozen;
+    bit<3> reserved_13;
+    bit<16> branch_id_1;
+    bit<32> trader_id_1;
+    bit<40> broker_id_1;
+    bit<192> c_ord_filler;
+    bit<8> open_close_1;
+    bit<96> settlor_1;
+    bit<16> pro_client_1;
+    bit<16> settlement_period_1;
+    bit<3> additional_order_flags_reserved_68;
+    bit<1> stpc;
+    bit<1> additional_order_flags_reserved_4;
+    bit<1> additional_order_flags_reserved_3;
+    bit<1> col;
+    bit<1> boc;
+    bit<8> giveup_flag_1;
+    bit<16> reserved_2;
+    bit<8> filler_17;
+    bit<8> filler_18;
+    bit<64> nnf_field;
+    bit<64> mkt_replay;
+    bit<80> pan;
+    bit<32> algo_id;
+    bit<16> second_reserved_2;
+    bit<64> last_activity_reference;
+    bit<416> reserved_52;
+    bit<32> price_diff;
+    bit<32> token_2;
+    bit<48> instrument_name_2;
+    bit<80> symbol_2;
+    bit<32> expiry_date_2;
+    bit<32> strike_price_2;
+    bit<16> option_type_2;
+    bit<16> ca_level_2;
+    bit<40> op_broker_id_2;
+    bit<8> fillerx_2;
+    bit<16> order_type_2;
+    bit<16> buy_sell_2;
+    bit<32> disclosed_vol_2;
+    bit<32> disclosed_vol_remaining_2;
+    bit<32> total_vol_remaining_2;
+    bit<32> volume_2;
+    bit<32> volume_filled_today_2;
+    bit<32> price_2;
+    bit<32> trigger_price_2;
+    bit<32> min_fill_aon_2;
+    bit<1> ato_2;
+    bit<1> market_2;
+    bit<1> sl_2;
+    bit<1> mit_2;
+    bit<1> day_2;
+    bit<1> gtc_2;
+    bit<1> ioc_2;
+    bit<1> aon_2;
+    bit<1> mf_2;
+    bit<1> matched_ind_2;
+    bit<1> traded_2;
+    bit<1> modified_2;
+    bit<1> frozen_2;
+    bit<3> reserved_13_2;
+    bit<8> open_close_2;
+    bit<3> additional_order_flags_reserved_68_2;
+    bit<1> stpc_2;
+    bit<1> additional_order_flags_reserved_4_2;
+    bit<1> additional_order_flags_reserved_3_2;
+    bit<1> col_2;
+    bit<1> boc_2;
+    bit<8> giveup_flag_2;
+    bit<8> filler_y;
+    bit<32> token_2_2;
+    bit<48> instrument_name_3;
+    bit<80> symbol_3;
+    bit<32> expiry_date_3;
+    bit<32> strike_price_3;
+    bit<16> option_type_3;
+    bit<16> ca_level_3;
+    bit<40> op_broker_id_2_2;
+    bit<8> fillerx_2_2;
+    bit<16> order_type_2_2;
+    bit<16> buy_sell_2_2;
+    bit<32> disclosed_vol_2_2;
+    bit<32> disclosed_vol_remaining_2_2;
+    bit<32> total_vol_remaining_2_2;
+    bit<32> volume_2_2;
+    bit<32> volume_filled_today_2_2;
+    bit<32> price_2_2;
+    bit<32> trigger_price_2_2;
+    bit<32> min_fill_aon_2_2;
+    bit<1> ato_3;
+    bit<1> market_3;
+    bit<1> sl_3;
+    bit<1> mit_3;
+    bit<1> day_3;
+    bit<1> gtc_3;
+    bit<1> ioc_3;
+    bit<1> aon_3;
+    bit<1> mf_3;
+    bit<1> matched_ind_3;
+    bit<1> traded_3;
+    bit<1> modified_3;
+    bit<1> frozen_3;
+    bit<3> reserved_13_3;
+    bit<8> open_close_2_2;
+    bit<3> additional_order_flags_reserved_68_3;
+    bit<1> stpc_3;
+    bit<1> additional_order_flags_reserved_4_3;
+    bit<1> additional_order_flags_reserved_3_3;
+    bit<1> col_3;
+    bit<1> boc_3;
+    bit<8> giveup_flag_2_2;
+    bit<8> filler_y_2;
+}
+
+header batch_spread_cxl_out_message_t {
     bit<8> participant_type_1;
     bit<8> filler_1;
     bit<16> competitor_period_1;
@@ -4215,6 +4693,54 @@ header trade_modify_confirm_message_t {
     bit<416> reserved_52;
 }
 
+header bcast_cont_msg_message_t {
+    bit<16> stream_number;
+    bit<16> status;
+    bit<1600> reserved_200;
+}
+
+header ctrl_msg_to_trader_message_t {
+    bit<32> trader_id;
+    bit<24> action_code;
+    bit<8> reserved_1;
+    bit<16> broad_cast_message_length;
+    bit<1912> broad_cast_message;
+    bit<8> second_reserved_1;
+}
+
+header cust_mba_qty_inq_out_message_t {
+    bit<32> token;
+    bit<16> book;
+    bit<16> buy_sell;
+    bit<32> cumulative_quantity;
+    bit<64> total_value;
+    bit<32> wap;
+    bit<32> impact_cost;
+    bit<32> order_price;
+}
+
+header cust_mba_value_inq_out_message_t {
+    bit<32> token;
+    bit<16> book;
+    bit<16> buy_sell;
+    bit<32> cumulative_quantity;
+    bit<64> total_value;
+    bit<32> wap;
+    bit<32> impact_cost;
+    bit<32> order_price;
+}
+
+header cust_mba_wap_inq_out_message_t {
+    bit<32> token;
+    bit<16> book;
+    bit<16> buy_sell;
+    bit<32> cumulative_quantity;
+    bit<64> total_value;
+    bit<32> wap;
+    bit<32> impact_cost;
+    bit<32> order_price;
+}
+
 header sign_on_request_out_message_t {
     bit<32> user_id;
     bit<64> reserved_8;
@@ -4281,6 +4807,12 @@ header sign_off_trader_out_message_t {
     bit<128> reserved_16;
     bit<128> second_reserved_16;
     bit<128> third_reserved_16;
+}
+
+header sign_off_request_out_message_t {
+    bit<32> user_id;
+    bit<1160> reserved_145;
+    bit<8> reserved_1;
 }
 
 header error_response_out_message_t {
@@ -4359,6 +4891,12 @@ header reset_user_password_out_message_t {
 header col_user_status_change_out_message_t {
     bit<32> user_id;
     bit<8> col_user_bit;
+    bit<8> reserved_1;
+}
+
+header user_trd_mod_cxl_status_chg_out_message_t {
+    bit<32> user_id;
+    bit<8> trd_mod_cxl_bit;
     bit<8> reserved_1;
 }
 
@@ -4458,6 +4996,8 @@ struct headers_t {
     spread_trade_report_message_t spread_trade_report_message;
     board_lot_out_message_t board_lot_out_message;
     neg_order_to_bl_message_t neg_order_to_bl_message;
+    neg_order_by_cpid_message_t neg_order_by_cpid_message;
+    price_confirmation_message_t price_confirmation_message;
     order_mod_out_message_t order_mod_out_message;
     order_mod_reject_message_t order_mod_reject_message;
     order_cancel_out_message_t order_cancel_out_message;
@@ -4483,8 +5023,10 @@ struct headers_t {
     thrl_order_cxl_confirmation_message_t thrl_order_cxl_confirmation_message;
     sp_order_mod_rej_out_message_t sp_order_mod_rej_out_message;
     sp_order_mod_con_out_message_t sp_order_mod_con_out_message;
+    sp_order_error_message_t sp_order_error_message;
     twol_order_error_message_t twol_order_error_message;
     thrl_order_error_message_t thrl_order_error_message;
+    batch_spread_cxl_out_message_t batch_spread_cxl_out_message;
     on_stop_notification_message_t on_stop_notification_message;
     trade_confirmation_message_t trade_confirmation_message;
     trade_cancel_confirm_message_t trade_cancel_confirm_message;
@@ -4493,8 +5035,14 @@ struct headers_t {
     trade_error_message_t trade_error_message;
     trade_cancel_out_message_t trade_cancel_out_message;
     trade_modify_confirm_message_t trade_modify_confirm_message;
+    bcast_cont_msg_message_t bcast_cont_msg_message;
+    ctrl_msg_to_trader_message_t ctrl_msg_to_trader_message;
+    cust_mba_qty_inq_out_message_t cust_mba_qty_inq_out_message;
+    cust_mba_value_inq_out_message_t cust_mba_value_inq_out_message;
+    cust_mba_wap_inq_out_message_t cust_mba_wap_inq_out_message;
     sign_on_request_out_message_t sign_on_request_out_message;
     sign_off_trader_out_message_t sign_off_trader_out_message;
+    sign_off_request_out_message_t sign_off_request_out_message;
     error_response_out_message_t error_response_out_message;
     gr_response_message_t gr_response_message;
     user_addr_unlock_confirm_out_message_t user_addr_unlock_confirm_out_message;
@@ -4505,6 +5053,7 @@ struct headers_t {
     dealer_limit_update_out_message_t dealer_limit_update_out_message;
     reset_user_password_out_message_t reset_user_password_out_message;
     col_user_status_change_out_message_t col_user_status_change_out_message;
+    user_trd_mod_cxl_status_chg_out_message_t user_trd_mod_cxl_status_chg_out_message;
     spd_ord_limit_update_out_message_t spd_ord_limit_update_out_message;
     update_localdb_header_message_t update_localdb_header_message;
     update_localdb_trailer_message_t update_localdb_trailer_message;
@@ -4526,6 +5075,8 @@ parser NsecomOrderentryServerParser(packet_in packet, out headers_t hdr, inout m
             16w1993: parse_spread_trade_report_message;
             16w2001: parse_board_lot_out_message;
             16w2008: parse_neg_order_to_bl_message;
+            16w2009: parse_neg_order_by_cpid_message;
+            16w2012: parse_price_confirmation_message;
             16w2041: parse_order_mod_out_message;
             16w2042: parse_order_mod_reject_message;
             16w2071: parse_order_cancel_out_message;
@@ -4551,8 +5102,10 @@ parser NsecomOrderentryServerParser(packet_in packet, out headers_t hdr, inout m
             16w2132: parse_thrl_order_cxl_confirmation_message;
             16w2133: parse_sp_order_mod_rej_out_message;
             16w2136: parse_sp_order_mod_con_out_message;
+            16w2154: parse_sp_order_error_message;
             16w2155: parse_twol_order_error_message;
             16w2156: parse_thrl_order_error_message;
+            16w9004: parse_batch_spread_cxl_out_message;
             16w2212: parse_on_stop_notification_message;
             16w2222: parse_trade_confirmation_message;
             16w2282: parse_trade_cancel_confirm_message;
@@ -4561,8 +5114,14 @@ parser NsecomOrderentryServerParser(packet_in packet, out headers_t hdr, inout m
             16w2223: parse_trade_error_message;
             16w5441: parse_trade_cancel_out_message;
             16w2287: parse_trade_modify_confirm_message;
+            16w5294: parse_bcast_cont_msg_message;
+            16w5295: parse_ctrl_msg_to_trader_message;
+            16w1685: parse_cust_mba_qty_inq_out_message;
+            16w1687: parse_cust_mba_value_inq_out_message;
+            16w1689: parse_cust_mba_wap_inq_out_message;
             16w2301: parse_sign_on_request_out_message;
             16w5585: parse_sign_off_trader_out_message;
+            16w2321: parse_sign_off_request_out_message;
             16w2302: parse_error_response_out_message;
             16w2401: parse_gr_response_message;
             16w5428: parse_user_addr_unlock_confirm_out_message;
@@ -4573,6 +5132,7 @@ parser NsecomOrderentryServerParser(packet_in packet, out headers_t hdr, inout m
             16w5733: parse_dealer_limit_update_out_message;
             16w5741: parse_reset_user_password_out_message;
             16w5745: parse_col_user_status_change_out_message;
+            16w5739: parse_user_trd_mod_cxl_status_chg_out_message;
             16w5772: parse_spd_ord_limit_update_out_message;
             16w7011: parse_header_record_message;
             16w7021: parse_message_record_message;
@@ -4627,6 +5187,18 @@ parser NsecomOrderentryServerParser(packet_in packet, out headers_t hdr, inout m
 
     state parse_neg_order_to_bl_message {
         packet.extract(hdr.neg_order_to_bl_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_neg_order_by_cpid_message {
+        packet.extract(hdr.neg_order_by_cpid_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_price_confirmation_message {
+        packet.extract(hdr.price_confirmation_message);
         meta.dispatched = 1;
         transition accept;
     }
@@ -4781,6 +5353,12 @@ parser NsecomOrderentryServerParser(packet_in packet, out headers_t hdr, inout m
         transition accept;
     }
 
+    state parse_sp_order_error_message {
+        packet.extract(hdr.sp_order_error_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
     state parse_twol_order_error_message {
         packet.extract(hdr.twol_order_error_message);
         meta.dispatched = 1;
@@ -4789,6 +5367,12 @@ parser NsecomOrderentryServerParser(packet_in packet, out headers_t hdr, inout m
 
     state parse_thrl_order_error_message {
         packet.extract(hdr.thrl_order_error_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_batch_spread_cxl_out_message {
+        packet.extract(hdr.batch_spread_cxl_out_message);
         meta.dispatched = 1;
         transition accept;
     }
@@ -4841,6 +5425,36 @@ parser NsecomOrderentryServerParser(packet_in packet, out headers_t hdr, inout m
         transition accept;
     }
 
+    state parse_bcast_cont_msg_message {
+        packet.extract(hdr.bcast_cont_msg_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_ctrl_msg_to_trader_message {
+        packet.extract(hdr.ctrl_msg_to_trader_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_cust_mba_qty_inq_out_message {
+        packet.extract(hdr.cust_mba_qty_inq_out_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_cust_mba_value_inq_out_message {
+        packet.extract(hdr.cust_mba_value_inq_out_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_cust_mba_wap_inq_out_message {
+        packet.extract(hdr.cust_mba_wap_inq_out_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
     state parse_sign_on_request_out_message {
         packet.extract(hdr.sign_on_request_out_message);
         meta.dispatched = 1;
@@ -4849,6 +5463,12 @@ parser NsecomOrderentryServerParser(packet_in packet, out headers_t hdr, inout m
 
     state parse_sign_off_trader_out_message {
         packet.extract(hdr.sign_off_trader_out_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_sign_off_request_out_message {
+        packet.extract(hdr.sign_off_request_out_message);
         meta.dispatched = 1;
         transition accept;
     }
@@ -4909,6 +5529,12 @@ parser NsecomOrderentryServerParser(packet_in packet, out headers_t hdr, inout m
 
     state parse_col_user_status_change_out_message {
         packet.extract(hdr.col_user_status_change_out_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_user_trd_mod_cxl_status_chg_out_message {
+        packet.extract(hdr.user_trd_mod_cxl_status_chg_out_message);
         meta.dispatched = 1;
         transition accept;
     }
@@ -5019,6 +5645,8 @@ control NsecomOrderentryServerDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.spread_trade_report_message);
         packet.emit(hdr.board_lot_out_message);
         packet.emit(hdr.neg_order_to_bl_message);
+        packet.emit(hdr.neg_order_by_cpid_message);
+        packet.emit(hdr.price_confirmation_message);
         packet.emit(hdr.order_mod_out_message);
         packet.emit(hdr.order_mod_reject_message);
         packet.emit(hdr.order_cancel_out_message);
@@ -5044,8 +5672,10 @@ control NsecomOrderentryServerDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.thrl_order_cxl_confirmation_message);
         packet.emit(hdr.sp_order_mod_rej_out_message);
         packet.emit(hdr.sp_order_mod_con_out_message);
+        packet.emit(hdr.sp_order_error_message);
         packet.emit(hdr.twol_order_error_message);
         packet.emit(hdr.thrl_order_error_message);
+        packet.emit(hdr.batch_spread_cxl_out_message);
         packet.emit(hdr.on_stop_notification_message);
         packet.emit(hdr.trade_confirmation_message);
         packet.emit(hdr.trade_cancel_confirm_message);
@@ -5054,8 +5684,14 @@ control NsecomOrderentryServerDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.trade_error_message);
         packet.emit(hdr.trade_cancel_out_message);
         packet.emit(hdr.trade_modify_confirm_message);
+        packet.emit(hdr.bcast_cont_msg_message);
+        packet.emit(hdr.ctrl_msg_to_trader_message);
+        packet.emit(hdr.cust_mba_qty_inq_out_message);
+        packet.emit(hdr.cust_mba_value_inq_out_message);
+        packet.emit(hdr.cust_mba_wap_inq_out_message);
         packet.emit(hdr.sign_on_request_out_message);
         packet.emit(hdr.sign_off_trader_out_message);
+        packet.emit(hdr.sign_off_request_out_message);
         packet.emit(hdr.error_response_out_message);
         packet.emit(hdr.gr_response_message);
         packet.emit(hdr.user_addr_unlock_confirm_out_message);
@@ -5066,6 +5702,7 @@ control NsecomOrderentryServerDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.dealer_limit_update_out_message);
         packet.emit(hdr.reset_user_password_out_message);
         packet.emit(hdr.col_user_status_change_out_message);
+        packet.emit(hdr.user_trd_mod_cxl_status_chg_out_message);
         packet.emit(hdr.spd_ord_limit_update_out_message);
         packet.emit(hdr.update_localdb_header_message);
         packet.emit(hdr.update_localdb_trailer_message);

@@ -497,6 +497,73 @@ header update_local_database_data_message_t {
     bit<16> inner_message_length;
 }
 
+header contingency_broadcast_message_t {
+    bit<16> stream_number;
+    bit<16> outage_status;
+    bit<1600> reserved_200;
+}
+
+header market_statistics_report_message_t {
+    bit<8> message_type;
+}
+
+header report_header_body_t {
+    bit<32> report_date;
+    bit<16> user_type;
+    bit<40> broker_id;
+    bit<200> broker_name_char_25;
+    bit<16> trader_number;
+    bit<208> trader_name;
+}
+
+header report_statistics_body_t {
+    bit<8> reserved_1;
+    bit<16> number_of_records;
+}
+
+header report_statistics_body_market_statistics_data_t {
+    bit<80> symbol;
+    bit<16> series;
+    bit<16> market_type;
+    bit<32> open_price;
+    bit<32> high_price;
+    bit<32> low_price;
+    bit<32> closing_price;
+    bit<64> total_quantity_traded;
+    bit<64> total_value_traded;
+    bit<32> previous_close_price;
+    bit<32> fifty_two_week_high;
+    bit<32> fifty_two_week_low;
+    bit<32> corporate_action_indicator;
+}
+
+header report_trailer_body_t {
+    bit<32> number_of_records_long_4;
+    bit<8> reserved_1;
+}
+
+header market_index_report_message_t {
+    bit<8> msg_type;
+}
+
+header market_index_body_t {
+    bit<8> reserved_1;
+    bit<16> no_of_index_recs;
+}
+
+header market_index_body_mkt_index_t {
+    bit<192> ind_name;
+    bit<32> mkt_index_prev_close;
+    bit<32> mkt_index_opening;
+    bit<32> mkt_index_high;
+    bit<32> mkt_index_low;
+    bit<32> mkt_index_closing;
+    bit<32> mkt_index_percent;
+    bit<32> mkt_index_yr_hi;
+    bit<32> mkt_index_yr_lo;
+    bit<32> mkt_index_start;
+}
+
 header server_session_packet_t {
     bit<128> checksum;
 }
@@ -734,6 +801,8 @@ struct metadata_t {
     bit<16> auction_inquiry_response_message_inquirydata_remaining;
     bit<16> security_status_change_message_token_and_eligibility_remaining;
     bit<16> security_master_change_message_secuirity_eligibility_per_market_remaining;
+    bit<16> report_statistics_body_market_statistics_data_remaining;
+    bit<16> market_index_body_mkt_index_remaining;
 }
 
 struct headers_t {
@@ -769,6 +838,15 @@ struct headers_t {
     user_order_value_limit_update_out_message_t user_order_value_limit_update_out_message;
     trade_modification_cancellation_status_response_message_t trade_modification_cancellation_status_response_message;
     update_local_database_data_message_t update_local_database_data_message;
+    contingency_broadcast_message_t contingency_broadcast_message;
+    market_statistics_report_message_t market_statistics_report_message;
+    report_header_body_t report_header_body;
+    report_statistics_body_t report_statistics_body;
+    report_statistics_body_market_statistics_data_t report_statistics_body_market_statistics_data[MAX_MESSAGES];
+    report_trailer_body_t report_trailer_body;
+    market_index_report_message_t market_index_report_message;
+    market_index_body_t market_index_body;
+    market_index_body_mkt_index_t market_index_body_mkt_index[MAX_MESSAGES];
     server_session_packet_t server_session_packet;
     trimmed_message_t trimmed_message;
     order_entry_request_trimmed_message_t order_entry_request_trimmed_message;
@@ -840,6 +918,9 @@ parser NsecmOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
             16w7031: parse_trailer_record_message;
             16w23009: parse_secure_box_registration_response_message;
             16w7304: parse_update_local_database_data_message;
+            16w5294: parse_contingency_broadcast_message;
+            16w18201: parse_market_statistics_report_message;
+            16w1836: parse_market_index_report_message;
             default: accept;
         }
     }
@@ -1065,6 +1146,79 @@ parser NsecmOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
         transition accept;
     }
 
+    state parse_contingency_broadcast_message {
+        packet.extract(hdr.contingency_broadcast_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_market_statistics_report_message {
+        packet.extract(hdr.market_statistics_report_message);
+        meta.dispatched = 1;
+        transition select(hdr.market_statistics_report_message.message_type) {
+            8w0x48: parse_report_header_body;
+            8w0x52: parse_report_statistics_body;
+            8w0x44: parse_report_statistics_body;
+            8w0x54: parse_report_trailer_body;
+            default: accept;
+        }
+    }
+
+    state parse_report_header_body {
+        packet.extract(hdr.report_header_body);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_report_statistics_body {
+        packet.extract(hdr.report_statistics_body);
+        meta.dispatched = 1;
+        meta.report_statistics_body_market_statistics_data_remaining = 16w7;
+        transition parse_report_statistics_body_market_statistics_data;
+    }
+
+    state parse_report_statistics_body_market_statistics_data {
+        packet.extract(hdr.report_statistics_body_market_statistics_data.next);
+        meta.report_statistics_body_market_statistics_data_remaining = meta.report_statistics_body_market_statistics_data_remaining - 1;
+        transition select(meta.report_statistics_body_market_statistics_data_remaining) {
+            16w0: accept;
+            default: parse_report_statistics_body_market_statistics_data;
+        }
+    }
+
+    state parse_report_trailer_body {
+        packet.extract(hdr.report_trailer_body);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_market_index_report_message {
+        packet.extract(hdr.market_index_report_message);
+        meta.dispatched = 1;
+        transition select(hdr.market_index_report_message.msg_type) {
+            8w0x48: parse_report_header_body;
+            8w0x52: parse_market_index_body;
+            8w0x54: parse_report_trailer_body;
+            default: accept;
+        }
+    }
+
+    state parse_market_index_body {
+        packet.extract(hdr.market_index_body);
+        meta.dispatched = 1;
+        meta.market_index_body_mkt_index_remaining = 16w7;
+        transition parse_market_index_body_mkt_index;
+    }
+
+    state parse_market_index_body_mkt_index {
+        packet.extract(hdr.market_index_body_mkt_index.next);
+        meta.market_index_body_mkt_index_remaining = meta.market_index_body_mkt_index_remaining - 1;
+        transition select(meta.market_index_body_mkt_index_remaining) {
+            16w0: accept;
+            default: parse_market_index_body_mkt_index;
+        }
+    }
+
     state parse_server_session_packet {
         packet.extract(hdr.server_session_packet);
         transition select(packet.lookahead<bit<16>>()) {
@@ -1189,6 +1343,9 @@ parser NsecmOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
             16w7031: parse_trailer_record_message;
             16w23009: parse_secure_box_registration_response_message;
             16w7304: parse_update_local_database_data_message;
+            16w5294: parse_contingency_broadcast_message;
+            16w18201: parse_market_statistics_report_message;
+            16w1836: parse_market_index_report_message;
             default: accept;
         }
     }
@@ -1255,6 +1412,15 @@ control NsecmOrderentryServerDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.user_order_value_limit_update_out_message);
         packet.emit(hdr.trade_modification_cancellation_status_response_message);
         packet.emit(hdr.update_local_database_data_message);
+        packet.emit(hdr.contingency_broadcast_message);
+        packet.emit(hdr.market_statistics_report_message);
+        packet.emit(hdr.report_header_body);
+        packet.emit(hdr.report_statistics_body);
+        packet.emit(hdr.report_statistics_body_market_statistics_data);
+        packet.emit(hdr.report_trailer_body);
+        packet.emit(hdr.market_index_report_message);
+        packet.emit(hdr.market_index_body);
+        packet.emit(hdr.market_index_body_mkt_index);
         packet.emit(hdr.server_session_packet);
         packet.emit(hdr.trimmed_message);
         packet.emit(hdr.order_entry_request_trimmed_message);

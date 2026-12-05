@@ -1155,11 +1155,14 @@ parser NseixOrderentryServerParser(packet_in packet, out headers_t hdr, inout me
             16w2074: parse_order_modification_confirmation_message;
             16w2085: parse_order_modification_confirmation_message;
             16w2001: parse_order_response_message;
+            16w2008: parse_order_response_message;
+            16w2009: parse_order_response_message;
             16w2012: parse_order_response_message;
             16w2041: parse_order_response_message;
             16w2042: parse_order_response_message;
             16w2071: parse_order_response_message;
             16w2072: parse_order_response_message;
+            16w2076: parse_order_response_message;
             16w2087: parse_order_response_message;
             16w2088: parse_order_response_message;
             16w2089: parse_order_response_message;

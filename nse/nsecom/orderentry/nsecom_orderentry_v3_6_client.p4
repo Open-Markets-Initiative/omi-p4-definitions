@@ -276,6 +276,82 @@ header order_cancel_in_message_t {
     bit<416> reserved_52;
 }
 
+header kill_switch_in_message_t {
+    bit<8> participant_type;
+    bit<8> reserved_1;
+    bit<16> competitor_period;
+    bit<16> solicitor_period;
+    bit<8> modified_cancelled_by;
+    bit<8> second_reserved_1;
+    bit<16> reason_code;
+    bit<32> reserved_4;
+    bit<32> token_no;
+    bit<48> instrument_name;
+    bit<80> symbol;
+    bit<32> expiry_date;
+    bit<32> strike_price;
+    bit<16> option_type;
+    bit<16> ca_level;
+    bit<40> counter_party_broker_id;
+    bit<8> third_reserved_1;
+    bit<16> reserved_2;
+    bit<8> closeout_flag;
+    bit<8> fourth_reserved_1;
+    bit<16> order_type;
+    bit<64> order_number;
+    bit<80> account_number;
+    bit<16> book_type;
+    bit<16> buy_sell_indicator;
+    bit<32> disclosed_volume;
+    bit<32> disclosed_volume_remaining;
+    bit<32> total_volume_remaining;
+    bit<32> volume;
+    bit<32> volume_filled_today;
+    bit<32> price;
+    bit<32> trigger_price;
+    bit<32> good_till_date;
+    bit<32> entry_date_time;
+    bit<32> minimum_fill_aon_volume;
+    bit<32> last_modified;
+    bit<1> ato;
+    bit<1> market;
+    bit<1> sl;
+    bit<1> mit;
+    bit<1> day;
+    bit<1> gtc;
+    bit<1> ioc;
+    bit<1> aon;
+    bit<1> mf;
+    bit<1> matched_ind;
+    bit<1> traded;
+    bit<1> modified;
+    bit<1> frozen;
+    bit<3> reserved_13;
+    bit<16> branch_id;
+    bit<32> trader_id;
+    bit<40> broker_id;
+    bit<192> c_ord_filler;
+    bit<8> open_close;
+    bit<96> settlor;
+    bit<16> pro_client_indicator;
+    bit<16> settlement_period;
+    bit<3> additional_order_flags_reserved_68;
+    bit<1> stpc;
+    bit<1> additional_order_flags_reserved_4;
+    bit<1> additional_order_flags_reserved_3;
+    bit<1> col;
+    bit<1> boc;
+    bit<8> giveup_flag;
+    bit<32> reference;
+    bit<64> nnf_field;
+    bit<64> mkt_replay;
+    bit<80> pan;
+    bit<32> algo_id;
+    bit<16> second_reserved_2;
+    bit<64> last_activity_reference;
+    bit<416> reserved_52;
+}
+
 header price_mod_in_message_t {
     bit<32> token_no;
     bit<32> trader_id;
@@ -1166,6 +1242,33 @@ header trade_mod_in_message_t {
     bit<480> reserved_60;
 }
 
+header cust_mba_qty_inq_in_message_t {
+    bit<32> token;
+    bit<16> book;
+    bit<16> buy_sell;
+    bit<32> cumulative_quantity;
+    bit<64> total_value;
+    bit<32> wap;
+}
+
+header cust_mba_value_inq_in_message_t {
+    bit<32> token;
+    bit<16> book;
+    bit<16> buy_sell;
+    bit<32> cumulative_quantity;
+    bit<64> total_value;
+    bit<32> wap;
+}
+
+header cust_mba_wap_inq_in_message_t {
+    bit<32> token;
+    bit<16> book;
+    bit<16> buy_sell;
+    bit<32> cumulative_quantity;
+    bit<64> total_value;
+    bit<32> wap;
+}
+
 header sign_on_request_in_message_t {
     bit<32> user_id;
     bit<64> reserved_8;
@@ -1301,6 +1404,12 @@ header col_user_status_change_in_message_t {
     bit<56> reserved_7;
 }
 
+header user_trd_mod_cxl_status_chg_in_message_t {
+    bit<32> user_id;
+    bit<8> trd_mod_cxl_bit;
+    bit<56> reserved_7;
+}
+
 header download_request_message_t {
     bit<64> sequence_number;
 }
@@ -1347,6 +1456,7 @@ struct headers_t {
     board_lot_in_message_t board_lot_in_message;
     order_mod_in_message_t order_mod_in_message;
     order_cancel_in_message_t order_cancel_in_message;
+    kill_switch_in_message_t kill_switch_in_message;
     price_mod_in_message_t price_mod_in_message;
     sp_board_lot_in_message_t sp_board_lot_in_message;
     twol_board_lot_in_message_t twol_board_lot_in_message;
@@ -1355,6 +1465,9 @@ struct headers_t {
     sp_order_mod_in_message_t sp_order_mod_in_message;
     trade_cancel_in_message_t trade_cancel_in_message;
     trade_mod_in_message_t trade_mod_in_message;
+    cust_mba_qty_inq_in_message_t cust_mba_qty_inq_in_message;
+    cust_mba_value_inq_in_message_t cust_mba_value_inq_in_message;
+    cust_mba_wap_inq_in_message_t cust_mba_wap_inq_in_message;
     sign_on_request_in_message_t sign_on_request_in_message;
     sign_off_trader_in_message_t sign_off_trader_in_message;
     gr_request_message_t gr_request_message;
@@ -1365,6 +1478,7 @@ struct headers_t {
     spread_ord_limit_update_in_message_t spread_ord_limit_update_in_message;
     reset_user_password_in_message_t reset_user_password_in_message;
     col_user_status_change_in_message_t col_user_status_change_in_message;
+    user_trd_mod_cxl_status_chg_in_message_t user_trd_mod_cxl_status_chg_in_message;
     download_request_message_t download_request_message;
     update_localdb_in_message_t update_localdb_in_message;
     box_sign_on_request_in_message_t box_sign_on_request_in_message;
@@ -1379,6 +1493,7 @@ parser NsecomOrderentryClientParser(packet_in packet, out headers_t hdr, inout m
             16w2000: parse_board_lot_in_message;
             16w2040: parse_order_mod_in_message;
             16w2070: parse_order_cancel_in_message;
+            16w2062: parse_kill_switch_in_message;
             16w2013: parse_price_mod_in_message;
             16w2100: parse_sp_board_lot_in_message;
             16w2102: parse_twol_board_lot_in_message;
@@ -1387,8 +1502,12 @@ parser NsecomOrderentryClientParser(packet_in packet, out headers_t hdr, inout m
             16w2118: parse_sp_order_mod_in_message;
             16w5440: parse_trade_cancel_in_message;
             16w5445: parse_trade_mod_in_message;
+            16w1684: parse_cust_mba_qty_inq_in_message;
+            16w1686: parse_cust_mba_value_inq_in_message;
+            16w1688: parse_cust_mba_wap_inq_in_message;
             16w2300: parse_sign_on_request_in_message;
             16w5584: parse_sign_off_trader_in_message;
+            16w2320: parse_sign_off_request_in_message;
             16w2400: parse_gr_request_message;
             16w5427: parse_user_addr_unlock_in_message;
             16w5716: parse_branch_ord_val_limit_update_in_message;
@@ -1397,10 +1516,12 @@ parser NsecomOrderentryClientParser(packet_in packet, out headers_t hdr, inout m
             16w5771: parse_spread_ord_limit_update_in_message;
             16w5740: parse_reset_user_password_in_message;
             16w5744: parse_col_user_status_change_in_message;
+            16w5738: parse_user_trd_mod_cxl_status_chg_in_message;
             16w7000: parse_download_request_message;
             16w7300: parse_update_localdb_in_message;
             16w23000: parse_box_sign_on_request_in_message;
             16w23008: parse_secure_box_registration_request_in_message;
+            16w23506: parse_heartbeat_message;
             default: accept;
         }
     }
@@ -1425,6 +1546,12 @@ parser NsecomOrderentryClientParser(packet_in packet, out headers_t hdr, inout m
 
     state parse_order_cancel_in_message {
         packet.extract(hdr.order_cancel_in_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_kill_switch_in_message {
+        packet.extract(hdr.kill_switch_in_message);
         meta.dispatched = 1;
         transition accept;
     }
@@ -1477,6 +1604,24 @@ parser NsecomOrderentryClientParser(packet_in packet, out headers_t hdr, inout m
         transition accept;
     }
 
+    state parse_cust_mba_qty_inq_in_message {
+        packet.extract(hdr.cust_mba_qty_inq_in_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_cust_mba_value_inq_in_message {
+        packet.extract(hdr.cust_mba_value_inq_in_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_cust_mba_wap_inq_in_message {
+        packet.extract(hdr.cust_mba_wap_inq_in_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
     state parse_sign_on_request_in_message {
         packet.extract(hdr.sign_on_request_in_message);
         meta.dispatched = 1;
@@ -1485,6 +1630,11 @@ parser NsecomOrderentryClientParser(packet_in packet, out headers_t hdr, inout m
 
     state parse_sign_off_trader_in_message {
         packet.extract(hdr.sign_off_trader_in_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_sign_off_request_in_message {
         meta.dispatched = 1;
         transition accept;
     }
@@ -1537,6 +1687,12 @@ parser NsecomOrderentryClientParser(packet_in packet, out headers_t hdr, inout m
         transition accept;
     }
 
+    state parse_user_trd_mod_cxl_status_chg_in_message {
+        packet.extract(hdr.user_trd_mod_cxl_status_chg_in_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
     state parse_download_request_message {
         packet.extract(hdr.download_request_message);
         meta.dispatched = 1;
@@ -1557,6 +1713,11 @@ parser NsecomOrderentryClientParser(packet_in packet, out headers_t hdr, inout m
 
     state parse_secure_box_registration_request_in_message {
         packet.extract(hdr.secure_box_registration_request_in_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_heartbeat_message {
         meta.dispatched = 1;
         transition accept;
     }
@@ -1596,6 +1757,7 @@ control NsecomOrderentryClientDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.board_lot_in_message);
         packet.emit(hdr.order_mod_in_message);
         packet.emit(hdr.order_cancel_in_message);
+        packet.emit(hdr.kill_switch_in_message);
         packet.emit(hdr.price_mod_in_message);
         packet.emit(hdr.sp_board_lot_in_message);
         packet.emit(hdr.twol_board_lot_in_message);
@@ -1604,6 +1766,9 @@ control NsecomOrderentryClientDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.sp_order_mod_in_message);
         packet.emit(hdr.trade_cancel_in_message);
         packet.emit(hdr.trade_mod_in_message);
+        packet.emit(hdr.cust_mba_qty_inq_in_message);
+        packet.emit(hdr.cust_mba_value_inq_in_message);
+        packet.emit(hdr.cust_mba_wap_inq_in_message);
         packet.emit(hdr.sign_on_request_in_message);
         packet.emit(hdr.sign_off_trader_in_message);
         packet.emit(hdr.gr_request_message);
@@ -1614,6 +1779,7 @@ control NsecomOrderentryClientDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.spread_ord_limit_update_in_message);
         packet.emit(hdr.reset_user_password_in_message);
         packet.emit(hdr.col_user_status_change_in_message);
+        packet.emit(hdr.user_trd_mod_cxl_status_chg_in_message);
         packet.emit(hdr.download_request_message);
         packet.emit(hdr.update_localdb_in_message);
         packet.emit(hdr.box_sign_on_request_in_message);

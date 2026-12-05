@@ -553,6 +553,35 @@ header cas_reference_price_message_token_and_refprice_t {
     bit<32> reference_price;
 }
 
+header system_information_broadcast_message_t {
+    bit<16> normal;
+    bit<16> oddlot;
+    bit<16> spot;
+    bit<16> auction;
+    bit<16> call_auction_1;
+    bit<16> call_auction_2;
+    bit<32> market_index;
+    bit<16> default_settlement_period;
+    bit<16> second_default_settlement_period;
+    bit<16> third_default_settlement_period;
+    bit<16> competitor_period;
+    bit<16> solicitor_period;
+    bit<16> warning_percent;
+    bit<16> volume_freeze_percent;
+    bit<16> reserved_2;
+    bit<16> terminal_idle_time;
+    bit<32> board_lot_quantity;
+    bit<32> tick_size;
+    bit<16> maximum_gtc_days;
+    bit<1> aon;
+    bit<1> minimum_fill;
+    bit<1> books_merged;
+    bit<5> reserved_15;
+    bit<8> reserved_1;
+    bit<16> disclosed_quantity_percent_allowed;
+    bit<48> reserved_6;
+}
+
 struct metadata_t {
     bit<1> dispatched;
     bit<16> security_master_change_message_security_eligibility_per_market_remaining;
@@ -633,6 +662,7 @@ struct headers_t {
     call_auction_order_cancel_update_message_interactive_ord_cxl_details_t call_auction_order_cancel_update_message_interactive_ord_cxl_details[MAX_MESSAGES];
     cas_reference_price_message_t cas_reference_price_message[MAX_MESSAGES];
     cas_reference_price_message_token_and_refprice_t cas_reference_price_message_token_and_refprice[MAX_MESSAGES];
+    system_information_broadcast_message_t system_information_broadcast_message[MAX_MESSAGES];
 }
 
 parser NsecmBroadcastParser(packet_in packet, out headers_t hdr, inout metadata_t meta, inout standard_metadata_t standard_metadata) {
@@ -685,6 +715,7 @@ parser NsecmBroadcastParser(packet_in packet, out headers_t hdr, inout metadata_
             16w18708: parse_buy_back_message;
             16w7210: parse_call_auction_order_cancel_update_message;
             16w7338: parse_cas_reference_price_message;
+            16w7206: parse_system_information_broadcast_message;
             default: accept;
         }
     }
@@ -1100,6 +1131,12 @@ parser NsecmBroadcastParser(packet_in packet, out headers_t hdr, inout metadata_
         }
     }
 
+    state parse_system_information_broadcast_message {
+        packet.extract(hdr.system_information_broadcast_message.next);
+        meta.dispatched = 1;
+        transition parse_bcast_header_packed_packet;
+    }
+
     state parse_bcast_header_packed_packet_empty {
         meta.dispatched = 1;
         transition accept;
@@ -1192,6 +1229,7 @@ control NsecmBroadcastDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.call_auction_order_cancel_update_message_interactive_ord_cxl_details);
         packet.emit(hdr.cas_reference_price_message);
         packet.emit(hdr.cas_reference_price_message_token_and_refprice);
+        packet.emit(hdr.system_information_broadcast_message);
     }
 }
 
