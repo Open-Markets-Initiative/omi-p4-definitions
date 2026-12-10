@@ -632,6 +632,14 @@ header login_rejected_packet_t {
     bit<8> reject_reason_code;
 }
 
+header general_administrative_message_text_t {
+    varbit<2048> text;
+}
+
+header return_general_administrative_message_text_t {
+    varbit<2048> text;
+}
+
 header debug_packet_debug_text_t {
     varbit<2048> debug_text;
 }
@@ -717,6 +725,8 @@ struct headers_t {
     symbol_state_inquiry_response_message_t symbol_state_inquiry_response_message;
     login_accepted_packet_t login_accepted_packet;
     login_rejected_packet_t login_rejected_packet;
+    general_administrative_message_text_t general_administrative_message_text;
+    return_general_administrative_message_text_t return_general_administrative_message_text;
     debug_packet_debug_text_t debug_packet_debug_text;
 }
 
@@ -1091,6 +1101,7 @@ parser NasdaqUtpInputServerParser(packet_in packet, out headers_t hdr, inout met
     state parse_general_administrative_message {
         packet.extract(hdr.general_administrative_message);
         meta.dispatched = 1;
+        packet.extract(hdr.general_administrative_message_text, (bit<32>)hdr.general_administrative_message.text_len * 8);
         transition accept;
     }
 
@@ -1195,6 +1206,7 @@ parser NasdaqUtpInputServerParser(packet_in packet, out headers_t hdr, inout met
     state parse_return_general_administrative_message {
         packet.extract(hdr.return_general_administrative_message);
         meta.dispatched = 1;
+        packet.extract(hdr.return_general_administrative_message_text, (bit<32>)hdr.return_general_administrative_message.text_len * 8);
         transition accept;
     }
 
@@ -1364,6 +1376,7 @@ control NasdaqUtpInputServerDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.fractional_as_of_trade_report_message);
         packet.emit(hdr.inbound_administrative_messages_message);
         packet.emit(hdr.general_administrative_message);
+        packet.emit(hdr.general_administrative_message_text);
         packet.emit(hdr.trading_action_message);
         packet.emit(hdr.market_center_trading_action_message);
         packet.emit(hdr.market_center_mass_trading_action_message);
@@ -1379,6 +1392,7 @@ control NasdaqUtpInputServerDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.end_of_participant_reporting_message);
         packet.emit(hdr.return_administrative_messages_message);
         packet.emit(hdr.return_general_administrative_message);
+        packet.emit(hdr.return_general_administrative_message_text);
         packet.emit(hdr.return_market_center_trading_action_acknowledgement_message);
         packet.emit(hdr.return_market_open_message);
         packet.emit(hdr.return_market_closed_message);
