@@ -274,7 +274,6 @@ header trimmed_message_t {
 }
 
 header order_entry_request_trimmed_message_t {
-    bit<16> transcode;
     bit<32> trader_id;
     bit<80> symbol;
     bit<16> series;
@@ -316,7 +315,6 @@ header order_entry_request_trimmed_message_t {
 }
 
 header order_modify_cancel_request_trimmed_message_t {
-    bit<16> transaction_code;
     bit<32> log_time;
     bit<32> user_id;
     bit<16> error_code;
@@ -371,7 +369,6 @@ header order_modify_cancel_request_trimmed_message_t {
 }
 
 header order_modify_cancel_response_trimmed_message_t {
-    bit<16> transaction_code;
     bit<32> log_time;
     bit<32> user_id;
     bit<16> error_code;
@@ -427,7 +424,6 @@ header order_modify_cancel_response_trimmed_message_t {
 }
 
 header trade_confirmation_trimmed_message_t {
-    bit<16> transaction_code;
     bit<32> log_time;
     bit<32> user_id;
     bit<64> timestamp;
@@ -477,7 +473,6 @@ header trade_confirmation_trimmed_message_t {
 }
 
 header quick_acknowledgement_message_t {
-    bit<16> transaction_code;
     bit<32> trader_id;
     bit<64> timestamp;
     bit<32> reference;
