@@ -66,7 +66,7 @@ header symbol_index_mapping_message_t {
     bit<16> market_id;
     bit<8> system_id;
     bit<8> exchange_code;
-    bit<8> price_scale_code;
+    bit<8> symbol_price_scale_code;
     bit<8> security_type;
     bit<16> lot_size;
     bit<32> prev_close_price;

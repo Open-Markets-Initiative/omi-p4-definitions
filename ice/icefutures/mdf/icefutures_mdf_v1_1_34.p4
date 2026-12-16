@@ -190,15 +190,15 @@ header index_prices_message_t {
 
 header end_of_day_market_summary_message_t {
     bit<32> market_id;
-    bit<32> volume;
+    bit<32> end_of_day_volume;
     bit<32> block_volume;
     bit<32> efs_volume;
     bit<32> efp_volume;
     bit<64> opening_price;
     bit<64> high;
     bit<64> low;
-    bit<64> vwap;
-    bit<64> settlement_price_with_deal_price_precision;
+    bit<64> end_of_day_vwap;
+    bit<64> end_of_day_settlement_price_with_deal_price_precision;
     bit<32> open_interest;
     bit<64> message_date_time;
     bit<64> settlement_price;
@@ -547,22 +547,22 @@ header option_settlement_price_message_t {
 }
 
 header old_style_options_trade_and_market_stats_message_t {
-    bit<32> underlying_market_id;
-    bit<64> trade_id;
-    bit<64> price;
+    bit<32> old_style_underlying_market_id;
+    bit<64> old_style_trade_id;
+    bit<64> old_style_price;
     bit<32> quantity;
-    bit<8> off_market_trade_indicator;
+    bit<8> old_style_off_market_trade_type;
     bit<64> transact_date_time;
-    bit<8> option_type;
-    bit<64> strike_price;
+    bit<8> old_style_option_type;
+    bit<64> old_style_strike_price;
     bit<8> event_code;
     bit<32> total_volume;
-    bit<32> block_volume;
-    bit<32> efs_volume;
-    bit<32> efp_volume;
-    bit<64> high;
-    bit<64> low;
-    bit<64> vwap;
+    bit<32> old_style_block_volume;
+    bit<32> old_style_efs_volume;
+    bit<32> old_style_efp_volume;
+    bit<64> old_style_high;
+    bit<64> old_style_low;
+    bit<64> old_style_vwap;
 }
 
 struct metadata_t {

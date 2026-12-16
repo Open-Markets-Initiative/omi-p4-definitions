@@ -120,7 +120,7 @@ header consolidated_symbol_clear_message_t {
     bit<32> source_time;
     bit<32> source_time_ns;
     bit<32> symbol_index;
-    bit<32> next_source_seq_num;
+    bit<32> next_source_seq_number;
     bit<16> market_id;
 }
 
@@ -128,7 +128,7 @@ header consolidated_trading_session_change_message_t {
     bit<32> source_time;
     bit<32> source_time_ns;
     bit<32> symbol_index;
-    bit<32> symbol_seq_num;
+    bit<32> symbol_seq_number;
     bit<5> reserved_5;
     bit<1> ok_for_late_hours;
     bit<1> ok_for_national_hours_core;
@@ -140,7 +140,7 @@ header consolidated_security_status_message_t {
     bit<32> source_time;
     bit<32> source_time_ns;
     bit<32> symbol_index;
-    bit<32> symbol_seq_num;
+    bit<32> symbol_seq_number;
     bit<8> security_status;
     bit<8> halt_condition;
     bit<16> market_id;
@@ -169,7 +169,9 @@ header bqt_message_t {
     bit<32> bid_volume;
     bit<8> ask_quote_condition;
     bit<8> bid_quote_condition;
-    bit<8> retail_pricing_indicator;
+    bit<6> reserved_6;
+    bit<1> retail_interest_on_the_ask_side;
+    bit<1> retail_interest_on_the_bid_side;
     bit<16> market_id_of_best_ask;
     bit<16> market_id_of_best_bid;
 }
@@ -181,7 +183,9 @@ header consolidated_single_sided_quote_message_t {
     bit<32> price;
     bit<32> volume;
     bit<8> quote_condition;
-    bit<8> rpi_indicator;
+    bit<6> reserved_6;
+    bit<1> retail_interest_on_the_ask_side;
+    bit<1> retail_interest_on_the_bid_side;
     bit<16> market_id;
 }
 
@@ -189,7 +193,7 @@ header consolidated_trade_message_t {
     bit<32> source_time;
     bit<32> source_time_ns;
     bit<32> symbol_index;
-    bit<32> symbol_seq_num;
+    bit<32> symbol_seq_number;
     bit<32> trade_id;
     bit<32> price;
     bit<32> volume;
@@ -200,7 +204,7 @@ header consolidated_trade_message_t {
     bit<16> market_id;
 }
 
-header consolidated_trade_cancel_message_t {
+header consolidated_trade_cancel_bust_message_t {
     bit<32> source_time;
     bit<32> source_time_ns;
     bit<32> symbol_index;
@@ -236,7 +240,7 @@ header consolidated_stock_summary_message_t {
     bit<16> market_id_of_high_price;
     bit<16> market_id_of_low_price;
     bit<16> market_id_of_open_price;
-    bit<8> number_of_close_prices;
+    bit<8> num_close_prices;
 }
 
 header consolidated_stock_summary_message_close_price_t {
@@ -275,7 +279,7 @@ struct headers_t {
     bqt_message_t bqt_message[MAX_MESSAGES];
     consolidated_single_sided_quote_message_t consolidated_single_sided_quote_message[MAX_MESSAGES];
     consolidated_trade_message_t consolidated_trade_message[MAX_MESSAGES];
-    consolidated_trade_cancel_message_t consolidated_trade_cancel_message[MAX_MESSAGES];
+    consolidated_trade_cancel_bust_message_t consolidated_trade_cancel_bust_message[MAX_MESSAGES];
     consolidated_trade_correction_message_t consolidated_trade_correction_message[MAX_MESSAGES];
     consolidated_stock_summary_message_t consolidated_stock_summary_message[MAX_MESSAGES];
     consolidated_stock_summary_message_close_price_t consolidated_stock_summary_message_close_price[MAX_MESSAGES];
@@ -309,7 +313,7 @@ parser NyseequitiesBqtParser(packet_in packet, out headers_t hdr, inout metadata
             16w0x8e00: parse_bqt_message;
             16w0x8f00: parse_consolidated_single_sided_quote_message;
             16w0xdc00: parse_consolidated_trade_message;
-            16w0xdd00: parse_consolidated_trade_cancel_message;
+            16w0xdd00: parse_consolidated_trade_cancel_bust_message;
             16w0xde00: parse_consolidated_trade_correction_message;
             16w0xe500: parse_consolidated_stock_summary_message;
             16w0xf000: parse_consolidated_volume_message;
@@ -407,8 +411,8 @@ parser NyseequitiesBqtParser(packet_in packet, out headers_t hdr, inout metadata
         transition parse_packet_header_message;
     }
 
-    state parse_consolidated_trade_cancel_message {
-        packet.extract(hdr.consolidated_trade_cancel_message.next);
+    state parse_consolidated_trade_cancel_bust_message {
+        packet.extract(hdr.consolidated_trade_cancel_bust_message.next);
         meta.dispatched = 1;
         transition parse_packet_header_message;
     }
@@ -422,7 +426,7 @@ parser NyseequitiesBqtParser(packet_in packet, out headers_t hdr, inout metadata
     state parse_consolidated_stock_summary_message {
         packet.extract(hdr.consolidated_stock_summary_message.next);
         meta.dispatched = 1;
-        meta.consolidated_stock_summary_message_close_price_remaining = hdr.consolidated_stock_summary_message.last.number_of_close_prices;
+        meta.consolidated_stock_summary_message_close_price_remaining = hdr.consolidated_stock_summary_message.last.num_close_prices;
         transition select(meta.consolidated_stock_summary_message_close_price_remaining) {
             8w0: parse_packet_header_message;
             default: parse_consolidated_stock_summary_message_close_price;
@@ -496,7 +500,7 @@ control NyseequitiesBqtDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.bqt_message);
         packet.emit(hdr.consolidated_single_sided_quote_message);
         packet.emit(hdr.consolidated_trade_message);
-        packet.emit(hdr.consolidated_trade_cancel_message);
+        packet.emit(hdr.consolidated_trade_cancel_bust_message);
         packet.emit(hdr.consolidated_trade_correction_message);
         packet.emit(hdr.consolidated_stock_summary_message);
         packet.emit(hdr.consolidated_stock_summary_message_close_price);

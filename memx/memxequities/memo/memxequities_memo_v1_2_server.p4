@@ -59,7 +59,7 @@ header replay_rejected_message_t {
 }
 
 header replay_complete_message_t {
-    bit<64> message_count;
+    bit<32> message_count;
 }
 
 header stream_begin_message_t {

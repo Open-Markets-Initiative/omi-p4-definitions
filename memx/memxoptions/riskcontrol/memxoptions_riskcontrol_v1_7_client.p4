@@ -39,7 +39,6 @@ header common_header_t {
 
 header login_request_message_t {
     bit<8> token_type;
-    bit<8> token;
 }
 
 header replay_request_message_t {
@@ -254,6 +253,10 @@ header active_risk_acknowledge_all_request_message_t {
     bit<32> efid;
 }
 
+header login_request_message_token_t {
+    varbit<2048> token;
+}
+
 struct metadata_t {
     bit<1> dispatched;
 }
@@ -290,12 +293,14 @@ struct headers_t {
     cp_clear_all_breaches_request_message_t cp_clear_all_breaches_request_message;
     cp_clear_all_breaches_by_efid_or_underlier_request_message_t cp_clear_all_breaches_by_efid_or_underlier_request_message;
     active_risk_acknowledge_all_request_message_t active_risk_acknowledge_all_request_message;
+    login_request_message_token_t login_request_message_token;
 }
 
 parser MemxoptionsRiskcontrolClientParser(packet_in packet, out headers_t hdr, inout metadata_t meta, inout standard_metadata_t standard_metadata) {
     state start {
         packet.extract(hdr.common_header);
         transition select(hdr.common_header.message_type) {
+            8w0: parse_heartbeat_message;
             8w100: parse_login_request_message;
             8w101: parse_replay_request_message;
             8w102: parse_replay_all_request_message;
@@ -305,9 +310,15 @@ parser MemxoptionsRiskcontrolClientParser(packet_in packet, out headers_t hdr, i
         }
     }
 
+    state parse_heartbeat_message {
+        meta.dispatched = 1;
+        transition accept;
+    }
+
     state parse_login_request_message {
         packet.extract(hdr.login_request_message);
         meta.dispatched = 1;
+        packet.extract(hdr.login_request_message_token, (bit<32>)hdr.common_header.message_length * 8);
         transition accept;
     }
 
@@ -544,6 +555,7 @@ control MemxoptionsRiskcontrolClientDeparser(packet_out packet, in headers_t hdr
     apply {
         packet.emit(hdr.common_header);
         packet.emit(hdr.login_request_message);
+        packet.emit(hdr.login_request_message_token);
         packet.emit(hdr.replay_request_message);
         packet.emit(hdr.replay_all_request_message);
         packet.emit(hdr.stream_request_message);

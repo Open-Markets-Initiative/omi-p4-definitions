@@ -59,7 +59,7 @@ header replay_rejected_message_t {
 }
 
 header replay_complete_message_t {
-    bit<64> message_count;
+    bit<32> message_count;
 }
 
 header stream_begin_message_t {
@@ -379,9 +379,11 @@ parser MemxequitiesMemoServerParser(packet_in packet, out headers_t hdr, inout m
     state start {
         packet.extract(hdr.common_header);
         transition select(hdr.common_header.message_type) {
+            8w0: parse_heartbeat_message;
             8w1: parse_login_accepted_message;
             8w2: parse_login_rejected_message;
             8w3: parse_start_of_session_message;
+            8w4: parse_end_of_session_message;
             8w5: parse_replay_begin_message;
             8w6: parse_replay_rejected_message;
             8w7: parse_replay_complete_message;
@@ -391,6 +393,11 @@ parser MemxequitiesMemoServerParser(packet_in packet, out headers_t hdr, inout m
             8w11: parse_sequenced_message;
             default: accept;
         }
+    }
+
+    state parse_heartbeat_message {
+        meta.dispatched = 1;
+        transition accept;
     }
 
     state parse_login_accepted_message {
@@ -407,6 +414,11 @@ parser MemxequitiesMemoServerParser(packet_in packet, out headers_t hdr, inout m
 
     state parse_start_of_session_message {
         packet.extract(hdr.start_of_session_message);
+        meta.dispatched = 1;
+        transition accept;
+    }
+
+    state parse_end_of_session_message {
         meta.dispatched = 1;
         transition accept;
     }

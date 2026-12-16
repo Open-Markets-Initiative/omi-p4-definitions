@@ -6,7 +6,7 @@
 //   Encoding: Genium INET Auxiliary Market Data
 //   Version: 2.30.7
 //   Date: 11/17/2017
-//   Specification: Nasdaq AMD Market Data (2017-11).pdf
+//   Specification: NFX Genium INET AMD Protocol (a2.30.7).pdf
 // 
 // Byte order: big (P4 extracts in network/big-endian order)
 // 

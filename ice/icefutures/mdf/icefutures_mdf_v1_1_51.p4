@@ -198,15 +198,15 @@ header index_prices_message_t {
 
 header end_of_day_market_summary_message_t {
     bit<32> market_id;
-    bit<32> volume;
+    bit<32> end_of_day_volume;
     bit<32> block_volume;
     bit<32> efs_volume;
     bit<32> efp_volume;
     bit<64> opening_price;
     bit<64> high;
     bit<64> low;
-    bit<64> vwap;
-    bit<64> settlement_price_with_deal_price_precision;
+    bit<64> end_of_day_vwap;
+    bit<64> end_of_day_settlement_price_with_deal_price_precision;
     bit<32> open_interest;
     bit<64> message_date_time;
     bit<64> settlement_price;
