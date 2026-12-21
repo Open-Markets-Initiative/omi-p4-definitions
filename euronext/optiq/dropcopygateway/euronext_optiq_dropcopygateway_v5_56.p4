@@ -232,24 +232,24 @@ header long_order_message_long_order_non_modifiable_opt_fields_group_t {
     bit<8> account_type_cross;
 }
 
-header long_order_message_long_order_non_modifiable_short_codes_group_header_t {
+header long_order_message_non_modifiable_short_codes_group_header_t {
     bit<8> block_length_short;
     bit<8> num_in_group;
 }
 
-header long_order_message_long_order_non_modifiable_short_codes_group_t {
+header long_order_message_non_modifiable_short_codes_group_t {
     bit<32> original_client_id_short_code;
     bit<32> original_exec_w_firm_short_code;
     bit<32> original_invest_decis_w_firm_short_code;
     bit<32> original_non_exec_broker_short_code;
 }
 
-header long_order_message_long_order_modifiable_short_codes_group_header_t {
+header long_order_message_modifiable_short_codes_group_header_t {
     bit<8> block_length_short;
     bit<8> num_in_group;
 }
 
-header long_order_message_long_order_modifiable_short_codes_group_t {
+header long_order_message_modifiable_short_codes_group_t {
     bit<32> event_client_id_short_code;
     bit<32> event_exec_w_firm_short_code;
 }
@@ -330,23 +330,23 @@ header long_order_message_long_order_additional_infos_group_t {
     bit<128> long_client_id;
 }
 
-header long_order_message_long_order_short_codes_details_non_modifiable_group_header_t {
+header long_order_message_short_codes_details_non_modifiable_group_header_t {
     bit<8> block_length_short;
     bit<8> num_in_group;
 }
 
-header long_order_message_long_order_short_codes_details_non_modifiable_group_t {
+header long_order_message_short_codes_details_non_modifiable_group_t {
     bit<8> original_short_code_type;
     bit<8> short_code_role;
     bit<8> short_code_role_qualifier;
 }
 
-header long_order_message_long_order_short_codes_details_modifiable_group_header_t {
+header long_order_message_short_codes_details_modifiable_group_header_t {
     bit<8> block_length_short;
     bit<8> num_in_group;
 }
 
-header long_order_message_long_order_short_codes_details_modifiable_group_t {
+header long_order_message_short_codes_details_modifiable_group_t {
     bit<8> event_short_code_type;
     bit<8> short_code_role;
     bit<8> short_code_role_qualifier;
@@ -385,17 +385,17 @@ header dc_short_order_reject_message_t {
     bit<8> num_in_group;
 }
 
-header dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group_t {
+header dc_short_order_reject_message_modifiable_short_codes_group_t {
     bit<32> event_client_id_short_code;
     bit<32> event_exec_w_firm_short_code;
 }
 
-header dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_header_t {
+header dc_short_order_reject_message_short_codes_details_modifiable_group_header_t {
     bit<8> block_length_short;
     bit<8> num_in_group;
 }
 
-header dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_t {
+header dc_short_order_reject_message_short_codes_details_modifiable_group_t {
     bit<8> event_short_code_type;
     bit<8> short_code_role;
     bit<8> short_code_role_qualifier;
@@ -425,7 +425,7 @@ header dc_static_collars_message_t {
     bit<8> num_in_group;
 }
 
-header dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group_t {
+header dc_static_collars_message_static_collars_rep_group_t {
     bit<8> update_type;
     bit<64> price;
 }
@@ -490,18 +490,18 @@ header trade_bust_notification_message_t {
     bit<8> num_in_group;
 }
 
-header trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group_t {
+header trade_bust_notification_message_short_codes_details_non_modifiable_group_t {
     bit<8> original_short_code_type;
     bit<8> short_code_role;
     bit<8> short_code_role_qualifier;
 }
 
-header trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_header_t {
+header trade_bust_notification_message_short_codes_details_modifiable_group_header_t {
     bit<8> block_length_short;
     bit<8> num_in_group;
 }
 
-header trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_t {
+header trade_bust_notification_message_short_codes_details_modifiable_group_t {
     bit<8> event_short_code_type;
     bit<8> short_code_role;
     bit<8> short_code_role_qualifier;
@@ -542,7 +542,7 @@ header dc_quote_message_t {
     bit<8> num_in_group;
 }
 
-header dc_quote_message_d_c_quote_message_bid_quoterep_group_t {
+header dc_quote_message_bid_quote_rep_group_t {
     bit<64> bid_size;
     bit<64> bid_px;
     bit<64> bid_quote_priority;
@@ -556,12 +556,12 @@ header dc_quote_message_d_c_quote_message_bid_quoterep_group_t {
     bit<64> bid_previous_px;
 }
 
-header dc_quote_message_d_c_quote_message_offer_quoterep_group_header_t {
+header dc_quote_message_offer_quote_rep_group_header_t {
     bit<8> block_length_short;
     bit<8> num_in_group;
 }
 
-header dc_quote_message_d_c_quote_message_offer_quoterep_group_t {
+header dc_quote_message_offer_quote_rep_group_t {
     bit<64> offer_size;
     bit<64> offer_px;
     bit<64> offer_quote_priority;
@@ -575,12 +575,12 @@ header dc_quote_message_d_c_quote_message_offer_quoterep_group_t {
     bit<64> offer_previous_px;
 }
 
-header dc_quote_message_d_c_quote_message_clearing_dataset_group_header_t {
+header dc_quote_message_clearing_dataset_group_header_t {
     bit<8> block_length_short;
     bit<8> num_in_group;
 }
 
-header dc_quote_message_d_c_quote_message_clearing_dataset_group_t {
+header dc_quote_message_clearing_dataset_group_t {
     bit<64> clearing_firm_id_optional;
     bit<64> client_id;
     bit<96> account_number;
@@ -590,24 +590,24 @@ header dc_quote_message_d_c_quote_message_clearing_dataset_group_t {
     bit<144> free_text;
 }
 
-header dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_header_t {
+header dc_quote_message_non_modifiable_short_codes_group_header_t {
     bit<8> block_length_short;
     bit<8> num_in_group;
 }
 
-header dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_t {
+header dc_quote_message_non_modifiable_short_codes_group_t {
     bit<32> original_client_id_short_code;
     bit<32> original_exec_w_firm_short_code;
     bit<32> original_invest_decis_w_firm_short_code;
     bit<32> original_non_exec_broker_short_code;
 }
 
-header dc_quote_message_d_c_quote_message_modifiable_short_codes_group_header_t {
+header dc_quote_message_modifiable_short_codes_group_header_t {
     bit<8> block_length_short;
     bit<8> num_in_group;
 }
 
-header dc_quote_message_d_c_quote_message_modifiable_short_codes_group_t {
+header dc_quote_message_modifiable_short_codes_group_t {
     bit<32> event_client_id_short_code;
     bit<32> event_exec_w_firm_short_code;
 }
@@ -723,7 +723,7 @@ header dc_short_trade_declaration_message_t {
     bit<8> num_in_group;
 }
 
-header dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group_t {
+header dc_short_trade_declaration_message_short_trade_declarations_group_t {
     bit<64> declaration_id;
     bit<64> price_optional;
     bit<64> quantity_optional;
@@ -819,7 +819,7 @@ header dc_trade_message_t {
     bit<8> num_in_group;
 }
 
-header dc_trade_message_d_c_trade_message_matched_orders_group_t {
+header dc_trade_message_matched_orders_group_t {
     bit<64> order_id;
     bit<8> order_side;
     bit<8> order_type;
@@ -852,12 +852,12 @@ header dc_trade_message_d_c_trade_message_matched_orders_group_t {
     bit<16> clearing_instruction;
 }
 
-header dc_trade_message_d_c_trade_message_matched_declarations_group_header_t {
+header dc_trade_message_matched_declarations_group_header_t {
     bit<8> block_length_short;
     bit<8> num_in_group;
 }
 
-header dc_trade_message_d_c_trade_message_matched_declarations_group_t {
+header dc_trade_message_matched_declarations_group_t {
     bit<64> declaration_id;
     bit<8> side;
     bit<8> operation_type;
@@ -950,30 +950,30 @@ header dc_quote_request_message_t {
     bit<8> num_in_group;
 }
 
-header dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group_t {
+header dc_quote_request_message_non_modifiable_short_codes_group_t {
     bit<32> original_client_id_short_code;
     bit<32> original_exec_w_firm_short_code;
     bit<32> original_invest_decis_w_firm_short_code;
     bit<32> original_non_exec_broker_short_code;
 }
 
-header dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_header_t {
+header dc_quote_request_message_short_codes_details_non_modifiable_group_header_t {
     bit<8> block_length_short;
     bit<8> num_in_group;
 }
 
-header dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_t {
+header dc_quote_request_message_short_codes_details_non_modifiable_group_t {
     bit<8> original_short_code_type;
     bit<8> short_code_role;
     bit<8> short_code_role_qualifier;
 }
 
-header dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_header_t {
+header dc_quote_request_message_rfq_optional_fields_group_header_t {
     bit<8> block_length_short;
     bit<8> num_in_group;
 }
 
-header dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_t {
+header dc_quote_request_message_rfq_optional_fields_group_t {
     bit<64> limit_matching_price;
     bit<8> minimum_number_of_l_ps;
     bit<16> expiration_delay;
@@ -995,8 +995,8 @@ struct metadata_t {
     bit<8> long_order_message_long_order_optional_fields_group_remaining;
     bit<8> long_order_message_long_order_clearing_fields_group_remaining;
     bit<8> long_order_message_long_order_non_modifiable_opt_fields_group_remaining;
-    bit<8> long_order_message_long_order_non_modifiable_short_codes_group_remaining;
-    bit<8> long_order_message_long_order_modifiable_short_codes_group_remaining;
+    bit<8> long_order_message_non_modifiable_short_codes_group_remaining;
+    bit<8> long_order_message_modifiable_short_codes_group_remaining;
     bit<8> long_order_message_long_order_commercial_fields_group_remaining;
     bit<8> long_order_message_long_order_modifiable_commercial_investor_field_group_remaining;
     bit<8> long_order_message_long_order_non_modifiable_commercial_investor_field_group_remaining;
@@ -1004,24 +1004,24 @@ struct metadata_t {
     bit<8> long_order_message_long_order_strategy_fields_group_remaining;
     bit<8> long_order_message_long_order_optional_fields_derivatives_group_remaining;
     bit<8> long_order_message_long_order_additional_infos_group_remaining;
-    bit<8> long_order_message_long_order_short_codes_details_non_modifiable_group_remaining;
-    bit<8> long_order_message_long_order_short_codes_details_modifiable_group_remaining;
-    bit<8> dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group_remaining;
-    bit<8> dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_remaining;
-    bit<8> dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group_remaining;
-    bit<8> trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group_remaining;
-    bit<8> trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_remaining;
-    bit<8> dc_quote_message_d_c_quote_message_bid_quoterep_group_remaining;
-    bit<8> dc_quote_message_d_c_quote_message_offer_quoterep_group_remaining;
-    bit<8> dc_quote_message_d_c_quote_message_clearing_dataset_group_remaining;
-    bit<8> dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_remaining;
-    bit<8> dc_quote_message_d_c_quote_message_modifiable_short_codes_group_remaining;
-    bit<8> dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group_remaining;
-    bit<8> dc_trade_message_d_c_trade_message_matched_orders_group_remaining;
-    bit<8> dc_trade_message_d_c_trade_message_matched_declarations_group_remaining;
-    bit<8> dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group_remaining;
-    bit<8> dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_remaining;
-    bit<8> dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_remaining;
+    bit<8> long_order_message_short_codes_details_non_modifiable_group_remaining;
+    bit<8> long_order_message_short_codes_details_modifiable_group_remaining;
+    bit<8> dc_short_order_reject_message_modifiable_short_codes_group_remaining;
+    bit<8> dc_short_order_reject_message_short_codes_details_modifiable_group_remaining;
+    bit<8> dc_static_collars_message_static_collars_rep_group_remaining;
+    bit<8> trade_bust_notification_message_short_codes_details_non_modifiable_group_remaining;
+    bit<8> trade_bust_notification_message_short_codes_details_modifiable_group_remaining;
+    bit<8> dc_quote_message_bid_quote_rep_group_remaining;
+    bit<8> dc_quote_message_offer_quote_rep_group_remaining;
+    bit<8> dc_quote_message_clearing_dataset_group_remaining;
+    bit<8> dc_quote_message_non_modifiable_short_codes_group_remaining;
+    bit<8> dc_quote_message_modifiable_short_codes_group_remaining;
+    bit<8> dc_short_trade_declaration_message_short_trade_declarations_group_remaining;
+    bit<8> dc_trade_message_matched_orders_group_remaining;
+    bit<8> dc_trade_message_matched_declarations_group_remaining;
+    bit<8> dc_quote_request_message_non_modifiable_short_codes_group_remaining;
+    bit<8> dc_quote_request_message_short_codes_details_non_modifiable_group_remaining;
+    bit<8> dc_quote_request_message_rfq_optional_fields_group_remaining;
 }
 
 struct headers_t {
@@ -1036,10 +1036,10 @@ struct headers_t {
     long_order_message_long_order_clearing_fields_group_t long_order_message_long_order_clearing_fields_group[MAX_MESSAGES];
     long_order_message_long_order_non_modifiable_opt_fields_group_header_t long_order_message_long_order_non_modifiable_opt_fields_group_header;
     long_order_message_long_order_non_modifiable_opt_fields_group_t long_order_message_long_order_non_modifiable_opt_fields_group[MAX_MESSAGES];
-    long_order_message_long_order_non_modifiable_short_codes_group_header_t long_order_message_long_order_non_modifiable_short_codes_group_header;
-    long_order_message_long_order_non_modifiable_short_codes_group_t long_order_message_long_order_non_modifiable_short_codes_group[MAX_MESSAGES];
-    long_order_message_long_order_modifiable_short_codes_group_header_t long_order_message_long_order_modifiable_short_codes_group_header;
-    long_order_message_long_order_modifiable_short_codes_group_t long_order_message_long_order_modifiable_short_codes_group[MAX_MESSAGES];
+    long_order_message_non_modifiable_short_codes_group_header_t long_order_message_non_modifiable_short_codes_group_header;
+    long_order_message_non_modifiable_short_codes_group_t long_order_message_non_modifiable_short_codes_group[MAX_MESSAGES];
+    long_order_message_modifiable_short_codes_group_header_t long_order_message_modifiable_short_codes_group_header;
+    long_order_message_modifiable_short_codes_group_t long_order_message_modifiable_short_codes_group[MAX_MESSAGES];
     long_order_message_long_order_commercial_fields_group_header_t long_order_message_long_order_commercial_fields_group_header;
     long_order_message_long_order_commercial_fields_group_t long_order_message_long_order_commercial_fields_group[MAX_MESSAGES];
     long_order_message_long_order_modifiable_commercial_investor_field_group_header_t long_order_message_long_order_modifiable_commercial_investor_field_group_header;
@@ -1054,50 +1054,50 @@ struct headers_t {
     long_order_message_long_order_optional_fields_derivatives_group_t long_order_message_long_order_optional_fields_derivatives_group[MAX_MESSAGES];
     long_order_message_long_order_additional_infos_group_header_t long_order_message_long_order_additional_infos_group_header;
     long_order_message_long_order_additional_infos_group_t long_order_message_long_order_additional_infos_group[MAX_MESSAGES];
-    long_order_message_long_order_short_codes_details_non_modifiable_group_header_t long_order_message_long_order_short_codes_details_non_modifiable_group_header;
-    long_order_message_long_order_short_codes_details_non_modifiable_group_t long_order_message_long_order_short_codes_details_non_modifiable_group[MAX_MESSAGES];
-    long_order_message_long_order_short_codes_details_modifiable_group_header_t long_order_message_long_order_short_codes_details_modifiable_group_header;
-    long_order_message_long_order_short_codes_details_modifiable_group_t long_order_message_long_order_short_codes_details_modifiable_group[MAX_MESSAGES];
+    long_order_message_short_codes_details_non_modifiable_group_header_t long_order_message_short_codes_details_non_modifiable_group_header;
+    long_order_message_short_codes_details_non_modifiable_group_t long_order_message_short_codes_details_non_modifiable_group[MAX_MESSAGES];
+    long_order_message_short_codes_details_modifiable_group_header_t long_order_message_short_codes_details_modifiable_group_header;
+    long_order_message_short_codes_details_modifiable_group_t long_order_message_short_codes_details_modifiable_group[MAX_MESSAGES];
     dc_short_order_reject_message_t dc_short_order_reject_message;
-    dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group_t dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group[MAX_MESSAGES];
-    dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_header_t dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_header;
-    dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_t dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group[MAX_MESSAGES];
+    dc_short_order_reject_message_modifiable_short_codes_group_t dc_short_order_reject_message_modifiable_short_codes_group[MAX_MESSAGES];
+    dc_short_order_reject_message_short_codes_details_modifiable_group_header_t dc_short_order_reject_message_short_codes_details_modifiable_group_header;
+    dc_short_order_reject_message_short_codes_details_modifiable_group_t dc_short_order_reject_message_short_codes_details_modifiable_group[MAX_MESSAGES];
     dc_short_trade_cancellation_message_t dc_short_trade_cancellation_message;
     dc_static_collars_message_t dc_static_collars_message;
-    dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group_t dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group[MAX_MESSAGES];
+    dc_static_collars_message_static_collars_rep_group_t dc_static_collars_message_static_collars_rep_group[MAX_MESSAGES];
     trade_bust_notification_message_t trade_bust_notification_message;
-    trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group_t trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group[MAX_MESSAGES];
-    trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_header_t trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_header;
-    trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_t trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group[MAX_MESSAGES];
+    trade_bust_notification_message_short_codes_details_non_modifiable_group_t trade_bust_notification_message_short_codes_details_non_modifiable_group[MAX_MESSAGES];
+    trade_bust_notification_message_short_codes_details_modifiable_group_header_t trade_bust_notification_message_short_codes_details_modifiable_group_header;
+    trade_bust_notification_message_short_codes_details_modifiable_group_t trade_bust_notification_message_short_codes_details_modifiable_group[MAX_MESSAGES];
     dc_quote_message_t dc_quote_message;
-    dc_quote_message_d_c_quote_message_bid_quoterep_group_t dc_quote_message_d_c_quote_message_bid_quoterep_group[MAX_MESSAGES];
-    dc_quote_message_d_c_quote_message_offer_quoterep_group_header_t dc_quote_message_d_c_quote_message_offer_quoterep_group_header;
-    dc_quote_message_d_c_quote_message_offer_quoterep_group_t dc_quote_message_d_c_quote_message_offer_quoterep_group[MAX_MESSAGES];
-    dc_quote_message_d_c_quote_message_clearing_dataset_group_header_t dc_quote_message_d_c_quote_message_clearing_dataset_group_header;
-    dc_quote_message_d_c_quote_message_clearing_dataset_group_t dc_quote_message_d_c_quote_message_clearing_dataset_group[MAX_MESSAGES];
-    dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_header_t dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_header;
-    dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_t dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group[MAX_MESSAGES];
-    dc_quote_message_d_c_quote_message_modifiable_short_codes_group_header_t dc_quote_message_d_c_quote_message_modifiable_short_codes_group_header;
-    dc_quote_message_d_c_quote_message_modifiable_short_codes_group_t dc_quote_message_d_c_quote_message_modifiable_short_codes_group[MAX_MESSAGES];
+    dc_quote_message_bid_quote_rep_group_t dc_quote_message_bid_quote_rep_group[MAX_MESSAGES];
+    dc_quote_message_offer_quote_rep_group_header_t dc_quote_message_offer_quote_rep_group_header;
+    dc_quote_message_offer_quote_rep_group_t dc_quote_message_offer_quote_rep_group[MAX_MESSAGES];
+    dc_quote_message_clearing_dataset_group_header_t dc_quote_message_clearing_dataset_group_header;
+    dc_quote_message_clearing_dataset_group_t dc_quote_message_clearing_dataset_group[MAX_MESSAGES];
+    dc_quote_message_non_modifiable_short_codes_group_header_t dc_quote_message_non_modifiable_short_codes_group_header;
+    dc_quote_message_non_modifiable_short_codes_group_t dc_quote_message_non_modifiable_short_codes_group[MAX_MESSAGES];
+    dc_quote_message_modifiable_short_codes_group_header_t dc_quote_message_modifiable_short_codes_group_header;
+    dc_quote_message_modifiable_short_codes_group_t dc_quote_message_modifiable_short_codes_group[MAX_MESSAGES];
     dcafqrfe_message_t dcafqrfe_message;
     dc_declaration_new_message_t dc_declaration_new_message;
     dc_short_declaration_reject_message_t dc_short_declaration_reject_message;
     dc_short_declaration_cancel_message_t dc_short_declaration_cancel_message;
     dc_short_trade_declaration_message_t dc_short_trade_declaration_message;
-    dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group_t dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group[MAX_MESSAGES];
+    dc_short_trade_declaration_message_short_trade_declarations_group_t dc_short_trade_declaration_message_short_trade_declarations_group[MAX_MESSAGES];
     dc_short_trade_declaration_cancellation_message_t dc_short_trade_declaration_cancellation_message;
     dc_trade_bust_declaration_message_t dc_trade_bust_declaration_message;
     dc_trade_message_t dc_trade_message;
-    dc_trade_message_d_c_trade_message_matched_orders_group_t dc_trade_message_d_c_trade_message_matched_orders_group[MAX_MESSAGES];
-    dc_trade_message_d_c_trade_message_matched_declarations_group_header_t dc_trade_message_d_c_trade_message_matched_declarations_group_header;
-    dc_trade_message_d_c_trade_message_matched_declarations_group_t dc_trade_message_d_c_trade_message_matched_declarations_group[MAX_MESSAGES];
+    dc_trade_message_matched_orders_group_t dc_trade_message_matched_orders_group[MAX_MESSAGES];
+    dc_trade_message_matched_declarations_group_header_t dc_trade_message_matched_declarations_group_header;
+    dc_trade_message_matched_declarations_group_t dc_trade_message_matched_declarations_group[MAX_MESSAGES];
     dc_short_declaration_fill_message_t dc_short_declaration_fill_message;
     dc_quote_request_message_t dc_quote_request_message;
-    dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group_t dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group[MAX_MESSAGES];
-    dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_header_t dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_header;
-    dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_t dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group[MAX_MESSAGES];
-    dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_header_t dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_header;
-    dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_t dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group[MAX_MESSAGES];
+    dc_quote_request_message_non_modifiable_short_codes_group_t dc_quote_request_message_non_modifiable_short_codes_group[MAX_MESSAGES];
+    dc_quote_request_message_short_codes_details_non_modifiable_group_header_t dc_quote_request_message_short_codes_details_non_modifiable_group_header;
+    dc_quote_request_message_short_codes_details_non_modifiable_group_t dc_quote_request_message_short_codes_details_non_modifiable_group[MAX_MESSAGES];
+    dc_quote_request_message_rfq_optional_fields_group_header_t dc_quote_request_message_rfq_optional_fields_group_header;
+    dc_quote_request_message_rfq_optional_fields_group_t dc_quote_request_message_rfq_optional_fields_group[MAX_MESSAGES];
     dc_clear_book_message_t dc_clear_book_message;
 }
 
@@ -1199,7 +1199,7 @@ parser EuronextOptiqDropcopygatewayParser(packet_in packet, out headers_t hdr, i
         packet.extract(hdr.long_order_message_long_order_non_modifiable_opt_fields_group_header);
         meta.long_order_message_long_order_non_modifiable_opt_fields_group_remaining = hdr.long_order_message_long_order_non_modifiable_opt_fields_group_header.num_in_group;
         transition select(meta.long_order_message_long_order_non_modifiable_opt_fields_group_remaining) {
-            8w0: read_long_order_message_long_order_non_modifiable_short_codes_group;
+            8w0: read_long_order_message_non_modifiable_short_codes_group;
             default: parse_long_order_message_long_order_non_modifiable_opt_fields_group;
         }
     }
@@ -1208,44 +1208,44 @@ parser EuronextOptiqDropcopygatewayParser(packet_in packet, out headers_t hdr, i
         packet.extract(hdr.long_order_message_long_order_non_modifiable_opt_fields_group.next);
         meta.long_order_message_long_order_non_modifiable_opt_fields_group_remaining = meta.long_order_message_long_order_non_modifiable_opt_fields_group_remaining - 1;
         transition select(meta.long_order_message_long_order_non_modifiable_opt_fields_group_remaining) {
-            8w0: read_long_order_message_long_order_non_modifiable_short_codes_group;
+            8w0: read_long_order_message_non_modifiable_short_codes_group;
             default: parse_long_order_message_long_order_non_modifiable_opt_fields_group;
         }
     }
 
-    state read_long_order_message_long_order_non_modifiable_short_codes_group {
-        packet.extract(hdr.long_order_message_long_order_non_modifiable_short_codes_group_header);
-        meta.long_order_message_long_order_non_modifiable_short_codes_group_remaining = hdr.long_order_message_long_order_non_modifiable_short_codes_group_header.num_in_group;
-        transition select(meta.long_order_message_long_order_non_modifiable_short_codes_group_remaining) {
-            8w0: read_long_order_message_long_order_modifiable_short_codes_group;
-            default: parse_long_order_message_long_order_non_modifiable_short_codes_group;
+    state read_long_order_message_non_modifiable_short_codes_group {
+        packet.extract(hdr.long_order_message_non_modifiable_short_codes_group_header);
+        meta.long_order_message_non_modifiable_short_codes_group_remaining = hdr.long_order_message_non_modifiable_short_codes_group_header.num_in_group;
+        transition select(meta.long_order_message_non_modifiable_short_codes_group_remaining) {
+            8w0: read_long_order_message_modifiable_short_codes_group;
+            default: parse_long_order_message_non_modifiable_short_codes_group;
         }
     }
 
-    state parse_long_order_message_long_order_non_modifiable_short_codes_group {
-        packet.extract(hdr.long_order_message_long_order_non_modifiable_short_codes_group.next);
-        meta.long_order_message_long_order_non_modifiable_short_codes_group_remaining = meta.long_order_message_long_order_non_modifiable_short_codes_group_remaining - 1;
-        transition select(meta.long_order_message_long_order_non_modifiable_short_codes_group_remaining) {
-            8w0: read_long_order_message_long_order_modifiable_short_codes_group;
-            default: parse_long_order_message_long_order_non_modifiable_short_codes_group;
+    state parse_long_order_message_non_modifiable_short_codes_group {
+        packet.extract(hdr.long_order_message_non_modifiable_short_codes_group.next);
+        meta.long_order_message_non_modifiable_short_codes_group_remaining = meta.long_order_message_non_modifiable_short_codes_group_remaining - 1;
+        transition select(meta.long_order_message_non_modifiable_short_codes_group_remaining) {
+            8w0: read_long_order_message_modifiable_short_codes_group;
+            default: parse_long_order_message_non_modifiable_short_codes_group;
         }
     }
 
-    state read_long_order_message_long_order_modifiable_short_codes_group {
-        packet.extract(hdr.long_order_message_long_order_modifiable_short_codes_group_header);
-        meta.long_order_message_long_order_modifiable_short_codes_group_remaining = hdr.long_order_message_long_order_modifiable_short_codes_group_header.num_in_group;
-        transition select(meta.long_order_message_long_order_modifiable_short_codes_group_remaining) {
+    state read_long_order_message_modifiable_short_codes_group {
+        packet.extract(hdr.long_order_message_modifiable_short_codes_group_header);
+        meta.long_order_message_modifiable_short_codes_group_remaining = hdr.long_order_message_modifiable_short_codes_group_header.num_in_group;
+        transition select(meta.long_order_message_modifiable_short_codes_group_remaining) {
             8w0: read_long_order_message_long_order_commercial_fields_group;
-            default: parse_long_order_message_long_order_modifiable_short_codes_group;
+            default: parse_long_order_message_modifiable_short_codes_group;
         }
     }
 
-    state parse_long_order_message_long_order_modifiable_short_codes_group {
-        packet.extract(hdr.long_order_message_long_order_modifiable_short_codes_group.next);
-        meta.long_order_message_long_order_modifiable_short_codes_group_remaining = meta.long_order_message_long_order_modifiable_short_codes_group_remaining - 1;
-        transition select(meta.long_order_message_long_order_modifiable_short_codes_group_remaining) {
+    state parse_long_order_message_modifiable_short_codes_group {
+        packet.extract(hdr.long_order_message_modifiable_short_codes_group.next);
+        meta.long_order_message_modifiable_short_codes_group_remaining = meta.long_order_message_modifiable_short_codes_group_remaining - 1;
+        transition select(meta.long_order_message_modifiable_short_codes_group_remaining) {
             8w0: read_long_order_message_long_order_commercial_fields_group;
-            default: parse_long_order_message_long_order_modifiable_short_codes_group;
+            default: parse_long_order_message_modifiable_short_codes_group;
         }
     }
 
@@ -1361,7 +1361,7 @@ parser EuronextOptiqDropcopygatewayParser(packet_in packet, out headers_t hdr, i
         packet.extract(hdr.long_order_message_long_order_additional_infos_group_header);
         meta.long_order_message_long_order_additional_infos_group_remaining = hdr.long_order_message_long_order_additional_infos_group_header.num_in_group;
         transition select(meta.long_order_message_long_order_additional_infos_group_remaining) {
-            8w0: read_long_order_message_long_order_short_codes_details_non_modifiable_group;
+            8w0: read_long_order_message_short_codes_details_non_modifiable_group;
             default: parse_long_order_message_long_order_additional_infos_group;
         }
     }
@@ -1370,81 +1370,81 @@ parser EuronextOptiqDropcopygatewayParser(packet_in packet, out headers_t hdr, i
         packet.extract(hdr.long_order_message_long_order_additional_infos_group.next);
         meta.long_order_message_long_order_additional_infos_group_remaining = meta.long_order_message_long_order_additional_infos_group_remaining - 1;
         transition select(meta.long_order_message_long_order_additional_infos_group_remaining) {
-            8w0: read_long_order_message_long_order_short_codes_details_non_modifiable_group;
+            8w0: read_long_order_message_short_codes_details_non_modifiable_group;
             default: parse_long_order_message_long_order_additional_infos_group;
         }
     }
 
-    state read_long_order_message_long_order_short_codes_details_non_modifiable_group {
-        packet.extract(hdr.long_order_message_long_order_short_codes_details_non_modifiable_group_header);
-        meta.long_order_message_long_order_short_codes_details_non_modifiable_group_remaining = hdr.long_order_message_long_order_short_codes_details_non_modifiable_group_header.num_in_group;
-        transition select(meta.long_order_message_long_order_short_codes_details_non_modifiable_group_remaining) {
-            8w0: read_long_order_message_long_order_short_codes_details_modifiable_group;
-            default: parse_long_order_message_long_order_short_codes_details_non_modifiable_group;
+    state read_long_order_message_short_codes_details_non_modifiable_group {
+        packet.extract(hdr.long_order_message_short_codes_details_non_modifiable_group_header);
+        meta.long_order_message_short_codes_details_non_modifiable_group_remaining = hdr.long_order_message_short_codes_details_non_modifiable_group_header.num_in_group;
+        transition select(meta.long_order_message_short_codes_details_non_modifiable_group_remaining) {
+            8w0: read_long_order_message_short_codes_details_modifiable_group;
+            default: parse_long_order_message_short_codes_details_non_modifiable_group;
         }
     }
 
-    state parse_long_order_message_long_order_short_codes_details_non_modifiable_group {
-        packet.extract(hdr.long_order_message_long_order_short_codes_details_non_modifiable_group.next);
-        meta.long_order_message_long_order_short_codes_details_non_modifiable_group_remaining = meta.long_order_message_long_order_short_codes_details_non_modifiable_group_remaining - 1;
-        transition select(meta.long_order_message_long_order_short_codes_details_non_modifiable_group_remaining) {
-            8w0: read_long_order_message_long_order_short_codes_details_modifiable_group;
-            default: parse_long_order_message_long_order_short_codes_details_non_modifiable_group;
+    state parse_long_order_message_short_codes_details_non_modifiable_group {
+        packet.extract(hdr.long_order_message_short_codes_details_non_modifiable_group.next);
+        meta.long_order_message_short_codes_details_non_modifiable_group_remaining = meta.long_order_message_short_codes_details_non_modifiable_group_remaining - 1;
+        transition select(meta.long_order_message_short_codes_details_non_modifiable_group_remaining) {
+            8w0: read_long_order_message_short_codes_details_modifiable_group;
+            default: parse_long_order_message_short_codes_details_non_modifiable_group;
         }
     }
 
-    state read_long_order_message_long_order_short_codes_details_modifiable_group {
-        packet.extract(hdr.long_order_message_long_order_short_codes_details_modifiable_group_header);
-        meta.long_order_message_long_order_short_codes_details_modifiable_group_remaining = hdr.long_order_message_long_order_short_codes_details_modifiable_group_header.num_in_group;
-        transition select(meta.long_order_message_long_order_short_codes_details_modifiable_group_remaining) {
+    state read_long_order_message_short_codes_details_modifiable_group {
+        packet.extract(hdr.long_order_message_short_codes_details_modifiable_group_header);
+        meta.long_order_message_short_codes_details_modifiable_group_remaining = hdr.long_order_message_short_codes_details_modifiable_group_header.num_in_group;
+        transition select(meta.long_order_message_short_codes_details_modifiable_group_remaining) {
             8w0: accept;
-            default: parse_long_order_message_long_order_short_codes_details_modifiable_group;
+            default: parse_long_order_message_short_codes_details_modifiable_group;
         }
     }
 
-    state parse_long_order_message_long_order_short_codes_details_modifiable_group {
-        packet.extract(hdr.long_order_message_long_order_short_codes_details_modifiable_group.next);
-        meta.long_order_message_long_order_short_codes_details_modifiable_group_remaining = meta.long_order_message_long_order_short_codes_details_modifiable_group_remaining - 1;
-        transition select(meta.long_order_message_long_order_short_codes_details_modifiable_group_remaining) {
+    state parse_long_order_message_short_codes_details_modifiable_group {
+        packet.extract(hdr.long_order_message_short_codes_details_modifiable_group.next);
+        meta.long_order_message_short_codes_details_modifiable_group_remaining = meta.long_order_message_short_codes_details_modifiable_group_remaining - 1;
+        transition select(meta.long_order_message_short_codes_details_modifiable_group_remaining) {
             8w0: accept;
-            default: parse_long_order_message_long_order_short_codes_details_modifiable_group;
+            default: parse_long_order_message_short_codes_details_modifiable_group;
         }
     }
 
     state parse_dc_short_order_reject_message {
         packet.extract(hdr.dc_short_order_reject_message);
         meta.dispatched = 1;
-        meta.dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group_remaining = hdr.dc_short_order_reject_message.num_in_group;
-        transition select(meta.dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group_remaining) {
-            8w0: read_dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group;
-            default: parse_dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group;
+        meta.dc_short_order_reject_message_modifiable_short_codes_group_remaining = hdr.dc_short_order_reject_message.num_in_group;
+        transition select(meta.dc_short_order_reject_message_modifiable_short_codes_group_remaining) {
+            8w0: read_dc_short_order_reject_message_short_codes_details_modifiable_group;
+            default: parse_dc_short_order_reject_message_modifiable_short_codes_group;
         }
     }
 
-    state parse_dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group {
-        packet.extract(hdr.dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group.next);
-        meta.dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group_remaining = meta.dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group_remaining - 1;
-        transition select(meta.dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group_remaining) {
-            8w0: read_dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group;
-            default: parse_dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group;
+    state parse_dc_short_order_reject_message_modifiable_short_codes_group {
+        packet.extract(hdr.dc_short_order_reject_message_modifiable_short_codes_group.next);
+        meta.dc_short_order_reject_message_modifiable_short_codes_group_remaining = meta.dc_short_order_reject_message_modifiable_short_codes_group_remaining - 1;
+        transition select(meta.dc_short_order_reject_message_modifiable_short_codes_group_remaining) {
+            8w0: read_dc_short_order_reject_message_short_codes_details_modifiable_group;
+            default: parse_dc_short_order_reject_message_modifiable_short_codes_group;
         }
     }
 
-    state read_dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group {
-        packet.extract(hdr.dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_header);
-        meta.dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_remaining = hdr.dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_header.num_in_group;
-        transition select(meta.dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_remaining) {
+    state read_dc_short_order_reject_message_short_codes_details_modifiable_group {
+        packet.extract(hdr.dc_short_order_reject_message_short_codes_details_modifiable_group_header);
+        meta.dc_short_order_reject_message_short_codes_details_modifiable_group_remaining = hdr.dc_short_order_reject_message_short_codes_details_modifiable_group_header.num_in_group;
+        transition select(meta.dc_short_order_reject_message_short_codes_details_modifiable_group_remaining) {
             8w0: accept;
-            default: parse_dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group;
+            default: parse_dc_short_order_reject_message_short_codes_details_modifiable_group;
         }
     }
 
-    state parse_dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group {
-        packet.extract(hdr.dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group.next);
-        meta.dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_remaining = meta.dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_remaining - 1;
-        transition select(meta.dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_remaining) {
+    state parse_dc_short_order_reject_message_short_codes_details_modifiable_group {
+        packet.extract(hdr.dc_short_order_reject_message_short_codes_details_modifiable_group.next);
+        meta.dc_short_order_reject_message_short_codes_details_modifiable_group_remaining = meta.dc_short_order_reject_message_short_codes_details_modifiable_group_remaining - 1;
+        transition select(meta.dc_short_order_reject_message_short_codes_details_modifiable_group_remaining) {
             8w0: accept;
-            default: parse_dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group;
+            default: parse_dc_short_order_reject_message_short_codes_details_modifiable_group;
         }
     }
 
@@ -1457,147 +1457,147 @@ parser EuronextOptiqDropcopygatewayParser(packet_in packet, out headers_t hdr, i
     state parse_dc_static_collars_message {
         packet.extract(hdr.dc_static_collars_message);
         meta.dispatched = 1;
-        meta.dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group_remaining = hdr.dc_static_collars_message.num_in_group;
-        transition select(meta.dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group_remaining) {
+        meta.dc_static_collars_message_static_collars_rep_group_remaining = hdr.dc_static_collars_message.num_in_group;
+        transition select(meta.dc_static_collars_message_static_collars_rep_group_remaining) {
             8w0: accept;
-            default: parse_dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group;
+            default: parse_dc_static_collars_message_static_collars_rep_group;
         }
     }
 
-    state parse_dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group {
-        packet.extract(hdr.dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group.next);
-        meta.dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group_remaining = meta.dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group_remaining - 1;
-        transition select(meta.dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group_remaining) {
+    state parse_dc_static_collars_message_static_collars_rep_group {
+        packet.extract(hdr.dc_static_collars_message_static_collars_rep_group.next);
+        meta.dc_static_collars_message_static_collars_rep_group_remaining = meta.dc_static_collars_message_static_collars_rep_group_remaining - 1;
+        transition select(meta.dc_static_collars_message_static_collars_rep_group_remaining) {
             8w0: accept;
-            default: parse_dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group;
+            default: parse_dc_static_collars_message_static_collars_rep_group;
         }
     }
 
     state parse_trade_bust_notification_message {
         packet.extract(hdr.trade_bust_notification_message);
         meta.dispatched = 1;
-        meta.trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group_remaining = hdr.trade_bust_notification_message.num_in_group;
-        transition select(meta.trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group_remaining) {
-            8w0: read_trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group;
-            default: parse_trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group;
+        meta.trade_bust_notification_message_short_codes_details_non_modifiable_group_remaining = hdr.trade_bust_notification_message.num_in_group;
+        transition select(meta.trade_bust_notification_message_short_codes_details_non_modifiable_group_remaining) {
+            8w0: read_trade_bust_notification_message_short_codes_details_modifiable_group;
+            default: parse_trade_bust_notification_message_short_codes_details_non_modifiable_group;
         }
     }
 
-    state parse_trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group {
-        packet.extract(hdr.trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group.next);
-        meta.trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group_remaining = meta.trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group_remaining - 1;
-        transition select(meta.trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group_remaining) {
-            8w0: read_trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group;
-            default: parse_trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group;
+    state parse_trade_bust_notification_message_short_codes_details_non_modifiable_group {
+        packet.extract(hdr.trade_bust_notification_message_short_codes_details_non_modifiable_group.next);
+        meta.trade_bust_notification_message_short_codes_details_non_modifiable_group_remaining = meta.trade_bust_notification_message_short_codes_details_non_modifiable_group_remaining - 1;
+        transition select(meta.trade_bust_notification_message_short_codes_details_non_modifiable_group_remaining) {
+            8w0: read_trade_bust_notification_message_short_codes_details_modifiable_group;
+            default: parse_trade_bust_notification_message_short_codes_details_non_modifiable_group;
         }
     }
 
-    state read_trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group {
-        packet.extract(hdr.trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_header);
-        meta.trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_remaining = hdr.trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_header.num_in_group;
-        transition select(meta.trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_remaining) {
+    state read_trade_bust_notification_message_short_codes_details_modifiable_group {
+        packet.extract(hdr.trade_bust_notification_message_short_codes_details_modifiable_group_header);
+        meta.trade_bust_notification_message_short_codes_details_modifiable_group_remaining = hdr.trade_bust_notification_message_short_codes_details_modifiable_group_header.num_in_group;
+        transition select(meta.trade_bust_notification_message_short_codes_details_modifiable_group_remaining) {
             8w0: accept;
-            default: parse_trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group;
+            default: parse_trade_bust_notification_message_short_codes_details_modifiable_group;
         }
     }
 
-    state parse_trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group {
-        packet.extract(hdr.trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group.next);
-        meta.trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_remaining = meta.trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_remaining - 1;
-        transition select(meta.trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_remaining) {
+    state parse_trade_bust_notification_message_short_codes_details_modifiable_group {
+        packet.extract(hdr.trade_bust_notification_message_short_codes_details_modifiable_group.next);
+        meta.trade_bust_notification_message_short_codes_details_modifiable_group_remaining = meta.trade_bust_notification_message_short_codes_details_modifiable_group_remaining - 1;
+        transition select(meta.trade_bust_notification_message_short_codes_details_modifiable_group_remaining) {
             8w0: accept;
-            default: parse_trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group;
+            default: parse_trade_bust_notification_message_short_codes_details_modifiable_group;
         }
     }
 
     state parse_dc_quote_message {
         packet.extract(hdr.dc_quote_message);
         meta.dispatched = 1;
-        meta.dc_quote_message_d_c_quote_message_bid_quoterep_group_remaining = hdr.dc_quote_message.num_in_group;
-        transition select(meta.dc_quote_message_d_c_quote_message_bid_quoterep_group_remaining) {
-            8w0: read_dc_quote_message_d_c_quote_message_offer_quoterep_group;
-            default: parse_dc_quote_message_d_c_quote_message_bid_quoterep_group;
+        meta.dc_quote_message_bid_quote_rep_group_remaining = hdr.dc_quote_message.num_in_group;
+        transition select(meta.dc_quote_message_bid_quote_rep_group_remaining) {
+            8w0: read_dc_quote_message_offer_quote_rep_group;
+            default: parse_dc_quote_message_bid_quote_rep_group;
         }
     }
 
-    state parse_dc_quote_message_d_c_quote_message_bid_quoterep_group {
-        packet.extract(hdr.dc_quote_message_d_c_quote_message_bid_quoterep_group.next);
-        meta.dc_quote_message_d_c_quote_message_bid_quoterep_group_remaining = meta.dc_quote_message_d_c_quote_message_bid_quoterep_group_remaining - 1;
-        transition select(meta.dc_quote_message_d_c_quote_message_bid_quoterep_group_remaining) {
-            8w0: read_dc_quote_message_d_c_quote_message_offer_quoterep_group;
-            default: parse_dc_quote_message_d_c_quote_message_bid_quoterep_group;
+    state parse_dc_quote_message_bid_quote_rep_group {
+        packet.extract(hdr.dc_quote_message_bid_quote_rep_group.next);
+        meta.dc_quote_message_bid_quote_rep_group_remaining = meta.dc_quote_message_bid_quote_rep_group_remaining - 1;
+        transition select(meta.dc_quote_message_bid_quote_rep_group_remaining) {
+            8w0: read_dc_quote_message_offer_quote_rep_group;
+            default: parse_dc_quote_message_bid_quote_rep_group;
         }
     }
 
-    state read_dc_quote_message_d_c_quote_message_offer_quoterep_group {
-        packet.extract(hdr.dc_quote_message_d_c_quote_message_offer_quoterep_group_header);
-        meta.dc_quote_message_d_c_quote_message_offer_quoterep_group_remaining = hdr.dc_quote_message_d_c_quote_message_offer_quoterep_group_header.num_in_group;
-        transition select(meta.dc_quote_message_d_c_quote_message_offer_quoterep_group_remaining) {
-            8w0: read_dc_quote_message_d_c_quote_message_clearing_dataset_group;
-            default: parse_dc_quote_message_d_c_quote_message_offer_quoterep_group;
+    state read_dc_quote_message_offer_quote_rep_group {
+        packet.extract(hdr.dc_quote_message_offer_quote_rep_group_header);
+        meta.dc_quote_message_offer_quote_rep_group_remaining = hdr.dc_quote_message_offer_quote_rep_group_header.num_in_group;
+        transition select(meta.dc_quote_message_offer_quote_rep_group_remaining) {
+            8w0: read_dc_quote_message_clearing_dataset_group;
+            default: parse_dc_quote_message_offer_quote_rep_group;
         }
     }
 
-    state parse_dc_quote_message_d_c_quote_message_offer_quoterep_group {
-        packet.extract(hdr.dc_quote_message_d_c_quote_message_offer_quoterep_group.next);
-        meta.dc_quote_message_d_c_quote_message_offer_quoterep_group_remaining = meta.dc_quote_message_d_c_quote_message_offer_quoterep_group_remaining - 1;
-        transition select(meta.dc_quote_message_d_c_quote_message_offer_quoterep_group_remaining) {
-            8w0: read_dc_quote_message_d_c_quote_message_clearing_dataset_group;
-            default: parse_dc_quote_message_d_c_quote_message_offer_quoterep_group;
+    state parse_dc_quote_message_offer_quote_rep_group {
+        packet.extract(hdr.dc_quote_message_offer_quote_rep_group.next);
+        meta.dc_quote_message_offer_quote_rep_group_remaining = meta.dc_quote_message_offer_quote_rep_group_remaining - 1;
+        transition select(meta.dc_quote_message_offer_quote_rep_group_remaining) {
+            8w0: read_dc_quote_message_clearing_dataset_group;
+            default: parse_dc_quote_message_offer_quote_rep_group;
         }
     }
 
-    state read_dc_quote_message_d_c_quote_message_clearing_dataset_group {
-        packet.extract(hdr.dc_quote_message_d_c_quote_message_clearing_dataset_group_header);
-        meta.dc_quote_message_d_c_quote_message_clearing_dataset_group_remaining = hdr.dc_quote_message_d_c_quote_message_clearing_dataset_group_header.num_in_group;
-        transition select(meta.dc_quote_message_d_c_quote_message_clearing_dataset_group_remaining) {
-            8w0: read_dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group;
-            default: parse_dc_quote_message_d_c_quote_message_clearing_dataset_group;
+    state read_dc_quote_message_clearing_dataset_group {
+        packet.extract(hdr.dc_quote_message_clearing_dataset_group_header);
+        meta.dc_quote_message_clearing_dataset_group_remaining = hdr.dc_quote_message_clearing_dataset_group_header.num_in_group;
+        transition select(meta.dc_quote_message_clearing_dataset_group_remaining) {
+            8w0: read_dc_quote_message_non_modifiable_short_codes_group;
+            default: parse_dc_quote_message_clearing_dataset_group;
         }
     }
 
-    state parse_dc_quote_message_d_c_quote_message_clearing_dataset_group {
-        packet.extract(hdr.dc_quote_message_d_c_quote_message_clearing_dataset_group.next);
-        meta.dc_quote_message_d_c_quote_message_clearing_dataset_group_remaining = meta.dc_quote_message_d_c_quote_message_clearing_dataset_group_remaining - 1;
-        transition select(meta.dc_quote_message_d_c_quote_message_clearing_dataset_group_remaining) {
-            8w0: read_dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group;
-            default: parse_dc_quote_message_d_c_quote_message_clearing_dataset_group;
+    state parse_dc_quote_message_clearing_dataset_group {
+        packet.extract(hdr.dc_quote_message_clearing_dataset_group.next);
+        meta.dc_quote_message_clearing_dataset_group_remaining = meta.dc_quote_message_clearing_dataset_group_remaining - 1;
+        transition select(meta.dc_quote_message_clearing_dataset_group_remaining) {
+            8w0: read_dc_quote_message_non_modifiable_short_codes_group;
+            default: parse_dc_quote_message_clearing_dataset_group;
         }
     }
 
-    state read_dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group {
-        packet.extract(hdr.dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_header);
-        meta.dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_remaining = hdr.dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_header.num_in_group;
-        transition select(meta.dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_remaining) {
-            8w0: read_dc_quote_message_d_c_quote_message_modifiable_short_codes_group;
-            default: parse_dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group;
+    state read_dc_quote_message_non_modifiable_short_codes_group {
+        packet.extract(hdr.dc_quote_message_non_modifiable_short_codes_group_header);
+        meta.dc_quote_message_non_modifiable_short_codes_group_remaining = hdr.dc_quote_message_non_modifiable_short_codes_group_header.num_in_group;
+        transition select(meta.dc_quote_message_non_modifiable_short_codes_group_remaining) {
+            8w0: read_dc_quote_message_modifiable_short_codes_group;
+            default: parse_dc_quote_message_non_modifiable_short_codes_group;
         }
     }
 
-    state parse_dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group {
-        packet.extract(hdr.dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group.next);
-        meta.dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_remaining = meta.dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_remaining - 1;
-        transition select(meta.dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_remaining) {
-            8w0: read_dc_quote_message_d_c_quote_message_modifiable_short_codes_group;
-            default: parse_dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group;
+    state parse_dc_quote_message_non_modifiable_short_codes_group {
+        packet.extract(hdr.dc_quote_message_non_modifiable_short_codes_group.next);
+        meta.dc_quote_message_non_modifiable_short_codes_group_remaining = meta.dc_quote_message_non_modifiable_short_codes_group_remaining - 1;
+        transition select(meta.dc_quote_message_non_modifiable_short_codes_group_remaining) {
+            8w0: read_dc_quote_message_modifiable_short_codes_group;
+            default: parse_dc_quote_message_non_modifiable_short_codes_group;
         }
     }
 
-    state read_dc_quote_message_d_c_quote_message_modifiable_short_codes_group {
-        packet.extract(hdr.dc_quote_message_d_c_quote_message_modifiable_short_codes_group_header);
-        meta.dc_quote_message_d_c_quote_message_modifiable_short_codes_group_remaining = hdr.dc_quote_message_d_c_quote_message_modifiable_short_codes_group_header.num_in_group;
-        transition select(meta.dc_quote_message_d_c_quote_message_modifiable_short_codes_group_remaining) {
+    state read_dc_quote_message_modifiable_short_codes_group {
+        packet.extract(hdr.dc_quote_message_modifiable_short_codes_group_header);
+        meta.dc_quote_message_modifiable_short_codes_group_remaining = hdr.dc_quote_message_modifiable_short_codes_group_header.num_in_group;
+        transition select(meta.dc_quote_message_modifiable_short_codes_group_remaining) {
             8w0: accept;
-            default: parse_dc_quote_message_d_c_quote_message_modifiable_short_codes_group;
+            default: parse_dc_quote_message_modifiable_short_codes_group;
         }
     }
 
-    state parse_dc_quote_message_d_c_quote_message_modifiable_short_codes_group {
-        packet.extract(hdr.dc_quote_message_d_c_quote_message_modifiable_short_codes_group.next);
-        meta.dc_quote_message_d_c_quote_message_modifiable_short_codes_group_remaining = meta.dc_quote_message_d_c_quote_message_modifiable_short_codes_group_remaining - 1;
-        transition select(meta.dc_quote_message_d_c_quote_message_modifiable_short_codes_group_remaining) {
+    state parse_dc_quote_message_modifiable_short_codes_group {
+        packet.extract(hdr.dc_quote_message_modifiable_short_codes_group.next);
+        meta.dc_quote_message_modifiable_short_codes_group_remaining = meta.dc_quote_message_modifiable_short_codes_group_remaining - 1;
+        transition select(meta.dc_quote_message_modifiable_short_codes_group_remaining) {
             8w0: accept;
-            default: parse_dc_quote_message_d_c_quote_message_modifiable_short_codes_group;
+            default: parse_dc_quote_message_modifiable_short_codes_group;
         }
     }
 
@@ -1628,19 +1628,19 @@ parser EuronextOptiqDropcopygatewayParser(packet_in packet, out headers_t hdr, i
     state parse_dc_short_trade_declaration_message {
         packet.extract(hdr.dc_short_trade_declaration_message);
         meta.dispatched = 1;
-        meta.dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group_remaining = hdr.dc_short_trade_declaration_message.num_in_group;
-        transition select(meta.dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group_remaining) {
+        meta.dc_short_trade_declaration_message_short_trade_declarations_group_remaining = hdr.dc_short_trade_declaration_message.num_in_group;
+        transition select(meta.dc_short_trade_declaration_message_short_trade_declarations_group_remaining) {
             8w0: accept;
-            default: parse_dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group;
+            default: parse_dc_short_trade_declaration_message_short_trade_declarations_group;
         }
     }
 
-    state parse_dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group {
-        packet.extract(hdr.dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group.next);
-        meta.dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group_remaining = meta.dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group_remaining - 1;
-        transition select(meta.dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group_remaining) {
+    state parse_dc_short_trade_declaration_message_short_trade_declarations_group {
+        packet.extract(hdr.dc_short_trade_declaration_message_short_trade_declarations_group.next);
+        meta.dc_short_trade_declaration_message_short_trade_declarations_group_remaining = meta.dc_short_trade_declaration_message_short_trade_declarations_group_remaining - 1;
+        transition select(meta.dc_short_trade_declaration_message_short_trade_declarations_group_remaining) {
             8w0: accept;
-            default: parse_dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group;
+            default: parse_dc_short_trade_declaration_message_short_trade_declarations_group;
         }
     }
 
@@ -1659,37 +1659,37 @@ parser EuronextOptiqDropcopygatewayParser(packet_in packet, out headers_t hdr, i
     state parse_dc_trade_message {
         packet.extract(hdr.dc_trade_message);
         meta.dispatched = 1;
-        meta.dc_trade_message_d_c_trade_message_matched_orders_group_remaining = hdr.dc_trade_message.num_in_group;
-        transition select(meta.dc_trade_message_d_c_trade_message_matched_orders_group_remaining) {
-            8w0: read_dc_trade_message_d_c_trade_message_matched_declarations_group;
-            default: parse_dc_trade_message_d_c_trade_message_matched_orders_group;
+        meta.dc_trade_message_matched_orders_group_remaining = hdr.dc_trade_message.num_in_group;
+        transition select(meta.dc_trade_message_matched_orders_group_remaining) {
+            8w0: read_dc_trade_message_matched_declarations_group;
+            default: parse_dc_trade_message_matched_orders_group;
         }
     }
 
-    state parse_dc_trade_message_d_c_trade_message_matched_orders_group {
-        packet.extract(hdr.dc_trade_message_d_c_trade_message_matched_orders_group.next);
-        meta.dc_trade_message_d_c_trade_message_matched_orders_group_remaining = meta.dc_trade_message_d_c_trade_message_matched_orders_group_remaining - 1;
-        transition select(meta.dc_trade_message_d_c_trade_message_matched_orders_group_remaining) {
-            8w0: read_dc_trade_message_d_c_trade_message_matched_declarations_group;
-            default: parse_dc_trade_message_d_c_trade_message_matched_orders_group;
+    state parse_dc_trade_message_matched_orders_group {
+        packet.extract(hdr.dc_trade_message_matched_orders_group.next);
+        meta.dc_trade_message_matched_orders_group_remaining = meta.dc_trade_message_matched_orders_group_remaining - 1;
+        transition select(meta.dc_trade_message_matched_orders_group_remaining) {
+            8w0: read_dc_trade_message_matched_declarations_group;
+            default: parse_dc_trade_message_matched_orders_group;
         }
     }
 
-    state read_dc_trade_message_d_c_trade_message_matched_declarations_group {
-        packet.extract(hdr.dc_trade_message_d_c_trade_message_matched_declarations_group_header);
-        meta.dc_trade_message_d_c_trade_message_matched_declarations_group_remaining = hdr.dc_trade_message_d_c_trade_message_matched_declarations_group_header.num_in_group;
-        transition select(meta.dc_trade_message_d_c_trade_message_matched_declarations_group_remaining) {
+    state read_dc_trade_message_matched_declarations_group {
+        packet.extract(hdr.dc_trade_message_matched_declarations_group_header);
+        meta.dc_trade_message_matched_declarations_group_remaining = hdr.dc_trade_message_matched_declarations_group_header.num_in_group;
+        transition select(meta.dc_trade_message_matched_declarations_group_remaining) {
             8w0: accept;
-            default: parse_dc_trade_message_d_c_trade_message_matched_declarations_group;
+            default: parse_dc_trade_message_matched_declarations_group;
         }
     }
 
-    state parse_dc_trade_message_d_c_trade_message_matched_declarations_group {
-        packet.extract(hdr.dc_trade_message_d_c_trade_message_matched_declarations_group.next);
-        meta.dc_trade_message_d_c_trade_message_matched_declarations_group_remaining = meta.dc_trade_message_d_c_trade_message_matched_declarations_group_remaining - 1;
-        transition select(meta.dc_trade_message_d_c_trade_message_matched_declarations_group_remaining) {
+    state parse_dc_trade_message_matched_declarations_group {
+        packet.extract(hdr.dc_trade_message_matched_declarations_group.next);
+        meta.dc_trade_message_matched_declarations_group_remaining = meta.dc_trade_message_matched_declarations_group_remaining - 1;
+        transition select(meta.dc_trade_message_matched_declarations_group_remaining) {
             8w0: accept;
-            default: parse_dc_trade_message_d_c_trade_message_matched_declarations_group;
+            default: parse_dc_trade_message_matched_declarations_group;
         }
     }
 
@@ -1702,55 +1702,55 @@ parser EuronextOptiqDropcopygatewayParser(packet_in packet, out headers_t hdr, i
     state parse_dc_quote_request_message {
         packet.extract(hdr.dc_quote_request_message);
         meta.dispatched = 1;
-        meta.dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group_remaining = hdr.dc_quote_request_message.num_in_group;
-        transition select(meta.dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group_remaining) {
-            8w0: read_dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group;
-            default: parse_dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group;
+        meta.dc_quote_request_message_non_modifiable_short_codes_group_remaining = hdr.dc_quote_request_message.num_in_group;
+        transition select(meta.dc_quote_request_message_non_modifiable_short_codes_group_remaining) {
+            8w0: read_dc_quote_request_message_short_codes_details_non_modifiable_group;
+            default: parse_dc_quote_request_message_non_modifiable_short_codes_group;
         }
     }
 
-    state parse_dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group {
-        packet.extract(hdr.dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group.next);
-        meta.dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group_remaining = meta.dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group_remaining - 1;
-        transition select(meta.dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group_remaining) {
-            8w0: read_dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group;
-            default: parse_dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group;
+    state parse_dc_quote_request_message_non_modifiable_short_codes_group {
+        packet.extract(hdr.dc_quote_request_message_non_modifiable_short_codes_group.next);
+        meta.dc_quote_request_message_non_modifiable_short_codes_group_remaining = meta.dc_quote_request_message_non_modifiable_short_codes_group_remaining - 1;
+        transition select(meta.dc_quote_request_message_non_modifiable_short_codes_group_remaining) {
+            8w0: read_dc_quote_request_message_short_codes_details_non_modifiable_group;
+            default: parse_dc_quote_request_message_non_modifiable_short_codes_group;
         }
     }
 
-    state read_dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group {
-        packet.extract(hdr.dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_header);
-        meta.dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_remaining = hdr.dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_header.num_in_group;
-        transition select(meta.dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_remaining) {
-            8w0: read_dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group;
-            default: parse_dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group;
+    state read_dc_quote_request_message_short_codes_details_non_modifiable_group {
+        packet.extract(hdr.dc_quote_request_message_short_codes_details_non_modifiable_group_header);
+        meta.dc_quote_request_message_short_codes_details_non_modifiable_group_remaining = hdr.dc_quote_request_message_short_codes_details_non_modifiable_group_header.num_in_group;
+        transition select(meta.dc_quote_request_message_short_codes_details_non_modifiable_group_remaining) {
+            8w0: read_dc_quote_request_message_rfq_optional_fields_group;
+            default: parse_dc_quote_request_message_short_codes_details_non_modifiable_group;
         }
     }
 
-    state parse_dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group {
-        packet.extract(hdr.dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group.next);
-        meta.dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_remaining = meta.dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_remaining - 1;
-        transition select(meta.dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_remaining) {
-            8w0: read_dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group;
-            default: parse_dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group;
+    state parse_dc_quote_request_message_short_codes_details_non_modifiable_group {
+        packet.extract(hdr.dc_quote_request_message_short_codes_details_non_modifiable_group.next);
+        meta.dc_quote_request_message_short_codes_details_non_modifiable_group_remaining = meta.dc_quote_request_message_short_codes_details_non_modifiable_group_remaining - 1;
+        transition select(meta.dc_quote_request_message_short_codes_details_non_modifiable_group_remaining) {
+            8w0: read_dc_quote_request_message_rfq_optional_fields_group;
+            default: parse_dc_quote_request_message_short_codes_details_non_modifiable_group;
         }
     }
 
-    state read_dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group {
-        packet.extract(hdr.dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_header);
-        meta.dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_remaining = hdr.dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_header.num_in_group;
-        transition select(meta.dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_remaining) {
+    state read_dc_quote_request_message_rfq_optional_fields_group {
+        packet.extract(hdr.dc_quote_request_message_rfq_optional_fields_group_header);
+        meta.dc_quote_request_message_rfq_optional_fields_group_remaining = hdr.dc_quote_request_message_rfq_optional_fields_group_header.num_in_group;
+        transition select(meta.dc_quote_request_message_rfq_optional_fields_group_remaining) {
             8w0: accept;
-            default: parse_dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group;
+            default: parse_dc_quote_request_message_rfq_optional_fields_group;
         }
     }
 
-    state parse_dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group {
-        packet.extract(hdr.dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group.next);
-        meta.dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_remaining = meta.dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_remaining - 1;
-        transition select(meta.dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_remaining) {
+    state parse_dc_quote_request_message_rfq_optional_fields_group {
+        packet.extract(hdr.dc_quote_request_message_rfq_optional_fields_group.next);
+        meta.dc_quote_request_message_rfq_optional_fields_group_remaining = meta.dc_quote_request_message_rfq_optional_fields_group_remaining - 1;
+        transition select(meta.dc_quote_request_message_rfq_optional_fields_group_remaining) {
             8w0: accept;
-            default: parse_dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group;
+            default: parse_dc_quote_request_message_rfq_optional_fields_group;
         }
     }
 
@@ -1801,10 +1801,10 @@ control EuronextOptiqDropcopygatewayDeparser(packet_out packet, in headers_t hdr
         packet.emit(hdr.long_order_message_long_order_clearing_fields_group);
         packet.emit(hdr.long_order_message_long_order_non_modifiable_opt_fields_group_header);
         packet.emit(hdr.long_order_message_long_order_non_modifiable_opt_fields_group);
-        packet.emit(hdr.long_order_message_long_order_non_modifiable_short_codes_group_header);
-        packet.emit(hdr.long_order_message_long_order_non_modifiable_short_codes_group);
-        packet.emit(hdr.long_order_message_long_order_modifiable_short_codes_group_header);
-        packet.emit(hdr.long_order_message_long_order_modifiable_short_codes_group);
+        packet.emit(hdr.long_order_message_non_modifiable_short_codes_group_header);
+        packet.emit(hdr.long_order_message_non_modifiable_short_codes_group);
+        packet.emit(hdr.long_order_message_modifiable_short_codes_group_header);
+        packet.emit(hdr.long_order_message_modifiable_short_codes_group);
         packet.emit(hdr.long_order_message_long_order_commercial_fields_group_header);
         packet.emit(hdr.long_order_message_long_order_commercial_fields_group);
         packet.emit(hdr.long_order_message_long_order_modifiable_commercial_investor_field_group_header);
@@ -1819,50 +1819,50 @@ control EuronextOptiqDropcopygatewayDeparser(packet_out packet, in headers_t hdr
         packet.emit(hdr.long_order_message_long_order_optional_fields_derivatives_group);
         packet.emit(hdr.long_order_message_long_order_additional_infos_group_header);
         packet.emit(hdr.long_order_message_long_order_additional_infos_group);
-        packet.emit(hdr.long_order_message_long_order_short_codes_details_non_modifiable_group_header);
-        packet.emit(hdr.long_order_message_long_order_short_codes_details_non_modifiable_group);
-        packet.emit(hdr.long_order_message_long_order_short_codes_details_modifiable_group_header);
-        packet.emit(hdr.long_order_message_long_order_short_codes_details_modifiable_group);
+        packet.emit(hdr.long_order_message_short_codes_details_non_modifiable_group_header);
+        packet.emit(hdr.long_order_message_short_codes_details_non_modifiable_group);
+        packet.emit(hdr.long_order_message_short_codes_details_modifiable_group_header);
+        packet.emit(hdr.long_order_message_short_codes_details_modifiable_group);
         packet.emit(hdr.dc_short_order_reject_message);
-        packet.emit(hdr.dc_short_order_reject_message_d_c_short_order_reject_message_modifiable_short_codes_group);
-        packet.emit(hdr.dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group_header);
-        packet.emit(hdr.dc_short_order_reject_message_d_c_short_order_reject_message_short_codes_details_modifiable_group);
+        packet.emit(hdr.dc_short_order_reject_message_modifiable_short_codes_group);
+        packet.emit(hdr.dc_short_order_reject_message_short_codes_details_modifiable_group_header);
+        packet.emit(hdr.dc_short_order_reject_message_short_codes_details_modifiable_group);
         packet.emit(hdr.dc_short_trade_cancellation_message);
         packet.emit(hdr.dc_static_collars_message);
-        packet.emit(hdr.dc_static_collars_message_d_c_static_collars_message_static_collarsrep_group);
+        packet.emit(hdr.dc_static_collars_message_static_collars_rep_group);
         packet.emit(hdr.trade_bust_notification_message);
-        packet.emit(hdr.trade_bust_notification_message_trade_bust_notification_short_codes_details_non_modifiable_group);
-        packet.emit(hdr.trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group_header);
-        packet.emit(hdr.trade_bust_notification_message_trade_bust_notification_short_codes_details_modifiable_group);
+        packet.emit(hdr.trade_bust_notification_message_short_codes_details_non_modifiable_group);
+        packet.emit(hdr.trade_bust_notification_message_short_codes_details_modifiable_group_header);
+        packet.emit(hdr.trade_bust_notification_message_short_codes_details_modifiable_group);
         packet.emit(hdr.dc_quote_message);
-        packet.emit(hdr.dc_quote_message_d_c_quote_message_bid_quoterep_group);
-        packet.emit(hdr.dc_quote_message_d_c_quote_message_offer_quoterep_group_header);
-        packet.emit(hdr.dc_quote_message_d_c_quote_message_offer_quoterep_group);
-        packet.emit(hdr.dc_quote_message_d_c_quote_message_clearing_dataset_group_header);
-        packet.emit(hdr.dc_quote_message_d_c_quote_message_clearing_dataset_group);
-        packet.emit(hdr.dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group_header);
-        packet.emit(hdr.dc_quote_message_d_c_quote_message_non_modifiable_short_codes_group);
-        packet.emit(hdr.dc_quote_message_d_c_quote_message_modifiable_short_codes_group_header);
-        packet.emit(hdr.dc_quote_message_d_c_quote_message_modifiable_short_codes_group);
+        packet.emit(hdr.dc_quote_message_bid_quote_rep_group);
+        packet.emit(hdr.dc_quote_message_offer_quote_rep_group_header);
+        packet.emit(hdr.dc_quote_message_offer_quote_rep_group);
+        packet.emit(hdr.dc_quote_message_clearing_dataset_group_header);
+        packet.emit(hdr.dc_quote_message_clearing_dataset_group);
+        packet.emit(hdr.dc_quote_message_non_modifiable_short_codes_group_header);
+        packet.emit(hdr.dc_quote_message_non_modifiable_short_codes_group);
+        packet.emit(hdr.dc_quote_message_modifiable_short_codes_group_header);
+        packet.emit(hdr.dc_quote_message_modifiable_short_codes_group);
         packet.emit(hdr.dcafqrfe_message);
         packet.emit(hdr.dc_declaration_new_message);
         packet.emit(hdr.dc_short_declaration_reject_message);
         packet.emit(hdr.dc_short_declaration_cancel_message);
         packet.emit(hdr.dc_short_trade_declaration_message);
-        packet.emit(hdr.dc_short_trade_declaration_message_d_c_short_trade_declaration_message_short_trade_declarations_group);
+        packet.emit(hdr.dc_short_trade_declaration_message_short_trade_declarations_group);
         packet.emit(hdr.dc_short_trade_declaration_cancellation_message);
         packet.emit(hdr.dc_trade_bust_declaration_message);
         packet.emit(hdr.dc_trade_message);
-        packet.emit(hdr.dc_trade_message_d_c_trade_message_matched_orders_group);
-        packet.emit(hdr.dc_trade_message_d_c_trade_message_matched_declarations_group_header);
-        packet.emit(hdr.dc_trade_message_d_c_trade_message_matched_declarations_group);
+        packet.emit(hdr.dc_trade_message_matched_orders_group);
+        packet.emit(hdr.dc_trade_message_matched_declarations_group_header);
+        packet.emit(hdr.dc_trade_message_matched_declarations_group);
         packet.emit(hdr.dc_short_declaration_fill_message);
         packet.emit(hdr.dc_quote_request_message);
-        packet.emit(hdr.dc_quote_request_message_d_c_quote_request_message_non_modifiable_short_codes_group);
-        packet.emit(hdr.dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group_header);
-        packet.emit(hdr.dc_quote_request_message_d_c_quote_request_message_short_codes_details_non_modifiable_group);
-        packet.emit(hdr.dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group_header);
-        packet.emit(hdr.dc_quote_request_message_d_c_quote_request_message_rf_q_optional_fields_group);
+        packet.emit(hdr.dc_quote_request_message_non_modifiable_short_codes_group);
+        packet.emit(hdr.dc_quote_request_message_short_codes_details_non_modifiable_group_header);
+        packet.emit(hdr.dc_quote_request_message_short_codes_details_non_modifiable_group);
+        packet.emit(hdr.dc_quote_request_message_rfq_optional_fields_group_header);
+        packet.emit(hdr.dc_quote_request_message_rfq_optional_fields_group);
         packet.emit(hdr.dc_clear_book_message);
     }
 }

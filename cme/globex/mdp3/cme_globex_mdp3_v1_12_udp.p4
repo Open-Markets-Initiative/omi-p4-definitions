@@ -1160,13 +1160,13 @@ header md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_
     bit<8> padding_1;
 }
 
-header md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_header_t {
+header md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_header_t {
     bit<16> block_length;
     bit<40> padding_5;
     bit<8> num_in_group;
 }
 
-header md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_t {
+header md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_t {
     bit<64> order_id;
     bit<64> md_order_priority_optional;
     bit<32> md_display_qty_optional;
@@ -1202,13 +1202,13 @@ header md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_s
     bit<48> padding_6;
 }
 
-header md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_header_t {
+header md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_header_t {
     bit<16> block_length;
     bit<40> padding_5;
     bit<8> num_in_group;
 }
 
-header md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_t {
+header md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_t {
     bit<64> order_id;
     bit<32> last_qty;
     bit<32> padding_4;
@@ -1281,7 +1281,7 @@ header snapshot_full_refresh_tcp_long_qty_t {
     bit<8> num_in_group;
 }
 
-header snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_t {
+header snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_t {
     bit<64> md_entry_px_optional_ex;
     bit<64> md_entry_size_optional;
     bit<32> number_of_orders_optional;
@@ -1354,16 +1354,16 @@ header market_data_request_t {
     bit<8> num_in_group;
 }
 
-header market_data_request_market_data_request_security_group_t {
+header market_data_request_requested_security_group_t {
     bit<48> security_group;
 }
 
-header market_data_request_market_data_request_related_symbol_group_header_t {
+header market_data_request_related_symbol_group_header_t {
     bit<16> block_length;
     bit<8> num_in_group;
 }
 
-header market_data_request_market_data_request_related_symbol_group_t {
+header market_data_request_related_symbol_group_t {
     bit<32> security_id;
 }
 
@@ -1401,16 +1401,16 @@ header security_list_request_t {
     bit<8> num_in_group;
 }
 
-header security_list_request_security_list_request_security_group_t {
+header security_list_request_requested_security_group_t {
     bit<48> security_group;
 }
 
-header security_list_request_security_list_request_related_symbol_group_header_t {
+header security_list_request_related_symbol_group_header_t {
     bit<16> block_length;
     bit<8> num_in_group;
 }
 
-header security_list_request_security_list_request_related_symbol_group_t {
+header security_list_request_related_symbol_group_t {
     bit<32> security_id;
 }
 
@@ -1421,16 +1421,16 @@ header security_status_request_t {
     bit<8> num_in_group;
 }
 
-header security_status_request_security_status_request_security_group_t {
+header security_status_request_requested_security_group_t {
     bit<48> security_group;
 }
 
-header security_status_request_security_status_request_related_symbol_group_header_t {
+header security_status_request_related_symbol_group_header_t {
     bit<16> block_length;
     bit<8> num_in_group;
 }
 
-header security_status_request_security_status_request_related_symbol_group_t {
+header security_status_request_related_symbol_group_t {
     bit<32> security_id;
 }
 
@@ -1484,21 +1484,21 @@ struct metadata_t {
     bit<8> md_instrument_definition_fx_fx_lot_type_rules_group_remaining;
     bit<8> md_instrument_definition_fx_trading_sessions_group_remaining;
     bit<8> md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_remaining;
-    bit<8> md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_remaining;
+    bit<8> md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_remaining;
     bit<8> md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_remaining;
-    bit<8> md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_remaining;
+    bit<8> md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_remaining;
     bit<8> md_incremental_refresh_volume_long_qty_incremental_refresh_volume_long_group_remaining;
     bit<8> md_incremental_refresh_session_statistics_long_qty_incremental_refresh_session_statistics_long_group_remaining;
-    bit<8> snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_remaining;
+    bit<8> snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_remaining;
     bit<8> snapshot_full_refresh_long_qty_snapshot_full_refresh_long_group_remaining;
-    bit<8> market_data_request_market_data_request_security_group_remaining;
-    bit<8> market_data_request_market_data_request_related_symbol_group_remaining;
+    bit<8> market_data_request_requested_security_group_remaining;
+    bit<8> market_data_request_related_symbol_group_remaining;
     bit<8> request_ack_request_ack_security_group_remaining;
     bit<8> request_ack_request_ack_related_symbol_group_remaining;
-    bit<8> security_list_request_security_list_request_security_group_remaining;
-    bit<8> security_list_request_security_list_request_related_symbol_group_remaining;
-    bit<8> security_status_request_security_status_request_security_group_remaining;
-    bit<8> security_status_request_security_status_request_related_symbol_group_remaining;
+    bit<8> security_list_request_requested_security_group_remaining;
+    bit<8> security_list_request_related_symbol_group_remaining;
+    bit<8> security_status_request_requested_security_group_remaining;
+    bit<8> security_status_request_related_symbol_group_remaining;
 }
 
 struct headers_t {
@@ -1602,18 +1602,18 @@ struct headers_t {
     md_instrument_definition_fx_trading_sessions_group_t md_instrument_definition_fx_trading_sessions_group[MAX_MESSAGES];
     md_incremental_refresh_book_long_qty_t md_incremental_refresh_book_long_qty;
     md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_t md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group[MAX_MESSAGES];
-    md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_header_t md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_header;
-    md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_t md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group[MAX_MESSAGES];
+    md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_header_t md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_header;
+    md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_t md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group[MAX_MESSAGES];
     md_incremental_refresh_trade_summary_long_qty_t md_incremental_refresh_trade_summary_long_qty;
     md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_t md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group[MAX_MESSAGES];
-    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_header_t md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_header;
-    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_t md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group[MAX_MESSAGES];
+    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_header_t md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_header;
+    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_t md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group[MAX_MESSAGES];
     md_incremental_refresh_volume_long_qty_t md_incremental_refresh_volume_long_qty;
     md_incremental_refresh_volume_long_qty_incremental_refresh_volume_long_group_t md_incremental_refresh_volume_long_qty_incremental_refresh_volume_long_group[MAX_MESSAGES];
     md_incremental_refresh_session_statistics_long_qty_t md_incremental_refresh_session_statistics_long_qty;
     md_incremental_refresh_session_statistics_long_qty_incremental_refresh_session_statistics_long_group_t md_incremental_refresh_session_statistics_long_qty_incremental_refresh_session_statistics_long_group[MAX_MESSAGES];
     snapshot_full_refresh_tcp_long_qty_t snapshot_full_refresh_tcp_long_qty;
-    snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_t snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group[MAX_MESSAGES];
+    snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_t snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group[MAX_MESSAGES];
     snapshot_full_refresh_long_qty_t snapshot_full_refresh_long_qty;
     snapshot_full_refresh_long_qty_snapshot_full_refresh_long_group_t snapshot_full_refresh_long_qty_snapshot_full_refresh_long_group[MAX_MESSAGES];
     negotiate_t negotiate;
@@ -1621,22 +1621,22 @@ struct headers_t {
     negotiation_response_t negotiation_response;
     terminate_t terminate;
     market_data_request_t market_data_request;
-    market_data_request_market_data_request_security_group_t market_data_request_market_data_request_security_group[MAX_MESSAGES];
-    market_data_request_market_data_request_related_symbol_group_header_t market_data_request_market_data_request_related_symbol_group_header;
-    market_data_request_market_data_request_related_symbol_group_t market_data_request_market_data_request_related_symbol_group[MAX_MESSAGES];
+    market_data_request_requested_security_group_t market_data_request_requested_security_group[MAX_MESSAGES];
+    market_data_request_related_symbol_group_header_t market_data_request_related_symbol_group_header;
+    market_data_request_related_symbol_group_t market_data_request_related_symbol_group[MAX_MESSAGES];
     request_ack_t request_ack;
     request_ack_request_ack_security_group_t request_ack_request_ack_security_group[MAX_MESSAGES];
     request_ack_request_ack_related_symbol_group_header_t request_ack_request_ack_related_symbol_group_header;
     request_ack_request_ack_related_symbol_group_t request_ack_request_ack_related_symbol_group[MAX_MESSAGES];
     request_reject_t request_reject;
     security_list_request_t security_list_request;
-    security_list_request_security_list_request_security_group_t security_list_request_security_list_request_security_group[MAX_MESSAGES];
-    security_list_request_security_list_request_related_symbol_group_header_t security_list_request_security_list_request_related_symbol_group_header;
-    security_list_request_security_list_request_related_symbol_group_t security_list_request_security_list_request_related_symbol_group[MAX_MESSAGES];
+    security_list_request_requested_security_group_t security_list_request_requested_security_group[MAX_MESSAGES];
+    security_list_request_related_symbol_group_header_t security_list_request_related_symbol_group_header;
+    security_list_request_related_symbol_group_t security_list_request_related_symbol_group[MAX_MESSAGES];
     security_status_request_t security_status_request;
-    security_status_request_security_status_request_security_group_t security_status_request_security_status_request_security_group[MAX_MESSAGES];
-    security_status_request_security_status_request_related_symbol_group_header_t security_status_request_security_status_request_related_symbol_group_header;
-    security_status_request_security_status_request_related_symbol_group_t security_status_request_security_status_request_related_symbol_group[MAX_MESSAGES];
+    security_status_request_requested_security_group_t security_status_request_requested_security_group[MAX_MESSAGES];
+    security_status_request_related_symbol_group_header_t security_status_request_related_symbol_group_header;
+    security_status_request_related_symbol_group_t security_status_request_related_symbol_group[MAX_MESSAGES];
 }
 
 parser CmeGlobexMdp3UdpParser(packet_in packet, out headers_t hdr, inout metadata_t meta, inout standard_metadata_t standard_metadata) {
@@ -2582,7 +2582,7 @@ parser CmeGlobexMdp3UdpParser(packet_in packet, out headers_t hdr, inout metadat
         meta.dispatched = 1;
         meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_remaining = hdr.md_incremental_refresh_book_long_qty.num_in_group;
         transition select(meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_remaining) {
-            8w0: read_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group;
+            8w0: read_md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group;
             default: parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group;
         }
     }
@@ -2591,26 +2591,26 @@ parser CmeGlobexMdp3UdpParser(packet_in packet, out headers_t hdr, inout metadat
         packet.extract(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group.next);
         meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_remaining = meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_remaining - 1;
         transition select(meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_remaining) {
-            8w0: read_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group;
+            8w0: read_md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group;
             default: parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group;
         }
     }
 
-    state read_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group {
-        packet.extract(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_header);
-        meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_remaining = hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_header.num_in_group;
-        transition select(meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_remaining) {
+    state read_md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group {
+        packet.extract(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_header);
+        meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_remaining = hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_header.num_in_group;
+        transition select(meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group;
+            default: parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group;
         }
     }
 
-    state parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group {
-        packet.extract(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group.next);
-        meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_remaining = meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_remaining - 1;
-        transition select(meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_remaining) {
+    state parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group {
+        packet.extract(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group.next);
+        meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_remaining = meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_remaining - 1;
+        transition select(meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group;
+            default: parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group;
         }
     }
 
@@ -2619,7 +2619,7 @@ parser CmeGlobexMdp3UdpParser(packet_in packet, out headers_t hdr, inout metadat
         meta.dispatched = 1;
         meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_remaining = hdr.md_incremental_refresh_trade_summary_long_qty.num_in_group;
         transition select(meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_remaining) {
-            8w0: read_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group;
+            8w0: read_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group;
             default: parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group;
         }
     }
@@ -2628,26 +2628,26 @@ parser CmeGlobexMdp3UdpParser(packet_in packet, out headers_t hdr, inout metadat
         packet.extract(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group.next);
         meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_remaining = meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_remaining - 1;
         transition select(meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_remaining) {
-            8w0: read_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group;
+            8w0: read_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group;
             default: parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group;
         }
     }
 
-    state read_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group {
-        packet.extract(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_header);
-        meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_remaining = hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_header.num_in_group;
-        transition select(meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_remaining) {
+    state read_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group {
+        packet.extract(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_header);
+        meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_remaining = hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_header.num_in_group;
+        transition select(meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group;
+            default: parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group;
         }
     }
 
-    state parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group {
-        packet.extract(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group.next);
-        meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_remaining = meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_remaining - 1;
-        transition select(meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_remaining) {
+    state parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group {
+        packet.extract(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group.next);
+        meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_remaining = meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_remaining - 1;
+        transition select(meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group;
+            default: parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group;
         }
     }
 
@@ -2692,19 +2692,19 @@ parser CmeGlobexMdp3UdpParser(packet_in packet, out headers_t hdr, inout metadat
     state parse_snapshot_full_refresh_tcp_long_qty {
         packet.extract(hdr.snapshot_full_refresh_tcp_long_qty);
         meta.dispatched = 1;
-        meta.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_remaining = hdr.snapshot_full_refresh_tcp_long_qty.num_in_group;
-        transition select(meta.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_remaining) {
+        meta.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_remaining = hdr.snapshot_full_refresh_tcp_long_qty.num_in_group;
+        transition select(meta.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_remaining) {
             8w0: accept;
-            default: parse_snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group;
+            default: parse_snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group;
         }
     }
 
-    state parse_snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group {
-        packet.extract(hdr.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group.next);
-        meta.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_remaining = meta.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_remaining - 1;
-        transition select(meta.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_remaining) {
+    state parse_snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group {
+        packet.extract(hdr.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group.next);
+        meta.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_remaining = meta.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_remaining - 1;
+        transition select(meta.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_remaining) {
             8w0: accept;
-            default: parse_snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group;
+            default: parse_snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group;
         }
     }
 
@@ -2771,37 +2771,37 @@ parser CmeGlobexMdp3UdpParser(packet_in packet, out headers_t hdr, inout metadat
     state parse_market_data_request {
         packet.extract(hdr.market_data_request);
         meta.dispatched = 1;
-        meta.market_data_request_market_data_request_security_group_remaining = hdr.market_data_request.num_in_group;
-        transition select(meta.market_data_request_market_data_request_security_group_remaining) {
-            8w0: read_market_data_request_market_data_request_related_symbol_group;
-            default: parse_market_data_request_market_data_request_security_group;
+        meta.market_data_request_requested_security_group_remaining = hdr.market_data_request.num_in_group;
+        transition select(meta.market_data_request_requested_security_group_remaining) {
+            8w0: read_market_data_request_related_symbol_group;
+            default: parse_market_data_request_requested_security_group;
         }
     }
 
-    state parse_market_data_request_market_data_request_security_group {
-        packet.extract(hdr.market_data_request_market_data_request_security_group.next);
-        meta.market_data_request_market_data_request_security_group_remaining = meta.market_data_request_market_data_request_security_group_remaining - 1;
-        transition select(meta.market_data_request_market_data_request_security_group_remaining) {
-            8w0: read_market_data_request_market_data_request_related_symbol_group;
-            default: parse_market_data_request_market_data_request_security_group;
+    state parse_market_data_request_requested_security_group {
+        packet.extract(hdr.market_data_request_requested_security_group.next);
+        meta.market_data_request_requested_security_group_remaining = meta.market_data_request_requested_security_group_remaining - 1;
+        transition select(meta.market_data_request_requested_security_group_remaining) {
+            8w0: read_market_data_request_related_symbol_group;
+            default: parse_market_data_request_requested_security_group;
         }
     }
 
-    state read_market_data_request_market_data_request_related_symbol_group {
-        packet.extract(hdr.market_data_request_market_data_request_related_symbol_group_header);
-        meta.market_data_request_market_data_request_related_symbol_group_remaining = hdr.market_data_request_market_data_request_related_symbol_group_header.num_in_group;
-        transition select(meta.market_data_request_market_data_request_related_symbol_group_remaining) {
+    state read_market_data_request_related_symbol_group {
+        packet.extract(hdr.market_data_request_related_symbol_group_header);
+        meta.market_data_request_related_symbol_group_remaining = hdr.market_data_request_related_symbol_group_header.num_in_group;
+        transition select(meta.market_data_request_related_symbol_group_remaining) {
             8w0: accept;
-            default: parse_market_data_request_market_data_request_related_symbol_group;
+            default: parse_market_data_request_related_symbol_group;
         }
     }
 
-    state parse_market_data_request_market_data_request_related_symbol_group {
-        packet.extract(hdr.market_data_request_market_data_request_related_symbol_group.next);
-        meta.market_data_request_market_data_request_related_symbol_group_remaining = meta.market_data_request_market_data_request_related_symbol_group_remaining - 1;
-        transition select(meta.market_data_request_market_data_request_related_symbol_group_remaining) {
+    state parse_market_data_request_related_symbol_group {
+        packet.extract(hdr.market_data_request_related_symbol_group.next);
+        meta.market_data_request_related_symbol_group_remaining = meta.market_data_request_related_symbol_group_remaining - 1;
+        transition select(meta.market_data_request_related_symbol_group_remaining) {
             8w0: accept;
-            default: parse_market_data_request_market_data_request_related_symbol_group;
+            default: parse_market_data_request_related_symbol_group;
         }
     }
 
@@ -2851,74 +2851,74 @@ parser CmeGlobexMdp3UdpParser(packet_in packet, out headers_t hdr, inout metadat
     state parse_security_list_request {
         packet.extract(hdr.security_list_request);
         meta.dispatched = 1;
-        meta.security_list_request_security_list_request_security_group_remaining = hdr.security_list_request.num_in_group;
-        transition select(meta.security_list_request_security_list_request_security_group_remaining) {
-            8w0: read_security_list_request_security_list_request_related_symbol_group;
-            default: parse_security_list_request_security_list_request_security_group;
+        meta.security_list_request_requested_security_group_remaining = hdr.security_list_request.num_in_group;
+        transition select(meta.security_list_request_requested_security_group_remaining) {
+            8w0: read_security_list_request_related_symbol_group;
+            default: parse_security_list_request_requested_security_group;
         }
     }
 
-    state parse_security_list_request_security_list_request_security_group {
-        packet.extract(hdr.security_list_request_security_list_request_security_group.next);
-        meta.security_list_request_security_list_request_security_group_remaining = meta.security_list_request_security_list_request_security_group_remaining - 1;
-        transition select(meta.security_list_request_security_list_request_security_group_remaining) {
-            8w0: read_security_list_request_security_list_request_related_symbol_group;
-            default: parse_security_list_request_security_list_request_security_group;
+    state parse_security_list_request_requested_security_group {
+        packet.extract(hdr.security_list_request_requested_security_group.next);
+        meta.security_list_request_requested_security_group_remaining = meta.security_list_request_requested_security_group_remaining - 1;
+        transition select(meta.security_list_request_requested_security_group_remaining) {
+            8w0: read_security_list_request_related_symbol_group;
+            default: parse_security_list_request_requested_security_group;
         }
     }
 
-    state read_security_list_request_security_list_request_related_symbol_group {
-        packet.extract(hdr.security_list_request_security_list_request_related_symbol_group_header);
-        meta.security_list_request_security_list_request_related_symbol_group_remaining = hdr.security_list_request_security_list_request_related_symbol_group_header.num_in_group;
-        transition select(meta.security_list_request_security_list_request_related_symbol_group_remaining) {
+    state read_security_list_request_related_symbol_group {
+        packet.extract(hdr.security_list_request_related_symbol_group_header);
+        meta.security_list_request_related_symbol_group_remaining = hdr.security_list_request_related_symbol_group_header.num_in_group;
+        transition select(meta.security_list_request_related_symbol_group_remaining) {
             8w0: accept;
-            default: parse_security_list_request_security_list_request_related_symbol_group;
+            default: parse_security_list_request_related_symbol_group;
         }
     }
 
-    state parse_security_list_request_security_list_request_related_symbol_group {
-        packet.extract(hdr.security_list_request_security_list_request_related_symbol_group.next);
-        meta.security_list_request_security_list_request_related_symbol_group_remaining = meta.security_list_request_security_list_request_related_symbol_group_remaining - 1;
-        transition select(meta.security_list_request_security_list_request_related_symbol_group_remaining) {
+    state parse_security_list_request_related_symbol_group {
+        packet.extract(hdr.security_list_request_related_symbol_group.next);
+        meta.security_list_request_related_symbol_group_remaining = meta.security_list_request_related_symbol_group_remaining - 1;
+        transition select(meta.security_list_request_related_symbol_group_remaining) {
             8w0: accept;
-            default: parse_security_list_request_security_list_request_related_symbol_group;
+            default: parse_security_list_request_related_symbol_group;
         }
     }
 
     state parse_security_status_request {
         packet.extract(hdr.security_status_request);
         meta.dispatched = 1;
-        meta.security_status_request_security_status_request_security_group_remaining = hdr.security_status_request.num_in_group;
-        transition select(meta.security_status_request_security_status_request_security_group_remaining) {
-            8w0: read_security_status_request_security_status_request_related_symbol_group;
-            default: parse_security_status_request_security_status_request_security_group;
+        meta.security_status_request_requested_security_group_remaining = hdr.security_status_request.num_in_group;
+        transition select(meta.security_status_request_requested_security_group_remaining) {
+            8w0: read_security_status_request_related_symbol_group;
+            default: parse_security_status_request_requested_security_group;
         }
     }
 
-    state parse_security_status_request_security_status_request_security_group {
-        packet.extract(hdr.security_status_request_security_status_request_security_group.next);
-        meta.security_status_request_security_status_request_security_group_remaining = meta.security_status_request_security_status_request_security_group_remaining - 1;
-        transition select(meta.security_status_request_security_status_request_security_group_remaining) {
-            8w0: read_security_status_request_security_status_request_related_symbol_group;
-            default: parse_security_status_request_security_status_request_security_group;
+    state parse_security_status_request_requested_security_group {
+        packet.extract(hdr.security_status_request_requested_security_group.next);
+        meta.security_status_request_requested_security_group_remaining = meta.security_status_request_requested_security_group_remaining - 1;
+        transition select(meta.security_status_request_requested_security_group_remaining) {
+            8w0: read_security_status_request_related_symbol_group;
+            default: parse_security_status_request_requested_security_group;
         }
     }
 
-    state read_security_status_request_security_status_request_related_symbol_group {
-        packet.extract(hdr.security_status_request_security_status_request_related_symbol_group_header);
-        meta.security_status_request_security_status_request_related_symbol_group_remaining = hdr.security_status_request_security_status_request_related_symbol_group_header.num_in_group;
-        transition select(meta.security_status_request_security_status_request_related_symbol_group_remaining) {
+    state read_security_status_request_related_symbol_group {
+        packet.extract(hdr.security_status_request_related_symbol_group_header);
+        meta.security_status_request_related_symbol_group_remaining = hdr.security_status_request_related_symbol_group_header.num_in_group;
+        transition select(meta.security_status_request_related_symbol_group_remaining) {
             8w0: accept;
-            default: parse_security_status_request_security_status_request_related_symbol_group;
+            default: parse_security_status_request_related_symbol_group;
         }
     }
 
-    state parse_security_status_request_security_status_request_related_symbol_group {
-        packet.extract(hdr.security_status_request_security_status_request_related_symbol_group.next);
-        meta.security_status_request_security_status_request_related_symbol_group_remaining = meta.security_status_request_security_status_request_related_symbol_group_remaining - 1;
-        transition select(meta.security_status_request_security_status_request_related_symbol_group_remaining) {
+    state parse_security_status_request_related_symbol_group {
+        packet.extract(hdr.security_status_request_related_symbol_group.next);
+        meta.security_status_request_related_symbol_group_remaining = meta.security_status_request_related_symbol_group_remaining - 1;
+        transition select(meta.security_status_request_related_symbol_group_remaining) {
             8w0: accept;
-            default: parse_security_status_request_security_status_request_related_symbol_group;
+            default: parse_security_status_request_related_symbol_group;
         }
     }
 
@@ -3057,18 +3057,18 @@ control CmeGlobexMdp3UdpDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.md_instrument_definition_fx_trading_sessions_group);
         packet.emit(hdr.md_incremental_refresh_book_long_qty);
         packet.emit(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group);
-        packet.emit(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_header);
-        packet.emit(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group);
+        packet.emit(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_header);
+        packet.emit(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group);
         packet.emit(hdr.md_incremental_refresh_trade_summary_long_qty);
         packet.emit(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group);
-        packet.emit(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_header);
-        packet.emit(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group);
+        packet.emit(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_header);
+        packet.emit(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group);
         packet.emit(hdr.md_incremental_refresh_volume_long_qty);
         packet.emit(hdr.md_incremental_refresh_volume_long_qty_incremental_refresh_volume_long_group);
         packet.emit(hdr.md_incremental_refresh_session_statistics_long_qty);
         packet.emit(hdr.md_incremental_refresh_session_statistics_long_qty_incremental_refresh_session_statistics_long_group);
         packet.emit(hdr.snapshot_full_refresh_tcp_long_qty);
-        packet.emit(hdr.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group);
+        packet.emit(hdr.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group);
         packet.emit(hdr.snapshot_full_refresh_long_qty);
         packet.emit(hdr.snapshot_full_refresh_long_qty_snapshot_full_refresh_long_group);
         packet.emit(hdr.negotiate);
@@ -3076,22 +3076,22 @@ control CmeGlobexMdp3UdpDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.negotiation_response);
         packet.emit(hdr.terminate);
         packet.emit(hdr.market_data_request);
-        packet.emit(hdr.market_data_request_market_data_request_security_group);
-        packet.emit(hdr.market_data_request_market_data_request_related_symbol_group_header);
-        packet.emit(hdr.market_data_request_market_data_request_related_symbol_group);
+        packet.emit(hdr.market_data_request_requested_security_group);
+        packet.emit(hdr.market_data_request_related_symbol_group_header);
+        packet.emit(hdr.market_data_request_related_symbol_group);
         packet.emit(hdr.request_ack);
         packet.emit(hdr.request_ack_request_ack_security_group);
         packet.emit(hdr.request_ack_request_ack_related_symbol_group_header);
         packet.emit(hdr.request_ack_request_ack_related_symbol_group);
         packet.emit(hdr.request_reject);
         packet.emit(hdr.security_list_request);
-        packet.emit(hdr.security_list_request_security_list_request_security_group);
-        packet.emit(hdr.security_list_request_security_list_request_related_symbol_group_header);
-        packet.emit(hdr.security_list_request_security_list_request_related_symbol_group);
+        packet.emit(hdr.security_list_request_requested_security_group);
+        packet.emit(hdr.security_list_request_related_symbol_group_header);
+        packet.emit(hdr.security_list_request_related_symbol_group);
         packet.emit(hdr.security_status_request);
-        packet.emit(hdr.security_status_request_security_status_request_security_group);
-        packet.emit(hdr.security_status_request_security_status_request_related_symbol_group_header);
-        packet.emit(hdr.security_status_request_security_status_request_related_symbol_group);
+        packet.emit(hdr.security_status_request_requested_security_group);
+        packet.emit(hdr.security_status_request_related_symbol_group_header);
+        packet.emit(hdr.security_status_request_related_symbol_group);
     }
 }
 

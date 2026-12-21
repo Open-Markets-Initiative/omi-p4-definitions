@@ -167,7 +167,7 @@ header bulk_quote_ack_message_t {
     bit<8> num_in_group;
 }
 
-header bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group_t {
+header bulk_quote_ack_message_quote_acks_group_t {
     bit<32> instrument_id;
     bit<8> side;
     bit<64> order_id_optional;
@@ -231,7 +231,7 @@ header purge_ack_message_t {
     bit<8> num_in_group;
 }
 
-header purge_ack_message_purge_ack_message_custom_group_ids_group_t {
+header purge_ack_message_custom_group_ids_group_t {
     bit<16> custom_group_id;
 }
 
@@ -395,8 +395,8 @@ header risk_control_alert_message_t {
 struct metadata_t {
     bit<1> dispatched;
     bit<8> gateway_heartbeat_message_sub_sessions_group_remaining;
-    bit<8> bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group_remaining;
-    bit<8> purge_ack_message_purge_ack_message_custom_group_ids_group_remaining;
+    bit<8> bulk_quote_ack_message_quote_acks_group_remaining;
+    bit<8> purge_ack_message_custom_group_ids_group_remaining;
 }
 
 struct headers_t {
@@ -413,12 +413,12 @@ struct headers_t {
     order_cancel_ack_message_t order_cancel_ack_message;
     mass_cancel_ack_message_t mass_cancel_ack_message;
     bulk_quote_ack_message_t bulk_quote_ack_message;
-    bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group_t bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group[MAX_MESSAGES];
+    bulk_quote_ack_message_quote_acks_group_t bulk_quote_ack_message_quote_acks_group[MAX_MESSAGES];
     new_ioc_quote_ack_message_t new_ioc_quote_ack_message;
     quote_restated_message_t quote_restated_message;
     quote_canceled_message_t quote_canceled_message;
     purge_ack_message_t purge_ack_message;
-    purge_ack_message_purge_ack_message_custom_group_ids_group_t purge_ack_message_purge_ack_message_custom_group_ids_group[MAX_MESSAGES];
+    purge_ack_message_custom_group_ids_group_t purge_ack_message_custom_group_ids_group[MAX_MESSAGES];
     execution_report_message_t execution_report_message;
     trade_bust_correct_message_t trade_bust_correct_message;
     application_layer_reject_message_t application_layer_reject_message;
@@ -556,19 +556,19 @@ parser IexoptionsBinaryorderentryServerParser(packet_in packet, out headers_t hd
     state parse_bulk_quote_ack_message {
         packet.extract(hdr.bulk_quote_ack_message);
         meta.dispatched = 1;
-        meta.bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group_remaining = hdr.bulk_quote_ack_message.num_in_group;
-        transition select(meta.bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group_remaining) {
+        meta.bulk_quote_ack_message_quote_acks_group_remaining = hdr.bulk_quote_ack_message.num_in_group;
+        transition select(meta.bulk_quote_ack_message_quote_acks_group_remaining) {
             8w0: accept;
-            default: parse_bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group;
+            default: parse_bulk_quote_ack_message_quote_acks_group;
         }
     }
 
-    state parse_bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group {
-        packet.extract(hdr.bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group.next);
-        meta.bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group_remaining = meta.bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group_remaining - 1;
-        transition select(meta.bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group_remaining) {
+    state parse_bulk_quote_ack_message_quote_acks_group {
+        packet.extract(hdr.bulk_quote_ack_message_quote_acks_group.next);
+        meta.bulk_quote_ack_message_quote_acks_group_remaining = meta.bulk_quote_ack_message_quote_acks_group_remaining - 1;
+        transition select(meta.bulk_quote_ack_message_quote_acks_group_remaining) {
             8w0: accept;
-            default: parse_bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group;
+            default: parse_bulk_quote_ack_message_quote_acks_group;
         }
     }
 
@@ -593,19 +593,19 @@ parser IexoptionsBinaryorderentryServerParser(packet_in packet, out headers_t hd
     state parse_purge_ack_message {
         packet.extract(hdr.purge_ack_message);
         meta.dispatched = 1;
-        meta.purge_ack_message_purge_ack_message_custom_group_ids_group_remaining = hdr.purge_ack_message.num_in_group;
-        transition select(meta.purge_ack_message_purge_ack_message_custom_group_ids_group_remaining) {
+        meta.purge_ack_message_custom_group_ids_group_remaining = hdr.purge_ack_message.num_in_group;
+        transition select(meta.purge_ack_message_custom_group_ids_group_remaining) {
             8w0: accept;
-            default: parse_purge_ack_message_purge_ack_message_custom_group_ids_group;
+            default: parse_purge_ack_message_custom_group_ids_group;
         }
     }
 
-    state parse_purge_ack_message_purge_ack_message_custom_group_ids_group {
-        packet.extract(hdr.purge_ack_message_purge_ack_message_custom_group_ids_group.next);
-        meta.purge_ack_message_purge_ack_message_custom_group_ids_group_remaining = meta.purge_ack_message_purge_ack_message_custom_group_ids_group_remaining - 1;
-        transition select(meta.purge_ack_message_purge_ack_message_custom_group_ids_group_remaining) {
+    state parse_purge_ack_message_custom_group_ids_group {
+        packet.extract(hdr.purge_ack_message_custom_group_ids_group.next);
+        meta.purge_ack_message_custom_group_ids_group_remaining = meta.purge_ack_message_custom_group_ids_group_remaining - 1;
+        transition select(meta.purge_ack_message_custom_group_ids_group_remaining) {
             8w0: accept;
-            default: parse_purge_ack_message_purge_ack_message_custom_group_ids_group;
+            default: parse_purge_ack_message_custom_group_ids_group;
         }
     }
 
@@ -712,12 +712,12 @@ control IexoptionsBinaryorderentryServerDeparser(packet_out packet, in headers_t
         packet.emit(hdr.order_cancel_ack_message);
         packet.emit(hdr.mass_cancel_ack_message);
         packet.emit(hdr.bulk_quote_ack_message);
-        packet.emit(hdr.bulk_quote_ack_message_bulk_quote_ack_message_quote_acks_group);
+        packet.emit(hdr.bulk_quote_ack_message_quote_acks_group);
         packet.emit(hdr.new_ioc_quote_ack_message);
         packet.emit(hdr.quote_restated_message);
         packet.emit(hdr.quote_canceled_message);
         packet.emit(hdr.purge_ack_message);
-        packet.emit(hdr.purge_ack_message_purge_ack_message_custom_group_ids_group);
+        packet.emit(hdr.purge_ack_message_custom_group_ids_group);
         packet.emit(hdr.execution_report_message);
         packet.emit(hdr.trade_bust_correct_message);
         packet.emit(hdr.application_layer_reject_message);

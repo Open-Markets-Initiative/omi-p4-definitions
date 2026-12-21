@@ -80,7 +80,7 @@ header new_order_message_t {
     bit<8> num_in_group;
 }
 
-header new_order_message_new_order_message_free_text_section_group_t {
+header new_order_message_free_text_group_t {
     bit<144> free_text;
 }
 
@@ -268,7 +268,7 @@ header cancel_replace_message_t {
     bit<8> num_in_group;
 }
 
-header cancel_replace_message_new_order_message_free_text_section_group_t {
+header cancel_replace_message_free_text_group_t {
     bit<144> free_text;
 }
 
@@ -849,13 +849,13 @@ header technical_reject_message_t {
 
 struct metadata_t {
     bit<1> dispatched;
-    bit<8> new_order_message_new_order_message_free_text_section_group_remaining;
+    bit<8> new_order_message_free_text_group_remaining;
     bit<8> new_order_message_mifid_short_codes_group_remaining;
     bit<8> new_order_message_order_optional_fields_group_remaining;
     bit<8> new_order_message_order_clearing_fields_group_remaining;
     bit<8> fill_message_fill_optional_field_group_remaining;
     bit<8> fill_message_fill_strategy_field_group_remaining;
-    bit<8> cancel_replace_message_new_order_message_free_text_section_group_remaining;
+    bit<8> cancel_replace_message_free_text_group_remaining;
     bit<8> cancel_replace_message_cancel_replace_optional_field_group_remaining;
     bit<8> cancel_replace_message_cancel_replace_clearing_fields_group_remaining;
     bit<8> reject_message_collar_fields_group_remaining;
@@ -869,7 +869,7 @@ struct metadata_t {
 struct headers_t {
     message_header_t message_header;
     new_order_message_t new_order_message;
-    new_order_message_new_order_message_free_text_section_group_t new_order_message_new_order_message_free_text_section_group[MAX_MESSAGES];
+    new_order_message_free_text_group_t new_order_message_free_text_group[MAX_MESSAGES];
     new_order_message_mifid_short_codes_group_header_t new_order_message_mifid_short_codes_group_header;
     new_order_message_mifid_short_codes_group_t new_order_message_mifid_short_codes_group[MAX_MESSAGES];
     new_order_message_order_optional_fields_group_header_t new_order_message_order_optional_fields_group_header;
@@ -883,7 +883,7 @@ struct headers_t {
     fill_message_fill_strategy_field_group_t fill_message_fill_strategy_field_group[MAX_MESSAGES];
     kill_message_t kill_message;
     cancel_replace_message_t cancel_replace_message;
-    cancel_replace_message_new_order_message_free_text_section_group_t cancel_replace_message_new_order_message_free_text_section_group[MAX_MESSAGES];
+    cancel_replace_message_free_text_group_t cancel_replace_message_free_text_group[MAX_MESSAGES];
     cancel_replace_message_cancel_replace_optional_field_group_header_t cancel_replace_message_cancel_replace_optional_field_group_header;
     cancel_replace_message_cancel_replace_optional_field_group_t cancel_replace_message_cancel_replace_optional_field_group[MAX_MESSAGES];
     cancel_replace_message_cancel_replace_clearing_fields_group_header_t cancel_replace_message_cancel_replace_clearing_fields_group_header;
@@ -982,19 +982,19 @@ parser EuronextOptiqOrderentrygatewayParser(packet_in packet, out headers_t hdr,
     state parse_new_order_message {
         packet.extract(hdr.new_order_message);
         meta.dispatched = 1;
-        meta.new_order_message_new_order_message_free_text_section_group_remaining = hdr.new_order_message.num_in_group;
-        transition select(meta.new_order_message_new_order_message_free_text_section_group_remaining) {
+        meta.new_order_message_free_text_group_remaining = hdr.new_order_message.num_in_group;
+        transition select(meta.new_order_message_free_text_group_remaining) {
             8w0: read_new_order_message_mifid_short_codes_group;
-            default: parse_new_order_message_new_order_message_free_text_section_group;
+            default: parse_new_order_message_free_text_group;
         }
     }
 
-    state parse_new_order_message_new_order_message_free_text_section_group {
-        packet.extract(hdr.new_order_message_new_order_message_free_text_section_group.next);
-        meta.new_order_message_new_order_message_free_text_section_group_remaining = meta.new_order_message_new_order_message_free_text_section_group_remaining - 1;
-        transition select(meta.new_order_message_new_order_message_free_text_section_group_remaining) {
+    state parse_new_order_message_free_text_group {
+        packet.extract(hdr.new_order_message_free_text_group.next);
+        meta.new_order_message_free_text_group_remaining = meta.new_order_message_free_text_group_remaining - 1;
+        transition select(meta.new_order_message_free_text_group_remaining) {
             8w0: read_new_order_message_mifid_short_codes_group;
-            default: parse_new_order_message_new_order_message_free_text_section_group;
+            default: parse_new_order_message_free_text_group;
         }
     }
 
@@ -1104,19 +1104,19 @@ parser EuronextOptiqOrderentrygatewayParser(packet_in packet, out headers_t hdr,
     state parse_cancel_replace_message {
         packet.extract(hdr.cancel_replace_message);
         meta.dispatched = 1;
-        meta.cancel_replace_message_new_order_message_free_text_section_group_remaining = hdr.cancel_replace_message.num_in_group;
-        transition select(meta.cancel_replace_message_new_order_message_free_text_section_group_remaining) {
+        meta.cancel_replace_message_free_text_group_remaining = hdr.cancel_replace_message.num_in_group;
+        transition select(meta.cancel_replace_message_free_text_group_remaining) {
             8w0: read_cancel_replace_message_cancel_replace_optional_field_group;
-            default: parse_cancel_replace_message_new_order_message_free_text_section_group;
+            default: parse_cancel_replace_message_free_text_group;
         }
     }
 
-    state parse_cancel_replace_message_new_order_message_free_text_section_group {
-        packet.extract(hdr.cancel_replace_message_new_order_message_free_text_section_group.next);
-        meta.cancel_replace_message_new_order_message_free_text_section_group_remaining = meta.cancel_replace_message_new_order_message_free_text_section_group_remaining - 1;
-        transition select(meta.cancel_replace_message_new_order_message_free_text_section_group_remaining) {
+    state parse_cancel_replace_message_free_text_group {
+        packet.extract(hdr.cancel_replace_message_free_text_group.next);
+        meta.cancel_replace_message_free_text_group_remaining = meta.cancel_replace_message_free_text_group_remaining - 1;
+        transition select(meta.cancel_replace_message_free_text_group_remaining) {
             8w0: read_cancel_replace_message_cancel_replace_optional_field_group;
-            default: parse_cancel_replace_message_new_order_message_free_text_section_group;
+            default: parse_cancel_replace_message_free_text_group;
         }
     }
 
@@ -1484,7 +1484,7 @@ control EuronextOptiqOrderentrygatewayDeparser(packet_out packet, in headers_t h
     apply {
         packet.emit(hdr.message_header);
         packet.emit(hdr.new_order_message);
-        packet.emit(hdr.new_order_message_new_order_message_free_text_section_group);
+        packet.emit(hdr.new_order_message_free_text_group);
         packet.emit(hdr.new_order_message_mifid_short_codes_group_header);
         packet.emit(hdr.new_order_message_mifid_short_codes_group);
         packet.emit(hdr.new_order_message_order_optional_fields_group_header);
@@ -1498,7 +1498,7 @@ control EuronextOptiqOrderentrygatewayDeparser(packet_out packet, in headers_t h
         packet.emit(hdr.fill_message_fill_strategy_field_group);
         packet.emit(hdr.kill_message);
         packet.emit(hdr.cancel_replace_message);
-        packet.emit(hdr.cancel_replace_message_new_order_message_free_text_section_group);
+        packet.emit(hdr.cancel_replace_message_free_text_group);
         packet.emit(hdr.cancel_replace_message_cancel_replace_optional_field_group_header);
         packet.emit(hdr.cancel_replace_message_cancel_replace_optional_field_group);
         packet.emit(hdr.cancel_replace_message_cancel_replace_clearing_fields_group_header);

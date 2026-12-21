@@ -132,7 +132,7 @@ header new_bulk_quote_message_t {
     bit<8> num_in_group;
 }
 
-header new_bulk_quote_message_new_bulk_quote_message_quote_updates_group_t {
+header new_bulk_quote_message_quote_updates_group_t {
     bit<32> instrument_id;
     bit<8> side;
     bit<32> price_price_4_optional;
@@ -162,7 +162,7 @@ header purge_request_message_t {
     bit<8> num_in_group;
 }
 
-header purge_request_message_purge_request_message_custom_group_ids_group_t {
+header purge_request_message_custom_group_ids_group_t {
     bit<16> custom_group_id;
 }
 
@@ -190,8 +190,8 @@ header risk_action_request_message_t {
 
 struct metadata_t {
     bit<1> dispatched;
-    bit<8> new_bulk_quote_message_new_bulk_quote_message_quote_updates_group_remaining;
-    bit<8> purge_request_message_purge_request_message_custom_group_ids_group_remaining;
+    bit<8> new_bulk_quote_message_quote_updates_group_remaining;
+    bit<8> purge_request_message_custom_group_ids_group_remaining;
 }
 
 struct headers_t {
@@ -204,10 +204,10 @@ struct headers_t {
     order_cancel_replace_request_message_t order_cancel_replace_request_message;
     order_cancel_request_message_t order_cancel_request_message;
     new_bulk_quote_message_t new_bulk_quote_message;
-    new_bulk_quote_message_new_bulk_quote_message_quote_updates_group_t new_bulk_quote_message_new_bulk_quote_message_quote_updates_group[MAX_MESSAGES];
+    new_bulk_quote_message_quote_updates_group_t new_bulk_quote_message_quote_updates_group[MAX_MESSAGES];
     mass_cancel_request_message_t mass_cancel_request_message;
     purge_request_message_t purge_request_message;
-    purge_request_message_purge_request_message_custom_group_ids_group_t purge_request_message_purge_request_message_custom_group_ids_group[MAX_MESSAGES];
+    purge_request_message_custom_group_ids_group_t purge_request_message_custom_group_ids_group[MAX_MESSAGES];
     risk_limit_update_request_message_t risk_limit_update_request_message;
     risk_action_request_message_t risk_action_request_message;
 }
@@ -305,19 +305,19 @@ parser IexoptionsBinaryorderentryClientParser(packet_in packet, out headers_t hd
     state parse_new_bulk_quote_message {
         packet.extract(hdr.new_bulk_quote_message);
         meta.dispatched = 1;
-        meta.new_bulk_quote_message_new_bulk_quote_message_quote_updates_group_remaining = hdr.new_bulk_quote_message.num_in_group;
-        transition select(meta.new_bulk_quote_message_new_bulk_quote_message_quote_updates_group_remaining) {
+        meta.new_bulk_quote_message_quote_updates_group_remaining = hdr.new_bulk_quote_message.num_in_group;
+        transition select(meta.new_bulk_quote_message_quote_updates_group_remaining) {
             8w0: accept;
-            default: parse_new_bulk_quote_message_new_bulk_quote_message_quote_updates_group;
+            default: parse_new_bulk_quote_message_quote_updates_group;
         }
     }
 
-    state parse_new_bulk_quote_message_new_bulk_quote_message_quote_updates_group {
-        packet.extract(hdr.new_bulk_quote_message_new_bulk_quote_message_quote_updates_group.next);
-        meta.new_bulk_quote_message_new_bulk_quote_message_quote_updates_group_remaining = meta.new_bulk_quote_message_new_bulk_quote_message_quote_updates_group_remaining - 1;
-        transition select(meta.new_bulk_quote_message_new_bulk_quote_message_quote_updates_group_remaining) {
+    state parse_new_bulk_quote_message_quote_updates_group {
+        packet.extract(hdr.new_bulk_quote_message_quote_updates_group.next);
+        meta.new_bulk_quote_message_quote_updates_group_remaining = meta.new_bulk_quote_message_quote_updates_group_remaining - 1;
+        transition select(meta.new_bulk_quote_message_quote_updates_group_remaining) {
             8w0: accept;
-            default: parse_new_bulk_quote_message_new_bulk_quote_message_quote_updates_group;
+            default: parse_new_bulk_quote_message_quote_updates_group;
         }
     }
 
@@ -330,19 +330,19 @@ parser IexoptionsBinaryorderentryClientParser(packet_in packet, out headers_t hd
     state parse_purge_request_message {
         packet.extract(hdr.purge_request_message);
         meta.dispatched = 1;
-        meta.purge_request_message_purge_request_message_custom_group_ids_group_remaining = hdr.purge_request_message.num_in_group;
-        transition select(meta.purge_request_message_purge_request_message_custom_group_ids_group_remaining) {
+        meta.purge_request_message_custom_group_ids_group_remaining = hdr.purge_request_message.num_in_group;
+        transition select(meta.purge_request_message_custom_group_ids_group_remaining) {
             8w0: accept;
-            default: parse_purge_request_message_purge_request_message_custom_group_ids_group;
+            default: parse_purge_request_message_custom_group_ids_group;
         }
     }
 
-    state parse_purge_request_message_purge_request_message_custom_group_ids_group {
-        packet.extract(hdr.purge_request_message_purge_request_message_custom_group_ids_group.next);
-        meta.purge_request_message_purge_request_message_custom_group_ids_group_remaining = meta.purge_request_message_purge_request_message_custom_group_ids_group_remaining - 1;
-        transition select(meta.purge_request_message_purge_request_message_custom_group_ids_group_remaining) {
+    state parse_purge_request_message_custom_group_ids_group {
+        packet.extract(hdr.purge_request_message_custom_group_ids_group.next);
+        meta.purge_request_message_custom_group_ids_group_remaining = meta.purge_request_message_custom_group_ids_group_remaining - 1;
+        transition select(meta.purge_request_message_custom_group_ids_group_remaining) {
             8w0: accept;
-            default: parse_purge_request_message_purge_request_message_custom_group_ids_group;
+            default: parse_purge_request_message_custom_group_ids_group;
         }
     }
 
@@ -397,10 +397,10 @@ control IexoptionsBinaryorderentryClientDeparser(packet_out packet, in headers_t
         packet.emit(hdr.order_cancel_replace_request_message);
         packet.emit(hdr.order_cancel_request_message);
         packet.emit(hdr.new_bulk_quote_message);
-        packet.emit(hdr.new_bulk_quote_message_new_bulk_quote_message_quote_updates_group);
+        packet.emit(hdr.new_bulk_quote_message_quote_updates_group);
         packet.emit(hdr.mass_cancel_request_message);
         packet.emit(hdr.purge_request_message);
-        packet.emit(hdr.purge_request_message_purge_request_message_custom_group_ids_group);
+        packet.emit(hdr.purge_request_message_custom_group_ids_group);
         packet.emit(hdr.risk_limit_update_request_message);
         packet.emit(hdr.risk_action_request_message);
     }

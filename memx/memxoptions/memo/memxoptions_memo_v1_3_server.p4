@@ -386,7 +386,7 @@ header allocation_report_message_t {
     bit<8> num_in_group;
 }
 
-header allocation_report_message_allocation_report_message_allocations_group_t {
+header allocation_report_message_reported_allocations_group_t {
     bit<32> alloc_qty;
     bit<8> trading_capacity;
     bit<8> open_or_close;
@@ -417,7 +417,7 @@ struct metadata_t {
     bit<8> execution_report_new_message_parties_group_remaining;
     bit<8> execution_report_bulk_quote_pending_new_message_parties_group_remaining;
     bit<8> execution_report_trade_message_parties_group_remaining;
-    bit<8> allocation_report_message_allocation_report_message_allocations_group_remaining;
+    bit<8> allocation_report_message_reported_allocations_group_remaining;
 }
 
 struct headers_t {
@@ -453,7 +453,7 @@ struct headers_t {
     order_cancel_reject_message_t order_cancel_reject_message;
     allocation_instruction_ack_message_t allocation_instruction_ack_message;
     allocation_report_message_t allocation_report_message;
-    allocation_report_message_allocation_report_message_allocations_group_t allocation_report_message_allocation_report_message_allocations_group[MAX_MESSAGES];
+    allocation_report_message_reported_allocations_group_t allocation_report_message_reported_allocations_group[MAX_MESSAGES];
     user_notification_message_t user_notification_message;
     mass_cancel_clear_lockout_reject_message_t mass_cancel_clear_lockout_reject_message;
     mass_cancel_clear_lockout_done_message_t mass_cancel_clear_lockout_done_message;
@@ -716,19 +716,19 @@ parser MemxoptionsMemoServerParser(packet_in packet, out headers_t hdr, inout me
     state parse_allocation_report_message {
         packet.extract(hdr.allocation_report_message);
         meta.dispatched = 1;
-        meta.allocation_report_message_allocation_report_message_allocations_group_remaining = hdr.allocation_report_message.num_in_group;
-        transition select(meta.allocation_report_message_allocation_report_message_allocations_group_remaining) {
+        meta.allocation_report_message_reported_allocations_group_remaining = hdr.allocation_report_message.num_in_group;
+        transition select(meta.allocation_report_message_reported_allocations_group_remaining) {
             8w0: accept;
-            default: parse_allocation_report_message_allocation_report_message_allocations_group;
+            default: parse_allocation_report_message_reported_allocations_group;
         }
     }
 
-    state parse_allocation_report_message_allocation_report_message_allocations_group {
-        packet.extract(hdr.allocation_report_message_allocation_report_message_allocations_group.next);
-        meta.allocation_report_message_allocation_report_message_allocations_group_remaining = meta.allocation_report_message_allocation_report_message_allocations_group_remaining - 1;
-        transition select(meta.allocation_report_message_allocation_report_message_allocations_group_remaining) {
+    state parse_allocation_report_message_reported_allocations_group {
+        packet.extract(hdr.allocation_report_message_reported_allocations_group.next);
+        meta.allocation_report_message_reported_allocations_group_remaining = meta.allocation_report_message_reported_allocations_group_remaining - 1;
+        transition select(meta.allocation_report_message_reported_allocations_group_remaining) {
             8w0: accept;
-            default: parse_allocation_report_message_allocation_report_message_allocations_group;
+            default: parse_allocation_report_message_reported_allocations_group;
         }
     }
 
@@ -812,7 +812,7 @@ control MemxoptionsMemoServerDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.order_cancel_reject_message);
         packet.emit(hdr.allocation_instruction_ack_message);
         packet.emit(hdr.allocation_report_message);
-        packet.emit(hdr.allocation_report_message_allocation_report_message_allocations_group);
+        packet.emit(hdr.allocation_report_message_reported_allocations_group);
         packet.emit(hdr.user_notification_message);
         packet.emit(hdr.mass_cancel_clear_lockout_reject_message);
         packet.emit(hdr.mass_cancel_clear_lockout_done_message);

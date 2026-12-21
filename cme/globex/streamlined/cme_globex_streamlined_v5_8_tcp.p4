@@ -165,7 +165,7 @@ header md_news_indices_lines_of_text_group_t {
     bit<1952> text_500_chunk1;
 }
 
-header md_incremental_refresh_trade_blocks_340_t {
+header md_incremental_refresh_trade_blocks_original_t {
     bit<64> transact_time;
     bit<1> end_of_event;
     bit<1> reserved_7;
@@ -180,7 +180,7 @@ header md_incremental_refresh_trade_blocks_340_t {
     bit<8> num_in_group_8;
 }
 
-header md_incremental_refresh_trade_blocks_340_trade_blocks_original_group_t {
+header md_incremental_refresh_trade_blocks_original_trade_blocks_original_group_t {
     bit<8> md_update_action;
     bit<64> security_id;
     bit<32> rpt_seq;
@@ -312,7 +312,7 @@ header md_incremental_refresh_indices_incremental_refresh_indices_group_t {
     bit<400> reference_id_50;
 }
 
-header md_incremental_refresh_trade_blocks_349_t {
+header md_incremental_refresh_trade_blocks_legacy_t {
     bit<64> transact_time_optional;
     bit<1> end_of_event;
     bit<1> reserved_7;
@@ -328,7 +328,7 @@ header md_incremental_refresh_trade_blocks_349_t {
     bit<8> num_in_group_8;
 }
 
-header md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group_t {
+header md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group_t {
     bit<8> md_update_action;
     bit<64> security_id;
     bit<32> rpt_seq;
@@ -366,7 +366,7 @@ header md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group_t {
     bit<8> num_in_group_8;
 }
 
-header md_incremental_refresh_eris_351_t {
+header md_incremental_refresh_eris_original_t {
     bit<64> transact_time;
     bit<1> end_of_event;
     bit<1> reserved_7;
@@ -381,7 +381,7 @@ header md_incremental_refresh_eris_351_t {
     bit<8> num_in_group_8;
 }
 
-header md_incremental_refresh_eris_351_eris_original_group_t {
+header md_incremental_refresh_eris_original_eris_original_group_t {
     bit<8> md_update_action_char;
     bit<8> md_entry_type;
     bit<32> rpt_seq;
@@ -405,7 +405,7 @@ header md_incremental_refresh_eris_351_eris_original_group_t {
     bit<8> num_in_group_8;
 }
 
-header md_incremental_refresh_eris_353_t {
+header md_incremental_refresh_eris_t {
     bit<64> transact_time;
     bit<1> end_of_event;
     bit<1> reserved_7;
@@ -420,7 +420,7 @@ header md_incremental_refresh_eris_353_t {
     bit<8> num_in_group_8;
 }
 
-header md_incremental_refresh_eris_353_eris_group_t {
+header md_incremental_refresh_eris_eris_group_t {
     bit<8> md_update_action_char;
     bit<8> md_entry_type;
     bit<32> rpt_seq;
@@ -578,14 +578,14 @@ struct metadata_t {
     bit<8> md_incremental_refresh_eris_reference_data_and_daily_statistics_eris_reference_data_group_remaining;
     bit<8> md_news_indices_news_indices_related_sym_group_remaining;
     bit<8> md_news_indices_lines_of_text_group_remaining;
-    bit<8> md_incremental_refresh_trade_blocks_340_trade_blocks_original_group_remaining;
+    bit<8> md_incremental_refresh_trade_blocks_original_trade_blocks_original_group_remaining;
     bit<8> quote_request_quote_request_related_sym_group_remaining;
     bit<16> md_instrument_definition_indices_inst_attrib_group_remaining;
     bit<16> md_instrument_definition_indices_indices_events_group_remaining;
     bit<8> md_incremental_refresh_indices_incremental_refresh_indices_group_remaining;
-    bit<8> md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group_remaining;
-    bit<8> md_incremental_refresh_eris_351_eris_original_group_remaining;
-    bit<8> md_incremental_refresh_eris_353_eris_group_remaining;
+    bit<8> md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group_remaining;
+    bit<8> md_incremental_refresh_eris_original_eris_original_group_remaining;
+    bit<8> md_incremental_refresh_eris_eris_group_remaining;
     bit<8> md_incremental_refresh_otc_otc_original_group_remaining;
     bit<8> md_instrument_definition_eris_eris_feed_types_group_remaining;
     bit<8> md_instrument_definition_eris_events_group_remaining;
@@ -603,8 +603,8 @@ struct headers_t {
     md_news_indices_news_indices_related_sym_group_t md_news_indices_news_indices_related_sym_group[MAX_MESSAGES];
     md_news_indices_lines_of_text_group_header_t md_news_indices_lines_of_text_group_header;
     md_news_indices_lines_of_text_group_t md_news_indices_lines_of_text_group[MAX_MESSAGES];
-    md_incremental_refresh_trade_blocks_340_t md_incremental_refresh_trade_blocks_340;
-    md_incremental_refresh_trade_blocks_340_trade_blocks_original_group_t md_incremental_refresh_trade_blocks_340_trade_blocks_original_group[MAX_MESSAGES];
+    md_incremental_refresh_trade_blocks_original_t md_incremental_refresh_trade_blocks_original;
+    md_incremental_refresh_trade_blocks_original_trade_blocks_original_group_t md_incremental_refresh_trade_blocks_original_trade_blocks_original_group[MAX_MESSAGES];
     quote_request_t quote_request;
     quote_request_quote_request_related_sym_group_t quote_request_quote_request_related_sym_group[MAX_MESSAGES];
     md_instrument_definition_indices_t md_instrument_definition_indices;
@@ -613,12 +613,12 @@ struct headers_t {
     md_instrument_definition_indices_indices_events_group_t md_instrument_definition_indices_indices_events_group[MAX_MESSAGES];
     md_incremental_refresh_indices_t md_incremental_refresh_indices;
     md_incremental_refresh_indices_incremental_refresh_indices_group_t md_incremental_refresh_indices_incremental_refresh_indices_group[MAX_MESSAGES];
-    md_incremental_refresh_trade_blocks_349_t md_incremental_refresh_trade_blocks_349;
-    md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group_t md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group[MAX_MESSAGES];
-    md_incremental_refresh_eris_351_t md_incremental_refresh_eris_351;
-    md_incremental_refresh_eris_351_eris_original_group_t md_incremental_refresh_eris_351_eris_original_group[MAX_MESSAGES];
-    md_incremental_refresh_eris_353_t md_incremental_refresh_eris_353;
-    md_incremental_refresh_eris_353_eris_group_t md_incremental_refresh_eris_353_eris_group[MAX_MESSAGES];
+    md_incremental_refresh_trade_blocks_legacy_t md_incremental_refresh_trade_blocks_legacy;
+    md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group_t md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group[MAX_MESSAGES];
+    md_incremental_refresh_eris_original_t md_incremental_refresh_eris_original;
+    md_incremental_refresh_eris_original_eris_original_group_t md_incremental_refresh_eris_original_eris_original_group[MAX_MESSAGES];
+    md_incremental_refresh_eris_t md_incremental_refresh_eris;
+    md_incremental_refresh_eris_eris_group_t md_incremental_refresh_eris_eris_group[MAX_MESSAGES];
     md_incremental_refresh_otc_t md_incremental_refresh_otc;
     md_incremental_refresh_otc_otc_original_group_t md_incremental_refresh_otc_otc_original_group[MAX_MESSAGES];
     md_instrument_definition_eris_t md_instrument_definition_eris;
@@ -640,13 +640,13 @@ parser CmeGlobexStreamlinedTcpParser(packet_in packet, out headers_t hdr, inout 
             16w0x3c01: parse_admin_logout;
             16w0x4d01: parse_md_incremental_refresh_eris_reference_data_and_daily_statistics;
             16w0x5301: parse_md_news_indices;
-            16w0x5401: parse_md_incremental_refresh_trade_blocks_340;
+            16w0x5401: parse_md_incremental_refresh_trade_blocks_original;
             16w0x5901: parse_quote_request;
             16w0x5b01: parse_md_instrument_definition_indices;
             16w0x5c01: parse_md_incremental_refresh_indices;
-            16w0x5d01: parse_md_incremental_refresh_trade_blocks_349;
-            16w0x5f01: parse_md_incremental_refresh_eris_351;
-            16w0x6101: parse_md_incremental_refresh_eris_353;
+            16w0x5d01: parse_md_incremental_refresh_trade_blocks_legacy;
+            16w0x5f01: parse_md_incremental_refresh_eris_original;
+            16w0x6101: parse_md_incremental_refresh_eris;
             16w0x6401: parse_md_incremental_refresh_otc;
             16w0x6b01: parse_md_instrument_definition_eris;
             default: accept;
@@ -726,22 +726,22 @@ parser CmeGlobexStreamlinedTcpParser(packet_in packet, out headers_t hdr, inout 
         }
     }
 
-    state parse_md_incremental_refresh_trade_blocks_340 {
-        packet.extract(hdr.md_incremental_refresh_trade_blocks_340);
+    state parse_md_incremental_refresh_trade_blocks_original {
+        packet.extract(hdr.md_incremental_refresh_trade_blocks_original);
         meta.dispatched = 1;
-        meta.md_incremental_refresh_trade_blocks_340_trade_blocks_original_group_remaining = hdr.md_incremental_refresh_trade_blocks_340.num_in_group_8;
-        transition select(meta.md_incremental_refresh_trade_blocks_340_trade_blocks_original_group_remaining) {
+        meta.md_incremental_refresh_trade_blocks_original_trade_blocks_original_group_remaining = hdr.md_incremental_refresh_trade_blocks_original.num_in_group_8;
+        transition select(meta.md_incremental_refresh_trade_blocks_original_trade_blocks_original_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_trade_blocks_340_trade_blocks_original_group;
+            default: parse_md_incremental_refresh_trade_blocks_original_trade_blocks_original_group;
         }
     }
 
-    state parse_md_incremental_refresh_trade_blocks_340_trade_blocks_original_group {
-        packet.extract(hdr.md_incremental_refresh_trade_blocks_340_trade_blocks_original_group.next);
-        meta.md_incremental_refresh_trade_blocks_340_trade_blocks_original_group_remaining = meta.md_incremental_refresh_trade_blocks_340_trade_blocks_original_group_remaining - 1;
-        transition select(meta.md_incremental_refresh_trade_blocks_340_trade_blocks_original_group_remaining) {
+    state parse_md_incremental_refresh_trade_blocks_original_trade_blocks_original_group {
+        packet.extract(hdr.md_incremental_refresh_trade_blocks_original_trade_blocks_original_group.next);
+        meta.md_incremental_refresh_trade_blocks_original_trade_blocks_original_group_remaining = meta.md_incremental_refresh_trade_blocks_original_trade_blocks_original_group_remaining - 1;
+        transition select(meta.md_incremental_refresh_trade_blocks_original_trade_blocks_original_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_trade_blocks_340_trade_blocks_original_group;
+            default: parse_md_incremental_refresh_trade_blocks_original_trade_blocks_original_group;
         }
     }
 
@@ -820,60 +820,60 @@ parser CmeGlobexStreamlinedTcpParser(packet_in packet, out headers_t hdr, inout 
         }
     }
 
-    state parse_md_incremental_refresh_trade_blocks_349 {
-        packet.extract(hdr.md_incremental_refresh_trade_blocks_349);
+    state parse_md_incremental_refresh_trade_blocks_legacy {
+        packet.extract(hdr.md_incremental_refresh_trade_blocks_legacy);
         meta.dispatched = 1;
-        meta.md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group_remaining = hdr.md_incremental_refresh_trade_blocks_349.num_in_group_8;
-        transition select(meta.md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group_remaining) {
+        meta.md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group_remaining = hdr.md_incremental_refresh_trade_blocks_legacy.num_in_group_8;
+        transition select(meta.md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group;
+            default: parse_md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group;
         }
     }
 
-    state parse_md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group {
-        packet.extract(hdr.md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group.next);
-        meta.md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group_remaining = meta.md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group_remaining - 1;
-        transition select(meta.md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group_remaining) {
+    state parse_md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group {
+        packet.extract(hdr.md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group.next);
+        meta.md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group_remaining = meta.md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group_remaining - 1;
+        transition select(meta.md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group;
+            default: parse_md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group;
         }
     }
 
-    state parse_md_incremental_refresh_eris_351 {
-        packet.extract(hdr.md_incremental_refresh_eris_351);
+    state parse_md_incremental_refresh_eris_original {
+        packet.extract(hdr.md_incremental_refresh_eris_original);
         meta.dispatched = 1;
-        meta.md_incremental_refresh_eris_351_eris_original_group_remaining = hdr.md_incremental_refresh_eris_351.num_in_group_8;
-        transition select(meta.md_incremental_refresh_eris_351_eris_original_group_remaining) {
+        meta.md_incremental_refresh_eris_original_eris_original_group_remaining = hdr.md_incremental_refresh_eris_original.num_in_group_8;
+        transition select(meta.md_incremental_refresh_eris_original_eris_original_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_eris_351_eris_original_group;
+            default: parse_md_incremental_refresh_eris_original_eris_original_group;
         }
     }
 
-    state parse_md_incremental_refresh_eris_351_eris_original_group {
-        packet.extract(hdr.md_incremental_refresh_eris_351_eris_original_group.next);
-        meta.md_incremental_refresh_eris_351_eris_original_group_remaining = meta.md_incremental_refresh_eris_351_eris_original_group_remaining - 1;
-        transition select(meta.md_incremental_refresh_eris_351_eris_original_group_remaining) {
+    state parse_md_incremental_refresh_eris_original_eris_original_group {
+        packet.extract(hdr.md_incremental_refresh_eris_original_eris_original_group.next);
+        meta.md_incremental_refresh_eris_original_eris_original_group_remaining = meta.md_incremental_refresh_eris_original_eris_original_group_remaining - 1;
+        transition select(meta.md_incremental_refresh_eris_original_eris_original_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_eris_351_eris_original_group;
+            default: parse_md_incremental_refresh_eris_original_eris_original_group;
         }
     }
 
-    state parse_md_incremental_refresh_eris_353 {
-        packet.extract(hdr.md_incremental_refresh_eris_353);
+    state parse_md_incremental_refresh_eris {
+        packet.extract(hdr.md_incremental_refresh_eris);
         meta.dispatched = 1;
-        meta.md_incremental_refresh_eris_353_eris_group_remaining = hdr.md_incremental_refresh_eris_353.num_in_group_8;
-        transition select(meta.md_incremental_refresh_eris_353_eris_group_remaining) {
+        meta.md_incremental_refresh_eris_eris_group_remaining = hdr.md_incremental_refresh_eris.num_in_group_8;
+        transition select(meta.md_incremental_refresh_eris_eris_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_eris_353_eris_group;
+            default: parse_md_incremental_refresh_eris_eris_group;
         }
     }
 
-    state parse_md_incremental_refresh_eris_353_eris_group {
-        packet.extract(hdr.md_incremental_refresh_eris_353_eris_group.next);
-        meta.md_incremental_refresh_eris_353_eris_group_remaining = meta.md_incremental_refresh_eris_353_eris_group_remaining - 1;
-        transition select(meta.md_incremental_refresh_eris_353_eris_group_remaining) {
+    state parse_md_incremental_refresh_eris_eris_group {
+        packet.extract(hdr.md_incremental_refresh_eris_eris_group.next);
+        meta.md_incremental_refresh_eris_eris_group_remaining = meta.md_incremental_refresh_eris_eris_group_remaining - 1;
+        transition select(meta.md_incremental_refresh_eris_eris_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_eris_353_eris_group;
+            default: parse_md_incremental_refresh_eris_eris_group;
         }
     }
 
@@ -1008,8 +1008,8 @@ control CmeGlobexStreamlinedTcpDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.md_news_indices_news_indices_related_sym_group);
         packet.emit(hdr.md_news_indices_lines_of_text_group_header);
         packet.emit(hdr.md_news_indices_lines_of_text_group);
-        packet.emit(hdr.md_incremental_refresh_trade_blocks_340);
-        packet.emit(hdr.md_incremental_refresh_trade_blocks_340_trade_blocks_original_group);
+        packet.emit(hdr.md_incremental_refresh_trade_blocks_original);
+        packet.emit(hdr.md_incremental_refresh_trade_blocks_original_trade_blocks_original_group);
         packet.emit(hdr.quote_request);
         packet.emit(hdr.quote_request_quote_request_related_sym_group);
         packet.emit(hdr.md_instrument_definition_indices);
@@ -1018,12 +1018,12 @@ control CmeGlobexStreamlinedTcpDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.md_instrument_definition_indices_indices_events_group);
         packet.emit(hdr.md_incremental_refresh_indices);
         packet.emit(hdr.md_incremental_refresh_indices_incremental_refresh_indices_group);
-        packet.emit(hdr.md_incremental_refresh_trade_blocks_349);
-        packet.emit(hdr.md_incremental_refresh_trade_blocks_349_trade_blocks_legacy_group);
-        packet.emit(hdr.md_incremental_refresh_eris_351);
-        packet.emit(hdr.md_incremental_refresh_eris_351_eris_original_group);
-        packet.emit(hdr.md_incremental_refresh_eris_353);
-        packet.emit(hdr.md_incremental_refresh_eris_353_eris_group);
+        packet.emit(hdr.md_incremental_refresh_trade_blocks_legacy);
+        packet.emit(hdr.md_incremental_refresh_trade_blocks_legacy_trade_blocks_legacy_group);
+        packet.emit(hdr.md_incremental_refresh_eris_original);
+        packet.emit(hdr.md_incremental_refresh_eris_original_eris_original_group);
+        packet.emit(hdr.md_incremental_refresh_eris);
+        packet.emit(hdr.md_incremental_refresh_eris_eris_group);
         packet.emit(hdr.md_incremental_refresh_otc);
         packet.emit(hdr.md_incremental_refresh_otc_otc_original_group);
         packet.emit(hdr.md_instrument_definition_eris);

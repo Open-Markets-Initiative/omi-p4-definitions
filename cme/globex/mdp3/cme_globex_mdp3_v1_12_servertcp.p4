@@ -1161,13 +1161,13 @@ header md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_
     bit<8> padding_1;
 }
 
-header md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_header_t {
+header md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_header_t {
     bit<16> block_length;
     bit<40> padding_5;
     bit<8> num_in_group;
 }
 
-header md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_t {
+header md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_t {
     bit<64> order_id;
     bit<64> md_order_priority_optional;
     bit<32> md_display_qty_optional;
@@ -1203,13 +1203,13 @@ header md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_s
     bit<48> padding_6;
 }
 
-header md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_header_t {
+header md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_header_t {
     bit<16> block_length;
     bit<40> padding_5;
     bit<8> num_in_group;
 }
 
-header md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_t {
+header md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_t {
     bit<64> order_id;
     bit<32> last_qty;
     bit<32> padding_4;
@@ -1282,7 +1282,7 @@ header snapshot_full_refresh_tcp_long_qty_t {
     bit<8> num_in_group;
 }
 
-header snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_t {
+header snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_t {
     bit<64> md_entry_px_optional_ex;
     bit<64> md_entry_size_optional;
     bit<32> number_of_orders_optional;
@@ -1416,12 +1416,12 @@ struct metadata_t {
     bit<8> md_instrument_definition_fx_fx_lot_type_rules_group_remaining;
     bit<8> md_instrument_definition_fx_trading_sessions_group_remaining;
     bit<8> md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_remaining;
-    bit<8> md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_remaining;
+    bit<8> md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_remaining;
     bit<8> md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_remaining;
-    bit<8> md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_remaining;
+    bit<8> md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_remaining;
     bit<8> md_incremental_refresh_volume_long_qty_incremental_refresh_volume_long_group_remaining;
     bit<8> md_incremental_refresh_session_statistics_long_qty_incremental_refresh_session_statistics_long_group_remaining;
-    bit<8> snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_remaining;
+    bit<8> snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_remaining;
     bit<8> snapshot_full_refresh_long_qty_snapshot_full_refresh_long_group_remaining;
     bit<8> request_ack_request_ack_security_group_remaining;
     bit<8> request_ack_request_ack_related_symbol_group_remaining;
@@ -1528,18 +1528,18 @@ struct headers_t {
     md_instrument_definition_fx_trading_sessions_group_t md_instrument_definition_fx_trading_sessions_group[MAX_MESSAGES];
     md_incremental_refresh_book_long_qty_t md_incremental_refresh_book_long_qty;
     md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_t md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group[MAX_MESSAGES];
-    md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_header_t md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_header;
-    md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_t md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group[MAX_MESSAGES];
+    md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_header_t md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_header;
+    md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_t md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group[MAX_MESSAGES];
     md_incremental_refresh_trade_summary_long_qty_t md_incremental_refresh_trade_summary_long_qty;
     md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_t md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group[MAX_MESSAGES];
-    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_header_t md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_header;
-    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_t md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group[MAX_MESSAGES];
+    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_header_t md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_header;
+    md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_t md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group[MAX_MESSAGES];
     md_incremental_refresh_volume_long_qty_t md_incremental_refresh_volume_long_qty;
     md_incremental_refresh_volume_long_qty_incremental_refresh_volume_long_group_t md_incremental_refresh_volume_long_qty_incremental_refresh_volume_long_group[MAX_MESSAGES];
     md_incremental_refresh_session_statistics_long_qty_t md_incremental_refresh_session_statistics_long_qty;
     md_incremental_refresh_session_statistics_long_qty_incremental_refresh_session_statistics_long_group_t md_incremental_refresh_session_statistics_long_qty_incremental_refresh_session_statistics_long_group[MAX_MESSAGES];
     snapshot_full_refresh_tcp_long_qty_t snapshot_full_refresh_tcp_long_qty;
-    snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_t snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group[MAX_MESSAGES];
+    snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_t snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group[MAX_MESSAGES];
     snapshot_full_refresh_long_qty_t snapshot_full_refresh_long_qty;
     snapshot_full_refresh_long_qty_snapshot_full_refresh_long_group_t snapshot_full_refresh_long_qty_snapshot_full_refresh_long_group[MAX_MESSAGES];
     negotiation_reject_t negotiation_reject;
@@ -2491,7 +2491,7 @@ parser CmeGlobexMdp3ServertcpParser(packet_in packet, out headers_t hdr, inout m
         meta.dispatched = 1;
         meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_remaining = hdr.md_incremental_refresh_book_long_qty.num_in_group;
         transition select(meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_remaining) {
-            8w0: read_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group;
+            8w0: read_md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group;
             default: parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group;
         }
     }
@@ -2500,26 +2500,26 @@ parser CmeGlobexMdp3ServertcpParser(packet_in packet, out headers_t hdr, inout m
         packet.extract(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group.next);
         meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_remaining = meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_remaining - 1;
         transition select(meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group_remaining) {
-            8w0: read_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group;
+            8w0: read_md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group;
             default: parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group;
         }
     }
 
-    state read_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group {
-        packet.extract(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_header);
-        meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_remaining = hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_header.num_in_group;
-        transition select(meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_remaining) {
+    state read_md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group {
+        packet.extract(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_header);
+        meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_remaining = hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_header.num_in_group;
+        transition select(meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group;
+            default: parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group;
         }
     }
 
-    state parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group {
-        packet.extract(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group.next);
-        meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_remaining = meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_remaining - 1;
-        transition select(meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_remaining) {
+    state parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group {
+        packet.extract(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group.next);
+        meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_remaining = meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_remaining - 1;
+        transition select(meta.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group;
+            default: parse_md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group;
         }
     }
 
@@ -2528,7 +2528,7 @@ parser CmeGlobexMdp3ServertcpParser(packet_in packet, out headers_t hdr, inout m
         meta.dispatched = 1;
         meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_remaining = hdr.md_incremental_refresh_trade_summary_long_qty.num_in_group;
         transition select(meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_remaining) {
-            8w0: read_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group;
+            8w0: read_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group;
             default: parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group;
         }
     }
@@ -2537,26 +2537,26 @@ parser CmeGlobexMdp3ServertcpParser(packet_in packet, out headers_t hdr, inout m
         packet.extract(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group.next);
         meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_remaining = meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_remaining - 1;
         transition select(meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group_remaining) {
-            8w0: read_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group;
+            8w0: read_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group;
             default: parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group;
         }
     }
 
-    state read_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group {
-        packet.extract(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_header);
-        meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_remaining = hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_header.num_in_group;
-        transition select(meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_remaining) {
+    state read_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group {
+        packet.extract(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_header);
+        meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_remaining = hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_header.num_in_group;
+        transition select(meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group;
+            default: parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group;
         }
     }
 
-    state parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group {
-        packet.extract(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group.next);
-        meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_remaining = meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_remaining - 1;
-        transition select(meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_remaining) {
+    state parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group {
+        packet.extract(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group.next);
+        meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_remaining = meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_remaining - 1;
+        transition select(meta.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_remaining) {
             8w0: accept;
-            default: parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group;
+            default: parse_md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group;
         }
     }
 
@@ -2601,19 +2601,19 @@ parser CmeGlobexMdp3ServertcpParser(packet_in packet, out headers_t hdr, inout m
     state parse_snapshot_full_refresh_tcp_long_qty {
         packet.extract(hdr.snapshot_full_refresh_tcp_long_qty);
         meta.dispatched = 1;
-        meta.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_remaining = hdr.snapshot_full_refresh_tcp_long_qty.num_in_group;
-        transition select(meta.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_remaining) {
+        meta.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_remaining = hdr.snapshot_full_refresh_tcp_long_qty.num_in_group;
+        transition select(meta.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_remaining) {
             8w0: accept;
-            default: parse_snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group;
+            default: parse_snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group;
         }
     }
 
-    state parse_snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group {
-        packet.extract(hdr.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group.next);
-        meta.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_remaining = meta.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_remaining - 1;
-        transition select(meta.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group_remaining) {
+    state parse_snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group {
+        packet.extract(hdr.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group.next);
+        meta.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_remaining = meta.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_remaining - 1;
+        transition select(meta.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group_remaining) {
             8w0: accept;
-            default: parse_snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group;
+            default: parse_snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group;
         }
     }
 
@@ -2827,18 +2827,18 @@ control CmeGlobexMdp3ServertcpDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.md_instrument_definition_fx_trading_sessions_group);
         packet.emit(hdr.md_incremental_refresh_book_long_qty);
         packet.emit(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_group);
-        packet.emit(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group_header);
-        packet.emit(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_long_order_id_group);
+        packet.emit(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group_header);
+        packet.emit(hdr.md_incremental_refresh_book_long_qty_incremental_refresh_book_order_id_group);
         packet.emit(hdr.md_incremental_refresh_trade_summary_long_qty);
         packet.emit(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_group);
-        packet.emit(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group_header);
-        packet.emit(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_long_order_id_group);
+        packet.emit(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group_header);
+        packet.emit(hdr.md_incremental_refresh_trade_summary_long_qty_incremental_refresh_trade_summary_order_id_group);
         packet.emit(hdr.md_incremental_refresh_volume_long_qty);
         packet.emit(hdr.md_incremental_refresh_volume_long_qty_incremental_refresh_volume_long_group);
         packet.emit(hdr.md_incremental_refresh_session_statistics_long_qty);
         packet.emit(hdr.md_incremental_refresh_session_statistics_long_qty_incremental_refresh_session_statistics_long_group);
         packet.emit(hdr.snapshot_full_refresh_tcp_long_qty);
-        packet.emit(hdr.snapshot_full_refresh_tcp_long_qty_snapshotfull_refresh_tcp_long_group);
+        packet.emit(hdr.snapshot_full_refresh_tcp_long_qty_snapshot_full_refresh_long_group);
         packet.emit(hdr.snapshot_full_refresh_long_qty);
         packet.emit(hdr.snapshot_full_refresh_long_qty_snapshot_full_refresh_long_group);
         packet.emit(hdr.negotiation_reject);

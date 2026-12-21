@@ -86,7 +86,7 @@ header discrete_auction_message_t {
     bit<8> num_in_group_uint_8;
 }
 
-header discrete_auction_message_discrete_auction_message_no_underlyings_group_t {
+header discrete_auction_message_discrete_auction_underlyings_group_t {
     bit<16> underlying_symbol_text_length;
 }
 
@@ -95,7 +95,7 @@ header security_mass_status_message_t {
     bit<16> num_in_group_uint_16;
 }
 
-header security_mass_status_message_security_mass_status_message_no_related_sym_group_t {
+header security_mass_status_message_related_sym_group_t {
     bit<32> security_id;
     bit<8> security_trading_status;
 }
@@ -113,8 +113,8 @@ header security_group_status_message_t {
 
 struct metadata_t {
     bit<1> dispatched;
-    bit<8> discrete_auction_message_discrete_auction_message_no_underlyings_group_remaining;
-    bit<16> security_mass_status_message_security_mass_status_message_no_related_sym_group_remaining;
+    bit<8> discrete_auction_message_discrete_auction_underlyings_group_remaining;
+    bit<16> security_mass_status_message_related_sym_group_remaining;
 }
 
 struct headers_t {
@@ -123,9 +123,9 @@ struct headers_t {
     security_status_message_t security_status_message;
     trading_session_status_message_t trading_session_status_message;
     discrete_auction_message_t discrete_auction_message;
-    discrete_auction_message_discrete_auction_message_no_underlyings_group_t discrete_auction_message_discrete_auction_message_no_underlyings_group[MAX_MESSAGES];
+    discrete_auction_message_discrete_auction_underlyings_group_t discrete_auction_message_discrete_auction_underlyings_group[MAX_MESSAGES];
     security_mass_status_message_t security_mass_status_message;
-    security_mass_status_message_security_mass_status_message_no_related_sym_group_t security_mass_status_message_security_mass_status_message_no_related_sym_group[MAX_MESSAGES];
+    security_mass_status_message_related_sym_group_t security_mass_status_message_related_sym_group[MAX_MESSAGES];
     security_group_status_message_t security_group_status_message;
 }
 
@@ -170,38 +170,38 @@ parser SpectraFutinfoincrementalParser(packet_in packet, out headers_t hdr, inou
     state parse_discrete_auction_message {
         packet.extract(hdr.discrete_auction_message);
         meta.dispatched = 1;
-        meta.discrete_auction_message_discrete_auction_message_no_underlyings_group_remaining = hdr.discrete_auction_message.num_in_group_uint_8;
-        transition select(meta.discrete_auction_message_discrete_auction_message_no_underlyings_group_remaining) {
+        meta.discrete_auction_message_discrete_auction_underlyings_group_remaining = hdr.discrete_auction_message.num_in_group_uint_8;
+        transition select(meta.discrete_auction_message_discrete_auction_underlyings_group_remaining) {
             8w0: accept;
-            default: parse_discrete_auction_message_discrete_auction_message_no_underlyings_group;
+            default: parse_discrete_auction_message_discrete_auction_underlyings_group;
         }
     }
 
-    state parse_discrete_auction_message_discrete_auction_message_no_underlyings_group {
-        packet.extract(hdr.discrete_auction_message_discrete_auction_message_no_underlyings_group.next);
-        meta.discrete_auction_message_discrete_auction_message_no_underlyings_group_remaining = meta.discrete_auction_message_discrete_auction_message_no_underlyings_group_remaining - 1;
-        transition select(meta.discrete_auction_message_discrete_auction_message_no_underlyings_group_remaining) {
+    state parse_discrete_auction_message_discrete_auction_underlyings_group {
+        packet.extract(hdr.discrete_auction_message_discrete_auction_underlyings_group.next);
+        meta.discrete_auction_message_discrete_auction_underlyings_group_remaining = meta.discrete_auction_message_discrete_auction_underlyings_group_remaining - 1;
+        transition select(meta.discrete_auction_message_discrete_auction_underlyings_group_remaining) {
             8w0: accept;
-            default: parse_discrete_auction_message_discrete_auction_message_no_underlyings_group;
+            default: parse_discrete_auction_message_discrete_auction_underlyings_group;
         }
     }
 
     state parse_security_mass_status_message {
         packet.extract(hdr.security_mass_status_message);
         meta.dispatched = 1;
-        meta.security_mass_status_message_security_mass_status_message_no_related_sym_group_remaining = hdr.security_mass_status_message.num_in_group_uint_16;
-        transition select(meta.security_mass_status_message_security_mass_status_message_no_related_sym_group_remaining) {
+        meta.security_mass_status_message_related_sym_group_remaining = hdr.security_mass_status_message.num_in_group_uint_16;
+        transition select(meta.security_mass_status_message_related_sym_group_remaining) {
             16w0: accept;
-            default: parse_security_mass_status_message_security_mass_status_message_no_related_sym_group;
+            default: parse_security_mass_status_message_related_sym_group;
         }
     }
 
-    state parse_security_mass_status_message_security_mass_status_message_no_related_sym_group {
-        packet.extract(hdr.security_mass_status_message_security_mass_status_message_no_related_sym_group.next);
-        meta.security_mass_status_message_security_mass_status_message_no_related_sym_group_remaining = meta.security_mass_status_message_security_mass_status_message_no_related_sym_group_remaining - 1;
-        transition select(meta.security_mass_status_message_security_mass_status_message_no_related_sym_group_remaining) {
+    state parse_security_mass_status_message_related_sym_group {
+        packet.extract(hdr.security_mass_status_message_related_sym_group.next);
+        meta.security_mass_status_message_related_sym_group_remaining = meta.security_mass_status_message_related_sym_group_remaining - 1;
+        transition select(meta.security_mass_status_message_related_sym_group_remaining) {
             16w0: accept;
-            default: parse_security_mass_status_message_security_mass_status_message_no_related_sym_group;
+            default: parse_security_mass_status_message_related_sym_group;
         }
     }
 
@@ -246,9 +246,9 @@ control SpectraFutinfoincrementalDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.security_status_message);
         packet.emit(hdr.trading_session_status_message);
         packet.emit(hdr.discrete_auction_message);
-        packet.emit(hdr.discrete_auction_message_discrete_auction_message_no_underlyings_group);
+        packet.emit(hdr.discrete_auction_message_discrete_auction_underlyings_group);
         packet.emit(hdr.security_mass_status_message);
-        packet.emit(hdr.security_mass_status_message_security_mass_status_message_no_related_sym_group);
+        packet.emit(hdr.security_mass_status_message_related_sym_group);
         packet.emit(hdr.security_group_status_message);
     }
 }

@@ -300,7 +300,7 @@ header allocation_instruction_message_t {
     bit<8> num_in_group;
 }
 
-header allocation_instruction_message_allocation_instruction_message_allocations_group_t {
+header allocation_instruction_message_requested_allocations_group_t {
     bit<32> alloc_qty;
     bit<8> trading_capacity;
     bit<8> open_or_close;
@@ -323,7 +323,7 @@ struct metadata_t {
     bit<8> short_one_sided_bulk_quote_message_one_sided_quotes_group_remaining;
     bit<8> long_one_sided_bulk_quote_message_parties_group_remaining;
     bit<8> long_one_sided_bulk_quote_message_long_one_sided_quotes_group_remaining;
-    bit<8> allocation_instruction_message_allocation_instruction_message_allocations_group_remaining;
+    bit<8> allocation_instruction_message_requested_allocations_group_remaining;
 }
 
 struct headers_t {
@@ -356,7 +356,7 @@ struct headers_t {
     mass_cancel_request_message_t mass_cancel_request_message;
     mass_cancel_clear_lockout_request_message_t mass_cancel_clear_lockout_request_message;
     allocation_instruction_message_t allocation_instruction_message;
-    allocation_instruction_message_allocation_instruction_message_allocations_group_t allocation_instruction_message_allocation_instruction_message_allocations_group[MAX_MESSAGES];
+    allocation_instruction_message_requested_allocations_group_t allocation_instruction_message_requested_allocations_group[MAX_MESSAGES];
     login_request_message_token_t login_request_message_token;
 }
 
@@ -616,19 +616,19 @@ parser MemxoptionsMemoClientParser(packet_in packet, out headers_t hdr, inout me
     state parse_allocation_instruction_message {
         packet.extract(hdr.allocation_instruction_message);
         meta.dispatched = 1;
-        meta.allocation_instruction_message_allocation_instruction_message_allocations_group_remaining = hdr.allocation_instruction_message.num_in_group;
-        transition select(meta.allocation_instruction_message_allocation_instruction_message_allocations_group_remaining) {
+        meta.allocation_instruction_message_requested_allocations_group_remaining = hdr.allocation_instruction_message.num_in_group;
+        transition select(meta.allocation_instruction_message_requested_allocations_group_remaining) {
             8w0: accept;
-            default: parse_allocation_instruction_message_allocation_instruction_message_allocations_group;
+            default: parse_allocation_instruction_message_requested_allocations_group;
         }
     }
 
-    state parse_allocation_instruction_message_allocation_instruction_message_allocations_group {
-        packet.extract(hdr.allocation_instruction_message_allocation_instruction_message_allocations_group.next);
-        meta.allocation_instruction_message_allocation_instruction_message_allocations_group_remaining = meta.allocation_instruction_message_allocation_instruction_message_allocations_group_remaining - 1;
-        transition select(meta.allocation_instruction_message_allocation_instruction_message_allocations_group_remaining) {
+    state parse_allocation_instruction_message_requested_allocations_group {
+        packet.extract(hdr.allocation_instruction_message_requested_allocations_group.next);
+        meta.allocation_instruction_message_requested_allocations_group_remaining = meta.allocation_instruction_message_requested_allocations_group_remaining - 1;
+        transition select(meta.allocation_instruction_message_requested_allocations_group_remaining) {
             8w0: accept;
-            default: parse_allocation_instruction_message_allocation_instruction_message_allocations_group;
+            default: parse_allocation_instruction_message_requested_allocations_group;
         }
     }
 
@@ -692,7 +692,7 @@ control MemxoptionsMemoClientDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.mass_cancel_request_message);
         packet.emit(hdr.mass_cancel_clear_lockout_request_message);
         packet.emit(hdr.allocation_instruction_message);
-        packet.emit(hdr.allocation_instruction_message_allocation_instruction_message_allocations_group);
+        packet.emit(hdr.allocation_instruction_message_requested_allocations_group);
     }
 }
 

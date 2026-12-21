@@ -61,7 +61,7 @@ header empty_book_message_t {
     bit<64> md_entry_timestamp;
 }
 
-header channel_reset_11_message_t {
+header channel_reset_message_t {
     bit<1> end_of_event;
     bit<1> unused_bit_7;
     bit<1> recovery_msg;
@@ -71,7 +71,7 @@ header channel_reset_11_message_t {
     bit<64> md_entry_timestamp;
 }
 
-header security_status_3_message_t {
+header security_status_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -88,7 +88,7 @@ header security_status_3_message_t {
     bit<32> rpt_seq;
 }
 
-header security_group_phase_10_message_t {
+header security_group_phase_message_t {
     bit<24> security_group;
     bit<40> offset_3_padding_5;
     bit<1> end_of_event;
@@ -197,7 +197,7 @@ header security_definition_message_instr_attribs_group_t {
     bit<8> instr_attrib_value;
 }
 
-header news_5_message_t {
+header news_message_t {
     bit<64> security_id_optional;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -216,7 +216,7 @@ header news_5_message_t {
     bit<16> url_link_length;
 }
 
-header opening_price_15_message_t {
+header opening_price_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -234,7 +234,7 @@ header opening_price_15_message_t {
     bit<16> padding_2;
 }
 
-header theoretical_opening_price_16_message_t {
+header theoretical_opening_price_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -249,7 +249,7 @@ header theoretical_opening_price_16_message_t {
     bit<32> rpt_seq;
 }
 
-header closing_price_17_message_t {
+header closing_price_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -265,7 +265,7 @@ header closing_price_17_message_t {
     bit<32> rpt_seq;
 }
 
-header auction_imbalance_19_message_t {
+header auction_imbalance_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -279,7 +279,7 @@ header auction_imbalance_19_message_t {
     bit<32> rpt_seq;
 }
 
-header quantity_band_21_message_t {
+header quantity_band_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -293,7 +293,7 @@ header quantity_band_21_message_t {
     bit<32> rpt_seq;
 }
 
-header price_band_22_message_t {
+header price_band_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -310,7 +310,7 @@ header price_band_22_message_t {
     bit<32> rpt_seq;
 }
 
-header high_price_24_message_t {
+header high_price_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -324,7 +324,7 @@ header high_price_24_message_t {
     bit<32> rpt_seq;
 }
 
-header low_price_25_message_t {
+header low_price_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -338,7 +338,7 @@ header low_price_25_message_t {
     bit<32> rpt_seq;
 }
 
-header last_trade_price_27_message_t {
+header last_trade_price_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -361,7 +361,7 @@ header last_trade_price_27_message_t {
     bit<24> padding_3;
 }
 
-header settlement_price_28_message_t {
+header settlement_price_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -379,7 +379,7 @@ header settlement_price_28_message_t {
     bit<8> padding_1;
 }
 
-header open_interest_29_message_t {
+header open_interest_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -393,7 +393,7 @@ header open_interest_29_message_t {
     bit<32> rpt_seq;
 }
 
-header snapshot_full_refresh_header_30_message_t {
+header snapshot_full_refresh_header_message_t {
     bit<64> security_id;
     bit<32> last_msg_seq_num_processed;
     bit<32> tot_num_reports;
@@ -405,7 +405,7 @@ header snapshot_full_refresh_header_30_message_t {
     bit<16> last_sequence_version;
 }
 
-header order_mb_o_50_message_t {
+header order_mbo_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -426,7 +426,7 @@ header order_mb_o_50_message_t {
     bit<64> md_entry_prev_size;
 }
 
-header delete_order_mb_o_51_message_t {
+header delete_order_mbo_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -443,7 +443,7 @@ header delete_order_mb_o_51_message_t {
     bit<64> md_corporate_offset_price_optional;
 }
 
-header mass_delete_orders_mb_o_52_message_t {
+header mass_delete_orders_mbo_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -457,7 +457,7 @@ header mass_delete_orders_mb_o_52_message_t {
     bit<32> rpt_seq;
 }
 
-header trade_53_message_t {
+header trade_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -478,7 +478,7 @@ header trade_53_message_t {
     bit<32> rpt_seq;
 }
 
-header forward_trade_54_message_t {
+header forward_trade_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -501,7 +501,7 @@ header forward_trade_54_message_t {
     bit<24> padding_3;
 }
 
-header execution_summary_55_message_t {
+header execution_summary_message_t {
     bit<64> security_id;
     bit<16> offset_8_padding_2;
     bit<8> aggressor_side;
@@ -515,7 +515,7 @@ header execution_summary_55_message_t {
     bit<64> transact_time;
 }
 
-header execution_statistics_56_message_t {
+header execution_statistics_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -532,7 +532,7 @@ header execution_statistics_56_message_t {
     bit<32> rpt_seq;
 }
 
-header trade_bust_57_message_t {
+header trade_bust_message_t {
     bit<64> security_id;
     bit<1> end_of_event;
     bit<1> unused_bit_7;
@@ -550,13 +550,13 @@ header trade_bust_57_message_t {
     bit<32> rpt_seq;
 }
 
-header snapshot_full_refresh_orders_mb_o_71_message_t {
+header snapshot_full_refresh_orders_mbo_message_t {
     bit<64> security_id;
     bit<16> block_length;
     bit<8> num_in_group;
 }
 
-header snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_t {
+header snapshot_full_refresh_orders_mbo_message_md_entries_group_t {
     bit<64> md_corporate_offset_price_optional;
     bit<64> md_entry_size;
     bit<32> offset_16_padding_4;
@@ -576,45 +576,45 @@ struct metadata_t {
     bit<8> security_definition_message_underlyings_group_remaining;
     bit<8> security_definition_message_legs_group_remaining;
     bit<8> security_definition_message_instr_attribs_group_remaining;
-    bit<8> snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_remaining;
+    bit<8> snapshot_full_refresh_orders_mbo_message_md_entries_group_remaining;
 }
 
 struct headers_t {
     packet_header_t packet_header;
     sequence_message_t sequence_message;
     empty_book_message_t empty_book_message;
-    channel_reset_11_message_t channel_reset_11_message;
-    security_status_3_message_t security_status_3_message;
-    security_group_phase_10_message_t security_group_phase_10_message;
+    channel_reset_message_t channel_reset_message;
+    security_status_message_t security_status_message;
+    security_group_phase_message_t security_group_phase_message;
     security_definition_message_t security_definition_message;
     security_definition_message_underlyings_group_t security_definition_message_underlyings_group[MAX_MESSAGES];
     security_definition_message_legs_group_header_t security_definition_message_legs_group_header;
     security_definition_message_legs_group_t security_definition_message_legs_group[MAX_MESSAGES];
     security_definition_message_instr_attribs_group_header_t security_definition_message_instr_attribs_group_header;
     security_definition_message_instr_attribs_group_t security_definition_message_instr_attribs_group[MAX_MESSAGES];
-    news_5_message_t news_5_message;
-    opening_price_15_message_t opening_price_15_message;
-    theoretical_opening_price_16_message_t theoretical_opening_price_16_message;
-    closing_price_17_message_t closing_price_17_message;
-    auction_imbalance_19_message_t auction_imbalance_19_message;
-    quantity_band_21_message_t quantity_band_21_message;
-    price_band_22_message_t price_band_22_message;
-    high_price_24_message_t high_price_24_message;
-    low_price_25_message_t low_price_25_message;
-    last_trade_price_27_message_t last_trade_price_27_message;
-    settlement_price_28_message_t settlement_price_28_message;
-    open_interest_29_message_t open_interest_29_message;
-    snapshot_full_refresh_header_30_message_t snapshot_full_refresh_header_30_message;
-    order_mb_o_50_message_t order_mb_o_50_message;
-    delete_order_mb_o_51_message_t delete_order_mb_o_51_message;
-    mass_delete_orders_mb_o_52_message_t mass_delete_orders_mb_o_52_message;
-    trade_53_message_t trade_53_message;
-    forward_trade_54_message_t forward_trade_54_message;
-    execution_summary_55_message_t execution_summary_55_message;
-    execution_statistics_56_message_t execution_statistics_56_message;
-    trade_bust_57_message_t trade_bust_57_message;
-    snapshot_full_refresh_orders_mb_o_71_message_t snapshot_full_refresh_orders_mb_o_71_message;
-    snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_t snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group[MAX_MESSAGES];
+    news_message_t news_message;
+    opening_price_message_t opening_price_message;
+    theoretical_opening_price_message_t theoretical_opening_price_message;
+    closing_price_message_t closing_price_message;
+    auction_imbalance_message_t auction_imbalance_message;
+    quantity_band_message_t quantity_band_message;
+    price_band_message_t price_band_message;
+    high_price_message_t high_price_message;
+    low_price_message_t low_price_message;
+    last_trade_price_message_t last_trade_price_message;
+    settlement_price_message_t settlement_price_message;
+    open_interest_message_t open_interest_message;
+    snapshot_full_refresh_header_message_t snapshot_full_refresh_header_message;
+    order_mbo_message_t order_mbo_message;
+    delete_order_mbo_message_t delete_order_mbo_message;
+    mass_delete_orders_mbo_message_t mass_delete_orders_mbo_message;
+    trade_message_t trade_message;
+    forward_trade_message_t forward_trade_message;
+    execution_summary_message_t execution_summary_message;
+    execution_statistics_message_t execution_statistics_message;
+    trade_bust_message_t trade_bust_message;
+    snapshot_full_refresh_orders_mbo_message_t snapshot_full_refresh_orders_mbo_message;
+    snapshot_full_refresh_orders_mbo_message_md_entries_group_t snapshot_full_refresh_orders_mbo_message_md_entries_group[MAX_MESSAGES];
 }
 
 parser B3derivativesBinaryumdfParser(packet_in packet, out headers_t hdr, inout metadata_t meta, inout standard_metadata_t standard_metadata) {
@@ -624,32 +624,32 @@ parser B3derivativesBinaryumdfParser(packet_in packet, out headers_t hdr, inout 
             16w0x100: parse_sequence_reset_message;
             16w0x200: parse_sequence_message;
             16w0x900: parse_empty_book_message;
-            16w0xb00: parse_channel_reset_11_message;
-            16w0x300: parse_security_status_3_message;
-            16w0xa00: parse_security_group_phase_10_message;
+            16w0xb00: parse_channel_reset_message;
+            16w0x300: parse_security_status_message;
+            16w0xa00: parse_security_group_phase_message;
             16w0xc00: parse_security_definition_message;
-            16w0x500: parse_news_5_message;
-            16w0xf00: parse_opening_price_15_message;
-            16w0x1000: parse_theoretical_opening_price_16_message;
-            16w0x1100: parse_closing_price_17_message;
-            16w0x1300: parse_auction_imbalance_19_message;
-            16w0x1500: parse_quantity_band_21_message;
-            16w0x1600: parse_price_band_22_message;
-            16w0x1800: parse_high_price_24_message;
-            16w0x1900: parse_low_price_25_message;
-            16w0x1b00: parse_last_trade_price_27_message;
-            16w0x1c00: parse_settlement_price_28_message;
-            16w0x1d00: parse_open_interest_29_message;
-            16w0x1e00: parse_snapshot_full_refresh_header_30_message;
-            16w0x3200: parse_order_mb_o_50_message;
-            16w0x3300: parse_delete_order_mb_o_51_message;
-            16w0x3400: parse_mass_delete_orders_mb_o_52_message;
-            16w0x3500: parse_trade_53_message;
-            16w0x3600: parse_forward_trade_54_message;
-            16w0x3700: parse_execution_summary_55_message;
-            16w0x3800: parse_execution_statistics_56_message;
-            16w0x3900: parse_trade_bust_57_message;
-            16w0x4700: parse_snapshot_full_refresh_orders_mb_o_71_message;
+            16w0x500: parse_news_message;
+            16w0xf00: parse_opening_price_message;
+            16w0x1000: parse_theoretical_opening_price_message;
+            16w0x1100: parse_closing_price_message;
+            16w0x1300: parse_auction_imbalance_message;
+            16w0x1500: parse_quantity_band_message;
+            16w0x1600: parse_price_band_message;
+            16w0x1800: parse_high_price_message;
+            16w0x1900: parse_low_price_message;
+            16w0x1b00: parse_last_trade_price_message;
+            16w0x1c00: parse_settlement_price_message;
+            16w0x1d00: parse_open_interest_message;
+            16w0x1e00: parse_snapshot_full_refresh_header_message;
+            16w0x3200: parse_order_mbo_message;
+            16w0x3300: parse_delete_order_mbo_message;
+            16w0x3400: parse_mass_delete_orders_mbo_message;
+            16w0x3500: parse_trade_message;
+            16w0x3600: parse_forward_trade_message;
+            16w0x3700: parse_execution_summary_message;
+            16w0x3800: parse_execution_statistics_message;
+            16w0x3900: parse_trade_bust_message;
+            16w0x4700: parse_snapshot_full_refresh_orders_mbo_message;
             default: accept;
         }
     }
@@ -671,20 +671,20 @@ parser B3derivativesBinaryumdfParser(packet_in packet, out headers_t hdr, inout 
         transition accept;
     }
 
-    state parse_channel_reset_11_message {
-        packet.extract(hdr.channel_reset_11_message);
+    state parse_channel_reset_message {
+        packet.extract(hdr.channel_reset_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_security_status_3_message {
-        packet.extract(hdr.security_status_3_message);
+    state parse_security_status_message {
+        packet.extract(hdr.security_status_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_security_group_phase_10_message {
-        packet.extract(hdr.security_group_phase_10_message);
+    state parse_security_group_phase_message {
+        packet.extract(hdr.security_group_phase_message);
         meta.dispatched = 1;
         transition accept;
     }
@@ -744,148 +744,148 @@ parser B3derivativesBinaryumdfParser(packet_in packet, out headers_t hdr, inout 
         }
     }
 
-    state parse_news_5_message {
-        packet.extract(hdr.news_5_message);
+    state parse_news_message {
+        packet.extract(hdr.news_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_opening_price_15_message {
-        packet.extract(hdr.opening_price_15_message);
+    state parse_opening_price_message {
+        packet.extract(hdr.opening_price_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_theoretical_opening_price_16_message {
-        packet.extract(hdr.theoretical_opening_price_16_message);
+    state parse_theoretical_opening_price_message {
+        packet.extract(hdr.theoretical_opening_price_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_closing_price_17_message {
-        packet.extract(hdr.closing_price_17_message);
+    state parse_closing_price_message {
+        packet.extract(hdr.closing_price_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_auction_imbalance_19_message {
-        packet.extract(hdr.auction_imbalance_19_message);
+    state parse_auction_imbalance_message {
+        packet.extract(hdr.auction_imbalance_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_quantity_band_21_message {
-        packet.extract(hdr.quantity_band_21_message);
+    state parse_quantity_band_message {
+        packet.extract(hdr.quantity_band_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_price_band_22_message {
-        packet.extract(hdr.price_band_22_message);
+    state parse_price_band_message {
+        packet.extract(hdr.price_band_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_high_price_24_message {
-        packet.extract(hdr.high_price_24_message);
+    state parse_high_price_message {
+        packet.extract(hdr.high_price_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_low_price_25_message {
-        packet.extract(hdr.low_price_25_message);
+    state parse_low_price_message {
+        packet.extract(hdr.low_price_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_last_trade_price_27_message {
-        packet.extract(hdr.last_trade_price_27_message);
+    state parse_last_trade_price_message {
+        packet.extract(hdr.last_trade_price_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_settlement_price_28_message {
-        packet.extract(hdr.settlement_price_28_message);
+    state parse_settlement_price_message {
+        packet.extract(hdr.settlement_price_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_open_interest_29_message {
-        packet.extract(hdr.open_interest_29_message);
+    state parse_open_interest_message {
+        packet.extract(hdr.open_interest_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_snapshot_full_refresh_header_30_message {
-        packet.extract(hdr.snapshot_full_refresh_header_30_message);
+    state parse_snapshot_full_refresh_header_message {
+        packet.extract(hdr.snapshot_full_refresh_header_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_order_mb_o_50_message {
-        packet.extract(hdr.order_mb_o_50_message);
+    state parse_order_mbo_message {
+        packet.extract(hdr.order_mbo_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_delete_order_mb_o_51_message {
-        packet.extract(hdr.delete_order_mb_o_51_message);
+    state parse_delete_order_mbo_message {
+        packet.extract(hdr.delete_order_mbo_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_mass_delete_orders_mb_o_52_message {
-        packet.extract(hdr.mass_delete_orders_mb_o_52_message);
+    state parse_mass_delete_orders_mbo_message {
+        packet.extract(hdr.mass_delete_orders_mbo_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_trade_53_message {
-        packet.extract(hdr.trade_53_message);
+    state parse_trade_message {
+        packet.extract(hdr.trade_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_forward_trade_54_message {
-        packet.extract(hdr.forward_trade_54_message);
+    state parse_forward_trade_message {
+        packet.extract(hdr.forward_trade_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_execution_summary_55_message {
-        packet.extract(hdr.execution_summary_55_message);
+    state parse_execution_summary_message {
+        packet.extract(hdr.execution_summary_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_execution_statistics_56_message {
-        packet.extract(hdr.execution_statistics_56_message);
+    state parse_execution_statistics_message {
+        packet.extract(hdr.execution_statistics_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_trade_bust_57_message {
-        packet.extract(hdr.trade_bust_57_message);
+    state parse_trade_bust_message {
+        packet.extract(hdr.trade_bust_message);
         meta.dispatched = 1;
         transition accept;
     }
 
-    state parse_snapshot_full_refresh_orders_mb_o_71_message {
-        packet.extract(hdr.snapshot_full_refresh_orders_mb_o_71_message);
+    state parse_snapshot_full_refresh_orders_mbo_message {
+        packet.extract(hdr.snapshot_full_refresh_orders_mbo_message);
         meta.dispatched = 1;
-        meta.snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_remaining = hdr.snapshot_full_refresh_orders_mb_o_71_message.num_in_group;
-        transition select(meta.snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_remaining) {
+        meta.snapshot_full_refresh_orders_mbo_message_md_entries_group_remaining = hdr.snapshot_full_refresh_orders_mbo_message.num_in_group;
+        transition select(meta.snapshot_full_refresh_orders_mbo_message_md_entries_group_remaining) {
             8w0: accept;
-            default: parse_snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group;
+            default: parse_snapshot_full_refresh_orders_mbo_message_md_entries_group;
         }
     }
 
-    state parse_snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group {
-        packet.extract(hdr.snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group.next);
-        meta.snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_remaining = meta.snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_remaining - 1;
-        transition select(meta.snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group_remaining) {
+    state parse_snapshot_full_refresh_orders_mbo_message_md_entries_group {
+        packet.extract(hdr.snapshot_full_refresh_orders_mbo_message_md_entries_group.next);
+        meta.snapshot_full_refresh_orders_mbo_message_md_entries_group_remaining = meta.snapshot_full_refresh_orders_mbo_message_md_entries_group_remaining - 1;
+        transition select(meta.snapshot_full_refresh_orders_mbo_message_md_entries_group_remaining) {
             8w0: accept;
-            default: parse_snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group;
+            default: parse_snapshot_full_refresh_orders_mbo_message_md_entries_group;
         }
     }
 
@@ -922,38 +922,38 @@ control B3derivativesBinaryumdfDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.packet_header);
         packet.emit(hdr.sequence_message);
         packet.emit(hdr.empty_book_message);
-        packet.emit(hdr.channel_reset_11_message);
-        packet.emit(hdr.security_status_3_message);
-        packet.emit(hdr.security_group_phase_10_message);
+        packet.emit(hdr.channel_reset_message);
+        packet.emit(hdr.security_status_message);
+        packet.emit(hdr.security_group_phase_message);
         packet.emit(hdr.security_definition_message);
         packet.emit(hdr.security_definition_message_underlyings_group);
         packet.emit(hdr.security_definition_message_legs_group_header);
         packet.emit(hdr.security_definition_message_legs_group);
         packet.emit(hdr.security_definition_message_instr_attribs_group_header);
         packet.emit(hdr.security_definition_message_instr_attribs_group);
-        packet.emit(hdr.news_5_message);
-        packet.emit(hdr.opening_price_15_message);
-        packet.emit(hdr.theoretical_opening_price_16_message);
-        packet.emit(hdr.closing_price_17_message);
-        packet.emit(hdr.auction_imbalance_19_message);
-        packet.emit(hdr.quantity_band_21_message);
-        packet.emit(hdr.price_band_22_message);
-        packet.emit(hdr.high_price_24_message);
-        packet.emit(hdr.low_price_25_message);
-        packet.emit(hdr.last_trade_price_27_message);
-        packet.emit(hdr.settlement_price_28_message);
-        packet.emit(hdr.open_interest_29_message);
-        packet.emit(hdr.snapshot_full_refresh_header_30_message);
-        packet.emit(hdr.order_mb_o_50_message);
-        packet.emit(hdr.delete_order_mb_o_51_message);
-        packet.emit(hdr.mass_delete_orders_mb_o_52_message);
-        packet.emit(hdr.trade_53_message);
-        packet.emit(hdr.forward_trade_54_message);
-        packet.emit(hdr.execution_summary_55_message);
-        packet.emit(hdr.execution_statistics_56_message);
-        packet.emit(hdr.trade_bust_57_message);
-        packet.emit(hdr.snapshot_full_refresh_orders_mb_o_71_message);
-        packet.emit(hdr.snapshot_full_refresh_orders_mb_o_71_message_snapshot_full_refresh_orders_mb_o_71_message_no_m_d_entries_group);
+        packet.emit(hdr.news_message);
+        packet.emit(hdr.opening_price_message);
+        packet.emit(hdr.theoretical_opening_price_message);
+        packet.emit(hdr.closing_price_message);
+        packet.emit(hdr.auction_imbalance_message);
+        packet.emit(hdr.quantity_band_message);
+        packet.emit(hdr.price_band_message);
+        packet.emit(hdr.high_price_message);
+        packet.emit(hdr.low_price_message);
+        packet.emit(hdr.last_trade_price_message);
+        packet.emit(hdr.settlement_price_message);
+        packet.emit(hdr.open_interest_message);
+        packet.emit(hdr.snapshot_full_refresh_header_message);
+        packet.emit(hdr.order_mbo_message);
+        packet.emit(hdr.delete_order_mbo_message);
+        packet.emit(hdr.mass_delete_orders_mbo_message);
+        packet.emit(hdr.trade_message);
+        packet.emit(hdr.forward_trade_message);
+        packet.emit(hdr.execution_summary_message);
+        packet.emit(hdr.execution_statistics_message);
+        packet.emit(hdr.trade_bust_message);
+        packet.emit(hdr.snapshot_full_refresh_orders_mbo_message);
+        packet.emit(hdr.snapshot_full_refresh_orders_mbo_message_md_entries_group);
     }
 }
 

@@ -87,12 +87,6 @@ header short_sale_price_test_status_message_t {
     bit<8> detail;
 }
 
-header security_event_message_t {
-    bit<8> security_event;
-    bit<64> timestamp;
-    bit<64> symbol;
-}
-
 header quote_update_message_t {
     bit<1> symbol_availability;
     bit<1> market_session;
@@ -169,7 +163,6 @@ struct headers_t {
     trading_status_message_t trading_status_message[MAX_MESSAGES];
     operational_halt_status_message_t operational_halt_status_message[MAX_MESSAGES];
     short_sale_price_test_status_message_t short_sale_price_test_status_message[MAX_MESSAGES];
-    security_event_message_t security_event_message[MAX_MESSAGES];
     quote_update_message_t quote_update_message[MAX_MESSAGES];
     trade_report_message_t trade_report_message[MAX_MESSAGES];
     official_price_message_t official_price_message[MAX_MESSAGES];
@@ -199,7 +192,6 @@ parser IexequitiesTopsParser(packet_in packet, out headers_t hdr, inout metadata
             8w0x48: parse_trading_status_message;
             8w0x4f: parse_operational_halt_status_message;
             8w0x50: parse_short_sale_price_test_status_message;
-            8w0x45: parse_security_event_message;
             8w0x51: parse_quote_update_message;
             8w0x54: parse_trade_report_message;
             8w0x58: parse_official_price_message;
@@ -235,12 +227,6 @@ parser IexequitiesTopsParser(packet_in packet, out headers_t hdr, inout metadata
 
     state parse_short_sale_price_test_status_message {
         packet.extract(hdr.short_sale_price_test_status_message.next);
-        meta.dispatched = 1;
-        transition parse_message;
-    }
-
-    state parse_security_event_message {
-        packet.extract(hdr.security_event_message.next);
         meta.dispatched = 1;
         transition parse_message;
     }
@@ -312,7 +298,6 @@ control IexequitiesTopsDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.trading_status_message);
         packet.emit(hdr.operational_halt_status_message);
         packet.emit(hdr.short_sale_price_test_status_message);
-        packet.emit(hdr.security_event_message);
         packet.emit(hdr.quote_update_message);
         packet.emit(hdr.trade_report_message);
         packet.emit(hdr.official_price_message);

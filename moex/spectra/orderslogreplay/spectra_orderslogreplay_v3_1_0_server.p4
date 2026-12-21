@@ -64,7 +64,7 @@ header best_prices_message_t {
     bit<8> num_in_group;
 }
 
-header best_prices_message_best_prices_message_no_md_entries_group_t {
+header best_prices_message_best_prices_md_entries_group_t {
     bit<64> mkt_bid_px;
     bit<64> mkt_offer_px;
     bit<64> mkt_bid_size;
@@ -105,7 +105,7 @@ header order_execution_message_t {
 
 struct metadata_t {
     bit<1> dispatched;
-    bit<8> best_prices_message_best_prices_message_no_md_entries_group_remaining;
+    bit<8> best_prices_message_best_prices_md_entries_group_remaining;
 }
 
 struct headers_t {
@@ -114,7 +114,7 @@ struct headers_t {
     logout_message_t logout_message;
     server_replay_t server_replay;
     best_prices_message_t best_prices_message;
-    best_prices_message_best_prices_message_no_md_entries_group_t best_prices_message_best_prices_message_no_md_entries_group[MAX_MESSAGES];
+    best_prices_message_best_prices_md_entries_group_t best_prices_message_best_prices_md_entries_group[MAX_MESSAGES];
     empty_book_message_t empty_book_message;
     order_update_message_t order_update_message;
     order_execution_message_t order_execution_message;
@@ -173,19 +173,19 @@ parser SpectraOrderslogreplayServerParser(packet_in packet, out headers_t hdr, i
     state parse_best_prices_message {
         packet.extract(hdr.best_prices_message);
         meta.dispatched = 1;
-        meta.best_prices_message_best_prices_message_no_md_entries_group_remaining = hdr.best_prices_message.num_in_group;
-        transition select(meta.best_prices_message_best_prices_message_no_md_entries_group_remaining) {
+        meta.best_prices_message_best_prices_md_entries_group_remaining = hdr.best_prices_message.num_in_group;
+        transition select(meta.best_prices_message_best_prices_md_entries_group_remaining) {
             8w0: accept;
-            default: parse_best_prices_message_best_prices_message_no_md_entries_group;
+            default: parse_best_prices_message_best_prices_md_entries_group;
         }
     }
 
-    state parse_best_prices_message_best_prices_message_no_md_entries_group {
-        packet.extract(hdr.best_prices_message_best_prices_message_no_md_entries_group.next);
-        meta.best_prices_message_best_prices_message_no_md_entries_group_remaining = meta.best_prices_message_best_prices_message_no_md_entries_group_remaining - 1;
-        transition select(meta.best_prices_message_best_prices_message_no_md_entries_group_remaining) {
+    state parse_best_prices_message_best_prices_md_entries_group {
+        packet.extract(hdr.best_prices_message_best_prices_md_entries_group.next);
+        meta.best_prices_message_best_prices_md_entries_group_remaining = meta.best_prices_message_best_prices_md_entries_group_remaining - 1;
+        transition select(meta.best_prices_message_best_prices_md_entries_group_remaining) {
             8w0: accept;
-            default: parse_best_prices_message_best_prices_message_no_md_entries_group;
+            default: parse_best_prices_message_best_prices_md_entries_group;
         }
     }
 
@@ -242,7 +242,7 @@ control SpectraOrderslogreplayServerDeparser(packet_out packet, in headers_t hdr
         packet.emit(hdr.logout_message);
         packet.emit(hdr.server_replay);
         packet.emit(hdr.best_prices_message);
-        packet.emit(hdr.best_prices_message_best_prices_message_no_md_entries_group);
+        packet.emit(hdr.best_prices_message_best_prices_md_entries_group);
         packet.emit(hdr.empty_book_message);
         packet.emit(hdr.order_update_message);
         packet.emit(hdr.order_execution_message);

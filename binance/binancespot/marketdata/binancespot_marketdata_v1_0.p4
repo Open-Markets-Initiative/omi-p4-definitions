@@ -48,7 +48,7 @@ header trades_stream_event_message_t {
     bit<32> num_in_group_uint_32;
 }
 
-header trades_stream_event_message_trades_stream_event_message_trades_group_t {
+header trades_stream_event_message_trades_group_t {
     bit<64> id;
     bit<64> price;
     bit<64> qty;
@@ -76,17 +76,17 @@ header depth_snapshot_stream_event_message_t {
     bit<16> num_in_group_uint_16;
 }
 
-header depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group_t {
+header depth_snapshot_stream_event_message_bids_group_t {
     bit<64> price;
     bit<64> qty;
 }
 
-header depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_header_t {
+header depth_snapshot_stream_event_message_asks_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group_uint_16;
 }
 
-header depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_t {
+header depth_snapshot_stream_event_message_asks_group_t {
     bit<64> price;
     bit<64> qty;
 }
@@ -101,43 +101,43 @@ header depth_diff_stream_event_message_t {
     bit<16> num_in_group_uint_16;
 }
 
-header depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group_t {
+header depth_diff_stream_event_message_bids_group_t {
     bit<64> price;
     bit<64> qty;
 }
 
-header depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_header_t {
+header depth_diff_stream_event_message_asks_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group_uint_16;
 }
 
-header depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_t {
+header depth_diff_stream_event_message_asks_group_t {
     bit<64> price;
     bit<64> qty;
 }
 
 struct metadata_t {
     bit<1> dispatched;
-    bit<32> trades_stream_event_message_trades_stream_event_message_trades_group_remaining;
-    bit<16> depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group_remaining;
-    bit<16> depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_remaining;
-    bit<16> depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group_remaining;
-    bit<16> depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_remaining;
+    bit<32> trades_stream_event_message_trades_group_remaining;
+    bit<16> depth_snapshot_stream_event_message_bids_group_remaining;
+    bit<16> depth_snapshot_stream_event_message_asks_group_remaining;
+    bit<16> depth_diff_stream_event_message_bids_group_remaining;
+    bit<16> depth_diff_stream_event_message_asks_group_remaining;
 }
 
 struct headers_t {
     message_header_t message_header;
     trades_stream_event_message_t trades_stream_event_message;
-    trades_stream_event_message_trades_stream_event_message_trades_group_t trades_stream_event_message_trades_stream_event_message_trades_group[MAX_MESSAGES];
+    trades_stream_event_message_trades_group_t trades_stream_event_message_trades_group[MAX_MESSAGES];
     best_bid_ask_stream_event_message_t best_bid_ask_stream_event_message;
     depth_snapshot_stream_event_message_t depth_snapshot_stream_event_message;
-    depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group_t depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group[MAX_MESSAGES];
-    depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_header_t depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_header;
-    depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_t depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group[MAX_MESSAGES];
+    depth_snapshot_stream_event_message_bids_group_t depth_snapshot_stream_event_message_bids_group[MAX_MESSAGES];
+    depth_snapshot_stream_event_message_asks_group_header_t depth_snapshot_stream_event_message_asks_group_header;
+    depth_snapshot_stream_event_message_asks_group_t depth_snapshot_stream_event_message_asks_group[MAX_MESSAGES];
     depth_diff_stream_event_message_t depth_diff_stream_event_message;
-    depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group_t depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group[MAX_MESSAGES];
-    depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_header_t depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_header;
-    depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_t depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group[MAX_MESSAGES];
+    depth_diff_stream_event_message_bids_group_t depth_diff_stream_event_message_bids_group[MAX_MESSAGES];
+    depth_diff_stream_event_message_asks_group_header_t depth_diff_stream_event_message_asks_group_header;
+    depth_diff_stream_event_message_asks_group_t depth_diff_stream_event_message_asks_group[MAX_MESSAGES];
 }
 
 parser BinancespotMarketdataParser(packet_in packet, out headers_t hdr, inout metadata_t meta, inout standard_metadata_t standard_metadata) {
@@ -155,19 +155,19 @@ parser BinancespotMarketdataParser(packet_in packet, out headers_t hdr, inout me
     state parse_trades_stream_event_message {
         packet.extract(hdr.trades_stream_event_message);
         meta.dispatched = 1;
-        meta.trades_stream_event_message_trades_stream_event_message_trades_group_remaining = hdr.trades_stream_event_message.num_in_group_uint_32;
-        transition select(meta.trades_stream_event_message_trades_stream_event_message_trades_group_remaining) {
+        meta.trades_stream_event_message_trades_group_remaining = hdr.trades_stream_event_message.num_in_group_uint_32;
+        transition select(meta.trades_stream_event_message_trades_group_remaining) {
             32w0: accept;
-            default: parse_trades_stream_event_message_trades_stream_event_message_trades_group;
+            default: parse_trades_stream_event_message_trades_group;
         }
     }
 
-    state parse_trades_stream_event_message_trades_stream_event_message_trades_group {
-        packet.extract(hdr.trades_stream_event_message_trades_stream_event_message_trades_group.next);
-        meta.trades_stream_event_message_trades_stream_event_message_trades_group_remaining = meta.trades_stream_event_message_trades_stream_event_message_trades_group_remaining - 1;
-        transition select(meta.trades_stream_event_message_trades_stream_event_message_trades_group_remaining) {
+    state parse_trades_stream_event_message_trades_group {
+        packet.extract(hdr.trades_stream_event_message_trades_group.next);
+        meta.trades_stream_event_message_trades_group_remaining = meta.trades_stream_event_message_trades_group_remaining - 1;
+        transition select(meta.trades_stream_event_message_trades_group_remaining) {
             32w0: accept;
-            default: parse_trades_stream_event_message_trades_stream_event_message_trades_group;
+            default: parse_trades_stream_event_message_trades_group;
         }
     }
 
@@ -180,74 +180,74 @@ parser BinancespotMarketdataParser(packet_in packet, out headers_t hdr, inout me
     state parse_depth_snapshot_stream_event_message {
         packet.extract(hdr.depth_snapshot_stream_event_message);
         meta.dispatched = 1;
-        meta.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group_remaining = hdr.depth_snapshot_stream_event_message.num_in_group_uint_16;
-        transition select(meta.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group_remaining) {
-            16w0: read_depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group;
-            default: parse_depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group;
+        meta.depth_snapshot_stream_event_message_bids_group_remaining = hdr.depth_snapshot_stream_event_message.num_in_group_uint_16;
+        transition select(meta.depth_snapshot_stream_event_message_bids_group_remaining) {
+            16w0: read_depth_snapshot_stream_event_message_asks_group;
+            default: parse_depth_snapshot_stream_event_message_bids_group;
         }
     }
 
-    state parse_depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group {
-        packet.extract(hdr.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group.next);
-        meta.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group_remaining = meta.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group_remaining - 1;
-        transition select(meta.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group_remaining) {
-            16w0: read_depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group;
-            default: parse_depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group;
+    state parse_depth_snapshot_stream_event_message_bids_group {
+        packet.extract(hdr.depth_snapshot_stream_event_message_bids_group.next);
+        meta.depth_snapshot_stream_event_message_bids_group_remaining = meta.depth_snapshot_stream_event_message_bids_group_remaining - 1;
+        transition select(meta.depth_snapshot_stream_event_message_bids_group_remaining) {
+            16w0: read_depth_snapshot_stream_event_message_asks_group;
+            default: parse_depth_snapshot_stream_event_message_bids_group;
         }
     }
 
-    state read_depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group {
-        packet.extract(hdr.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_header);
-        meta.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_remaining = hdr.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_header.num_in_group_uint_16;
-        transition select(meta.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_remaining) {
+    state read_depth_snapshot_stream_event_message_asks_group {
+        packet.extract(hdr.depth_snapshot_stream_event_message_asks_group_header);
+        meta.depth_snapshot_stream_event_message_asks_group_remaining = hdr.depth_snapshot_stream_event_message_asks_group_header.num_in_group_uint_16;
+        transition select(meta.depth_snapshot_stream_event_message_asks_group_remaining) {
             16w0: accept;
-            default: parse_depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group;
+            default: parse_depth_snapshot_stream_event_message_asks_group;
         }
     }
 
-    state parse_depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group {
-        packet.extract(hdr.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group.next);
-        meta.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_remaining = meta.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_remaining - 1;
-        transition select(meta.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_remaining) {
+    state parse_depth_snapshot_stream_event_message_asks_group {
+        packet.extract(hdr.depth_snapshot_stream_event_message_asks_group.next);
+        meta.depth_snapshot_stream_event_message_asks_group_remaining = meta.depth_snapshot_stream_event_message_asks_group_remaining - 1;
+        transition select(meta.depth_snapshot_stream_event_message_asks_group_remaining) {
             16w0: accept;
-            default: parse_depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group;
+            default: parse_depth_snapshot_stream_event_message_asks_group;
         }
     }
 
     state parse_depth_diff_stream_event_message {
         packet.extract(hdr.depth_diff_stream_event_message);
         meta.dispatched = 1;
-        meta.depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group_remaining = hdr.depth_diff_stream_event_message.num_in_group_uint_16;
-        transition select(meta.depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group_remaining) {
-            16w0: read_depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group;
-            default: parse_depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group;
+        meta.depth_diff_stream_event_message_bids_group_remaining = hdr.depth_diff_stream_event_message.num_in_group_uint_16;
+        transition select(meta.depth_diff_stream_event_message_bids_group_remaining) {
+            16w0: read_depth_diff_stream_event_message_asks_group;
+            default: parse_depth_diff_stream_event_message_bids_group;
         }
     }
 
-    state parse_depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group {
-        packet.extract(hdr.depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group.next);
-        meta.depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group_remaining = meta.depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group_remaining - 1;
-        transition select(meta.depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group_remaining) {
-            16w0: read_depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group;
-            default: parse_depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group;
+    state parse_depth_diff_stream_event_message_bids_group {
+        packet.extract(hdr.depth_diff_stream_event_message_bids_group.next);
+        meta.depth_diff_stream_event_message_bids_group_remaining = meta.depth_diff_stream_event_message_bids_group_remaining - 1;
+        transition select(meta.depth_diff_stream_event_message_bids_group_remaining) {
+            16w0: read_depth_diff_stream_event_message_asks_group;
+            default: parse_depth_diff_stream_event_message_bids_group;
         }
     }
 
-    state read_depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group {
-        packet.extract(hdr.depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_header);
-        meta.depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_remaining = hdr.depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_header.num_in_group_uint_16;
-        transition select(meta.depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_remaining) {
+    state read_depth_diff_stream_event_message_asks_group {
+        packet.extract(hdr.depth_diff_stream_event_message_asks_group_header);
+        meta.depth_diff_stream_event_message_asks_group_remaining = hdr.depth_diff_stream_event_message_asks_group_header.num_in_group_uint_16;
+        transition select(meta.depth_diff_stream_event_message_asks_group_remaining) {
             16w0: accept;
-            default: parse_depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group;
+            default: parse_depth_diff_stream_event_message_asks_group;
         }
     }
 
-    state parse_depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group {
-        packet.extract(hdr.depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group.next);
-        meta.depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_remaining = meta.depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_remaining - 1;
-        transition select(meta.depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_remaining) {
+    state parse_depth_diff_stream_event_message_asks_group {
+        packet.extract(hdr.depth_diff_stream_event_message_asks_group.next);
+        meta.depth_diff_stream_event_message_asks_group_remaining = meta.depth_diff_stream_event_message_asks_group_remaining - 1;
+        transition select(meta.depth_diff_stream_event_message_asks_group_remaining) {
             16w0: accept;
-            default: parse_depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group;
+            default: parse_depth_diff_stream_event_message_asks_group;
         }
     }
 
@@ -283,16 +283,16 @@ control BinancespotMarketdataDeparser(packet_out packet, in headers_t hdr) {
     apply {
         packet.emit(hdr.message_header);
         packet.emit(hdr.trades_stream_event_message);
-        packet.emit(hdr.trades_stream_event_message_trades_stream_event_message_trades_group);
+        packet.emit(hdr.trades_stream_event_message_trades_group);
         packet.emit(hdr.best_bid_ask_stream_event_message);
         packet.emit(hdr.depth_snapshot_stream_event_message);
-        packet.emit(hdr.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_bids_group);
-        packet.emit(hdr.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group_header);
-        packet.emit(hdr.depth_snapshot_stream_event_message_depth_snapshot_stream_event_message_asks_group);
+        packet.emit(hdr.depth_snapshot_stream_event_message_bids_group);
+        packet.emit(hdr.depth_snapshot_stream_event_message_asks_group_header);
+        packet.emit(hdr.depth_snapshot_stream_event_message_asks_group);
         packet.emit(hdr.depth_diff_stream_event_message);
-        packet.emit(hdr.depth_diff_stream_event_message_depth_diff_stream_event_message_bids_group);
-        packet.emit(hdr.depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group_header);
-        packet.emit(hdr.depth_diff_stream_event_message_depth_diff_stream_event_message_asks_group);
+        packet.emit(hdr.depth_diff_stream_event_message_bids_group);
+        packet.emit(hdr.depth_diff_stream_event_message_asks_group_header);
+        packet.emit(hdr.depth_diff_stream_event_message_asks_group);
     }
 }
 

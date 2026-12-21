@@ -136,7 +136,7 @@ header mass_quote_request_message_t {
     bit<16> num_in_group;
 }
 
-header mass_quote_request_message_mass_quote_request_message_quotes_group_t {
+header mass_quote_request_message_quote_request_group_t {
     bit<64> instrument_id;
     bit<64> bid_price_optional;
     bit<64> ask_price_optional;
@@ -184,19 +184,19 @@ header new_order_response_message_t {
     bit<16> num_in_group;
 }
 
-header new_order_response_message_new_order_response_message_fills_group_t {
+header new_order_response_message_fills_group_t {
     bit<64> match_id;
     bit<64> fill_price;
     bit<64> mantissa;
     bit<8> exponent;
 }
 
-header new_order_response_message_new_order_response_message_legs_group_header_t {
+header new_order_response_message_legs_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header new_order_response_message_new_order_response_message_legs_group_t {
+header new_order_response_message_legs_group_t {
     bit<64> match_id;
     bit<64> fill_id;
     bit<64> fill_price;
@@ -237,19 +237,19 @@ header amend_order_response_message_t {
     bit<16> num_in_group;
 }
 
-header amend_order_response_message_amend_order_response_message_fills_group_t {
+header amend_order_response_message_fills_group_t {
     bit<64> match_id;
     bit<64> fill_price;
     bit<64> mantissa;
     bit<8> exponent;
 }
 
-header amend_order_response_message_amend_order_response_message_legs_group_header_t {
+header amend_order_response_message_legs_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header amend_order_response_message_amend_order_response_message_legs_group_t {
+header amend_order_response_message_legs_group_t {
     bit<64> match_id;
     bit<64> fill_id;
     bit<64> fill_price;
@@ -301,7 +301,7 @@ header mass_quote_response_message_t {
     bit<16> num_in_group;
 }
 
-header mass_quote_response_message_mass_quote_response_message_quotes_group_t {
+header mass_quote_response_message_quote_response_group_t {
     bit<64> instrument_id;
     bit<64> bid_order_id;
     bit<64> ask_order_id;
@@ -321,12 +321,12 @@ header mass_quote_response_message_mass_quote_response_message_quotes_group_t {
     bit<8> ask_reject_reason;
 }
 
-header mass_quote_response_message_mass_quote_response_message_bid_fills_group_header_t {
+header mass_quote_response_message_bid_fills_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header mass_quote_response_message_mass_quote_response_message_bid_fills_group_t {
+header mass_quote_response_message_bid_fills_group_t {
     bit<64> match_id;
     bit<64> instrument_id;
     bit<64> fill_price;
@@ -334,12 +334,12 @@ header mass_quote_response_message_mass_quote_response_message_bid_fills_group_t
     bit<8> exponent;
 }
 
-header mass_quote_response_message_mass_quote_response_message_ask_fills_group_header_t {
+header mass_quote_response_message_ask_fills_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header mass_quote_response_message_mass_quote_response_message_ask_fills_group_t {
+header mass_quote_response_message_ask_fills_group_t {
     bit<64> match_id;
     bit<64> instrument_id;
     bit<64> fill_price;
@@ -347,12 +347,12 @@ header mass_quote_response_message_mass_quote_response_message_ask_fills_group_t
     bit<8> exponent;
 }
 
-header mass_quote_response_message_mass_quote_response_message_legs_group_header_t {
+header mass_quote_response_message_legs_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header mass_quote_response_message_mass_quote_response_message_legs_group_t {
+header mass_quote_response_message_legs_group_t {
     bit<64> match_id;
     bit<64> fill_id;
     bit<64> fill_price;
@@ -394,7 +394,7 @@ header order_filled_message_t {
     bit<16> num_in_group;
 }
 
-header order_filled_message_order_filled_message_fills_group_t {
+header order_filled_message_order_filled_fills_group_t {
     bit<64> client_order_id;
     bit<64> order_id;
     bit<64> instrument_id;
@@ -410,12 +410,12 @@ header order_filled_message_order_filled_message_fills_group_t {
     bit<1> is_quote;
 }
 
-header order_filled_message_order_filled_message_legs_group_header_t {
+header order_filled_message_order_filled_legs_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header order_filled_message_order_filled_message_legs_group_t {
+header order_filled_message_order_filled_legs_group_t {
     bit<64> match_id;
     bit<64> fill_id;
     bit<64> price;
@@ -433,7 +433,7 @@ header orders_canceled_message_t {
     bit<16> num_in_group;
 }
 
-header orders_canceled_message_orders_canceled_message_orders_group_t {
+header orders_canceled_message_orders_canceled_group_t {
     bit<64> client_order_id;
     bit<64> order_id;
     bit<64> instrument_id;
@@ -465,19 +465,19 @@ header order_placed_message_t {
     bit<16> num_in_group;
 }
 
-header order_placed_message_order_placed_message_fills_group_t {
+header order_placed_message_fills_group_t {
     bit<64> match_id;
     bit<64> fill_price;
     bit<64> mantissa;
     bit<8> exponent;
 }
 
-header order_placed_message_order_placed_message_legs_group_header_t {
+header order_placed_message_legs_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header order_placed_message_order_placed_message_legs_group_t {
+header order_placed_message_legs_group_t {
     bit<64> match_id;
     bit<64> fill_id;
     bit<64> fill_price;
@@ -494,7 +494,7 @@ header mass_quote_orders_placed_message_t {
     bit<16> num_in_group;
 }
 
-header mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group_t {
+header mass_quote_orders_placed_message_orders_placed_group_t {
     bit<64> client_order_id;
     bit<64> order_id;
     bit<64> instrument_id;
@@ -510,12 +510,12 @@ header mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_
     bit<8> cancel_reason;
 }
 
-header mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_header_t {
+header mass_quote_orders_placed_message_orders_placed_fills_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_t {
+header mass_quote_orders_placed_message_orders_placed_fills_group_t {
     bit<64> match_id;
     bit<64> order_id;
     bit<64> fill_price;
@@ -523,12 +523,12 @@ header mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_g
     bit<8> exponent;
 }
 
-header mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_header_t {
+header mass_quote_orders_placed_message_legs_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_t {
+header mass_quote_orders_placed_message_legs_group_t {
     bit<64> match_id;
     bit<64> fill_id;
     bit<64> fill_price;
@@ -575,23 +575,23 @@ header orders_mmp_unfrozen_message_t {
 
 struct metadata_t {
     bit<1> dispatched;
-    bit<16> mass_quote_request_message_mass_quote_request_message_quotes_group_remaining;
-    bit<16> new_order_response_message_new_order_response_message_fills_group_remaining;
-    bit<16> new_order_response_message_new_order_response_message_legs_group_remaining;
-    bit<16> amend_order_response_message_amend_order_response_message_fills_group_remaining;
-    bit<16> amend_order_response_message_amend_order_response_message_legs_group_remaining;
-    bit<16> mass_quote_response_message_mass_quote_response_message_quotes_group_remaining;
-    bit<16> mass_quote_response_message_mass_quote_response_message_bid_fills_group_remaining;
-    bit<16> mass_quote_response_message_mass_quote_response_message_ask_fills_group_remaining;
-    bit<16> mass_quote_response_message_mass_quote_response_message_legs_group_remaining;
-    bit<16> order_filled_message_order_filled_message_fills_group_remaining;
-    bit<16> order_filled_message_order_filled_message_legs_group_remaining;
-    bit<16> orders_canceled_message_orders_canceled_message_orders_group_remaining;
-    bit<16> order_placed_message_order_placed_message_fills_group_remaining;
-    bit<16> order_placed_message_order_placed_message_legs_group_remaining;
-    bit<16> mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group_remaining;
-    bit<16> mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_remaining;
-    bit<16> mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_remaining;
+    bit<16> mass_quote_request_message_quote_request_group_remaining;
+    bit<16> new_order_response_message_fills_group_remaining;
+    bit<16> new_order_response_message_legs_group_remaining;
+    bit<16> amend_order_response_message_fills_group_remaining;
+    bit<16> amend_order_response_message_legs_group_remaining;
+    bit<16> mass_quote_response_message_quote_response_group_remaining;
+    bit<16> mass_quote_response_message_bid_fills_group_remaining;
+    bit<16> mass_quote_response_message_ask_fills_group_remaining;
+    bit<16> mass_quote_response_message_legs_group_remaining;
+    bit<16> order_filled_message_order_filled_fills_group_remaining;
+    bit<16> order_filled_message_order_filled_legs_group_remaining;
+    bit<16> orders_canceled_message_orders_canceled_group_remaining;
+    bit<16> order_placed_message_fills_group_remaining;
+    bit<16> order_placed_message_legs_group_remaining;
+    bit<16> mass_quote_orders_placed_message_orders_placed_group_remaining;
+    bit<16> mass_quote_orders_placed_message_orders_placed_fills_group_remaining;
+    bit<16> mass_quote_orders_placed_message_legs_group_remaining;
 }
 
 struct headers_t {
@@ -610,48 +610,48 @@ struct headers_t {
     cancel_order_request_message_t cancel_order_request_message;
     cancel_order_by_id_request_message_t cancel_order_by_id_request_message;
     mass_quote_request_message_t mass_quote_request_message;
-    mass_quote_request_message_mass_quote_request_message_quotes_group_t mass_quote_request_message_mass_quote_request_message_quotes_group[MAX_MESSAGES];
+    mass_quote_request_message_quote_request_group_t mass_quote_request_message_quote_request_group[MAX_MESSAGES];
     mass_cancel_request_message_t mass_cancel_request_message;
     mass_quote_cancel_request_message_t mass_quote_cancel_request_message;
     new_order_response_message_t new_order_response_message;
-    new_order_response_message_new_order_response_message_fills_group_t new_order_response_message_new_order_response_message_fills_group[MAX_MESSAGES];
-    new_order_response_message_new_order_response_message_legs_group_header_t new_order_response_message_new_order_response_message_legs_group_header;
-    new_order_response_message_new_order_response_message_legs_group_t new_order_response_message_new_order_response_message_legs_group[MAX_MESSAGES];
+    new_order_response_message_fills_group_t new_order_response_message_fills_group[MAX_MESSAGES];
+    new_order_response_message_legs_group_header_t new_order_response_message_legs_group_header;
+    new_order_response_message_legs_group_t new_order_response_message_legs_group[MAX_MESSAGES];
     new_order_reject_message_t new_order_reject_message;
     amend_order_response_message_t amend_order_response_message;
-    amend_order_response_message_amend_order_response_message_fills_group_t amend_order_response_message_amend_order_response_message_fills_group[MAX_MESSAGES];
-    amend_order_response_message_amend_order_response_message_legs_group_header_t amend_order_response_message_amend_order_response_message_legs_group_header;
-    amend_order_response_message_amend_order_response_message_legs_group_t amend_order_response_message_amend_order_response_message_legs_group[MAX_MESSAGES];
+    amend_order_response_message_fills_group_t amend_order_response_message_fills_group[MAX_MESSAGES];
+    amend_order_response_message_legs_group_header_t amend_order_response_message_legs_group_header;
+    amend_order_response_message_legs_group_t amend_order_response_message_legs_group[MAX_MESSAGES];
     amend_order_reject_message_t amend_order_reject_message;
     cancel_order_response_message_t cancel_order_response_message;
     cancel_order_reject_message_t cancel_order_reject_message;
     mass_quote_response_message_t mass_quote_response_message;
-    mass_quote_response_message_mass_quote_response_message_quotes_group_t mass_quote_response_message_mass_quote_response_message_quotes_group[MAX_MESSAGES];
-    mass_quote_response_message_mass_quote_response_message_bid_fills_group_header_t mass_quote_response_message_mass_quote_response_message_bid_fills_group_header;
-    mass_quote_response_message_mass_quote_response_message_bid_fills_group_t mass_quote_response_message_mass_quote_response_message_bid_fills_group[MAX_MESSAGES];
-    mass_quote_response_message_mass_quote_response_message_ask_fills_group_header_t mass_quote_response_message_mass_quote_response_message_ask_fills_group_header;
-    mass_quote_response_message_mass_quote_response_message_ask_fills_group_t mass_quote_response_message_mass_quote_response_message_ask_fills_group[MAX_MESSAGES];
-    mass_quote_response_message_mass_quote_response_message_legs_group_header_t mass_quote_response_message_mass_quote_response_message_legs_group_header;
-    mass_quote_response_message_mass_quote_response_message_legs_group_t mass_quote_response_message_mass_quote_response_message_legs_group[MAX_MESSAGES];
+    mass_quote_response_message_quote_response_group_t mass_quote_response_message_quote_response_group[MAX_MESSAGES];
+    mass_quote_response_message_bid_fills_group_header_t mass_quote_response_message_bid_fills_group_header;
+    mass_quote_response_message_bid_fills_group_t mass_quote_response_message_bid_fills_group[MAX_MESSAGES];
+    mass_quote_response_message_ask_fills_group_header_t mass_quote_response_message_ask_fills_group_header;
+    mass_quote_response_message_ask_fills_group_t mass_quote_response_message_ask_fills_group[MAX_MESSAGES];
+    mass_quote_response_message_legs_group_header_t mass_quote_response_message_legs_group_header;
+    mass_quote_response_message_legs_group_t mass_quote_response_message_legs_group[MAX_MESSAGES];
     mass_quote_reject_message_t mass_quote_reject_message;
     mass_cancel_response_message_t mass_cancel_response_message;
     mass_cancel_reject_message_t mass_cancel_reject_message;
     order_filled_message_t order_filled_message;
-    order_filled_message_order_filled_message_fills_group_t order_filled_message_order_filled_message_fills_group[MAX_MESSAGES];
-    order_filled_message_order_filled_message_legs_group_header_t order_filled_message_order_filled_message_legs_group_header;
-    order_filled_message_order_filled_message_legs_group_t order_filled_message_order_filled_message_legs_group[MAX_MESSAGES];
+    order_filled_message_order_filled_fills_group_t order_filled_message_order_filled_fills_group[MAX_MESSAGES];
+    order_filled_message_order_filled_legs_group_header_t order_filled_message_order_filled_legs_group_header;
+    order_filled_message_order_filled_legs_group_t order_filled_message_order_filled_legs_group[MAX_MESSAGES];
     orders_canceled_message_t orders_canceled_message;
-    orders_canceled_message_orders_canceled_message_orders_group_t orders_canceled_message_orders_canceled_message_orders_group[MAX_MESSAGES];
+    orders_canceled_message_orders_canceled_group_t orders_canceled_message_orders_canceled_group[MAX_MESSAGES];
     order_placed_message_t order_placed_message;
-    order_placed_message_order_placed_message_fills_group_t order_placed_message_order_placed_message_fills_group[MAX_MESSAGES];
-    order_placed_message_order_placed_message_legs_group_header_t order_placed_message_order_placed_message_legs_group_header;
-    order_placed_message_order_placed_message_legs_group_t order_placed_message_order_placed_message_legs_group[MAX_MESSAGES];
+    order_placed_message_fills_group_t order_placed_message_fills_group[MAX_MESSAGES];
+    order_placed_message_legs_group_header_t order_placed_message_legs_group_header;
+    order_placed_message_legs_group_t order_placed_message_legs_group[MAX_MESSAGES];
     mass_quote_orders_placed_message_t mass_quote_orders_placed_message;
-    mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group_t mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group[MAX_MESSAGES];
-    mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_header_t mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_header;
-    mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_t mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group[MAX_MESSAGES];
-    mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_header_t mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_header;
-    mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_t mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group[MAX_MESSAGES];
+    mass_quote_orders_placed_message_orders_placed_group_t mass_quote_orders_placed_message_orders_placed_group[MAX_MESSAGES];
+    mass_quote_orders_placed_message_orders_placed_fills_group_header_t mass_quote_orders_placed_message_orders_placed_fills_group_header;
+    mass_quote_orders_placed_message_orders_placed_fills_group_t mass_quote_orders_placed_message_orders_placed_fills_group[MAX_MESSAGES];
+    mass_quote_orders_placed_message_legs_group_header_t mass_quote_orders_placed_message_legs_group_header;
+    mass_quote_orders_placed_message_legs_group_t mass_quote_orders_placed_message_legs_group[MAX_MESSAGES];
     mass_quote_mmp_triggered_message_t mass_quote_mmp_triggered_message;
     orders_mmp_triggered_message_t orders_mmp_triggered_message;
     mass_quote_mmp_unfrozen_message_t mass_quote_mmp_unfrozen_message;
@@ -781,19 +781,19 @@ parser DeribitOrdersapiParser(packet_in packet, out headers_t hdr, inout metadat
     state parse_mass_quote_request_message {
         packet.extract(hdr.mass_quote_request_message);
         meta.dispatched = 1;
-        meta.mass_quote_request_message_mass_quote_request_message_quotes_group_remaining = hdr.mass_quote_request_message.num_in_group;
-        transition select(meta.mass_quote_request_message_mass_quote_request_message_quotes_group_remaining) {
+        meta.mass_quote_request_message_quote_request_group_remaining = hdr.mass_quote_request_message.num_in_group;
+        transition select(meta.mass_quote_request_message_quote_request_group_remaining) {
             16w0: accept;
-            default: parse_mass_quote_request_message_mass_quote_request_message_quotes_group;
+            default: parse_mass_quote_request_message_quote_request_group;
         }
     }
 
-    state parse_mass_quote_request_message_mass_quote_request_message_quotes_group {
-        packet.extract(hdr.mass_quote_request_message_mass_quote_request_message_quotes_group.next);
-        meta.mass_quote_request_message_mass_quote_request_message_quotes_group_remaining = meta.mass_quote_request_message_mass_quote_request_message_quotes_group_remaining - 1;
-        transition select(meta.mass_quote_request_message_mass_quote_request_message_quotes_group_remaining) {
+    state parse_mass_quote_request_message_quote_request_group {
+        packet.extract(hdr.mass_quote_request_message_quote_request_group.next);
+        meta.mass_quote_request_message_quote_request_group_remaining = meta.mass_quote_request_message_quote_request_group_remaining - 1;
+        transition select(meta.mass_quote_request_message_quote_request_group_remaining) {
             16w0: accept;
-            default: parse_mass_quote_request_message_mass_quote_request_message_quotes_group;
+            default: parse_mass_quote_request_message_quote_request_group;
         }
     }
 
@@ -812,37 +812,37 @@ parser DeribitOrdersapiParser(packet_in packet, out headers_t hdr, inout metadat
     state parse_new_order_response_message {
         packet.extract(hdr.new_order_response_message);
         meta.dispatched = 1;
-        meta.new_order_response_message_new_order_response_message_fills_group_remaining = hdr.new_order_response_message.num_in_group;
-        transition select(meta.new_order_response_message_new_order_response_message_fills_group_remaining) {
-            16w0: read_new_order_response_message_new_order_response_message_legs_group;
-            default: parse_new_order_response_message_new_order_response_message_fills_group;
+        meta.new_order_response_message_fills_group_remaining = hdr.new_order_response_message.num_in_group;
+        transition select(meta.new_order_response_message_fills_group_remaining) {
+            16w0: read_new_order_response_message_legs_group;
+            default: parse_new_order_response_message_fills_group;
         }
     }
 
-    state parse_new_order_response_message_new_order_response_message_fills_group {
-        packet.extract(hdr.new_order_response_message_new_order_response_message_fills_group.next);
-        meta.new_order_response_message_new_order_response_message_fills_group_remaining = meta.new_order_response_message_new_order_response_message_fills_group_remaining - 1;
-        transition select(meta.new_order_response_message_new_order_response_message_fills_group_remaining) {
-            16w0: read_new_order_response_message_new_order_response_message_legs_group;
-            default: parse_new_order_response_message_new_order_response_message_fills_group;
+    state parse_new_order_response_message_fills_group {
+        packet.extract(hdr.new_order_response_message_fills_group.next);
+        meta.new_order_response_message_fills_group_remaining = meta.new_order_response_message_fills_group_remaining - 1;
+        transition select(meta.new_order_response_message_fills_group_remaining) {
+            16w0: read_new_order_response_message_legs_group;
+            default: parse_new_order_response_message_fills_group;
         }
     }
 
-    state read_new_order_response_message_new_order_response_message_legs_group {
-        packet.extract(hdr.new_order_response_message_new_order_response_message_legs_group_header);
-        meta.new_order_response_message_new_order_response_message_legs_group_remaining = hdr.new_order_response_message_new_order_response_message_legs_group_header.num_in_group;
-        transition select(meta.new_order_response_message_new_order_response_message_legs_group_remaining) {
+    state read_new_order_response_message_legs_group {
+        packet.extract(hdr.new_order_response_message_legs_group_header);
+        meta.new_order_response_message_legs_group_remaining = hdr.new_order_response_message_legs_group_header.num_in_group;
+        transition select(meta.new_order_response_message_legs_group_remaining) {
             16w0: accept;
-            default: parse_new_order_response_message_new_order_response_message_legs_group;
+            default: parse_new_order_response_message_legs_group;
         }
     }
 
-    state parse_new_order_response_message_new_order_response_message_legs_group {
-        packet.extract(hdr.new_order_response_message_new_order_response_message_legs_group.next);
-        meta.new_order_response_message_new_order_response_message_legs_group_remaining = meta.new_order_response_message_new_order_response_message_legs_group_remaining - 1;
-        transition select(meta.new_order_response_message_new_order_response_message_legs_group_remaining) {
+    state parse_new_order_response_message_legs_group {
+        packet.extract(hdr.new_order_response_message_legs_group.next);
+        meta.new_order_response_message_legs_group_remaining = meta.new_order_response_message_legs_group_remaining - 1;
+        transition select(meta.new_order_response_message_legs_group_remaining) {
             16w0: accept;
-            default: parse_new_order_response_message_new_order_response_message_legs_group;
+            default: parse_new_order_response_message_legs_group;
         }
     }
 
@@ -855,37 +855,37 @@ parser DeribitOrdersapiParser(packet_in packet, out headers_t hdr, inout metadat
     state parse_amend_order_response_message {
         packet.extract(hdr.amend_order_response_message);
         meta.dispatched = 1;
-        meta.amend_order_response_message_amend_order_response_message_fills_group_remaining = hdr.amend_order_response_message.num_in_group;
-        transition select(meta.amend_order_response_message_amend_order_response_message_fills_group_remaining) {
-            16w0: read_amend_order_response_message_amend_order_response_message_legs_group;
-            default: parse_amend_order_response_message_amend_order_response_message_fills_group;
+        meta.amend_order_response_message_fills_group_remaining = hdr.amend_order_response_message.num_in_group;
+        transition select(meta.amend_order_response_message_fills_group_remaining) {
+            16w0: read_amend_order_response_message_legs_group;
+            default: parse_amend_order_response_message_fills_group;
         }
     }
 
-    state parse_amend_order_response_message_amend_order_response_message_fills_group {
-        packet.extract(hdr.amend_order_response_message_amend_order_response_message_fills_group.next);
-        meta.amend_order_response_message_amend_order_response_message_fills_group_remaining = meta.amend_order_response_message_amend_order_response_message_fills_group_remaining - 1;
-        transition select(meta.amend_order_response_message_amend_order_response_message_fills_group_remaining) {
-            16w0: read_amend_order_response_message_amend_order_response_message_legs_group;
-            default: parse_amend_order_response_message_amend_order_response_message_fills_group;
+    state parse_amend_order_response_message_fills_group {
+        packet.extract(hdr.amend_order_response_message_fills_group.next);
+        meta.amend_order_response_message_fills_group_remaining = meta.amend_order_response_message_fills_group_remaining - 1;
+        transition select(meta.amend_order_response_message_fills_group_remaining) {
+            16w0: read_amend_order_response_message_legs_group;
+            default: parse_amend_order_response_message_fills_group;
         }
     }
 
-    state read_amend_order_response_message_amend_order_response_message_legs_group {
-        packet.extract(hdr.amend_order_response_message_amend_order_response_message_legs_group_header);
-        meta.amend_order_response_message_amend_order_response_message_legs_group_remaining = hdr.amend_order_response_message_amend_order_response_message_legs_group_header.num_in_group;
-        transition select(meta.amend_order_response_message_amend_order_response_message_legs_group_remaining) {
+    state read_amend_order_response_message_legs_group {
+        packet.extract(hdr.amend_order_response_message_legs_group_header);
+        meta.amend_order_response_message_legs_group_remaining = hdr.amend_order_response_message_legs_group_header.num_in_group;
+        transition select(meta.amend_order_response_message_legs_group_remaining) {
             16w0: accept;
-            default: parse_amend_order_response_message_amend_order_response_message_legs_group;
+            default: parse_amend_order_response_message_legs_group;
         }
     }
 
-    state parse_amend_order_response_message_amend_order_response_message_legs_group {
-        packet.extract(hdr.amend_order_response_message_amend_order_response_message_legs_group.next);
-        meta.amend_order_response_message_amend_order_response_message_legs_group_remaining = meta.amend_order_response_message_amend_order_response_message_legs_group_remaining - 1;
-        transition select(meta.amend_order_response_message_amend_order_response_message_legs_group_remaining) {
+    state parse_amend_order_response_message_legs_group {
+        packet.extract(hdr.amend_order_response_message_legs_group.next);
+        meta.amend_order_response_message_legs_group_remaining = meta.amend_order_response_message_legs_group_remaining - 1;
+        transition select(meta.amend_order_response_message_legs_group_remaining) {
             16w0: accept;
-            default: parse_amend_order_response_message_amend_order_response_message_legs_group;
+            default: parse_amend_order_response_message_legs_group;
         }
     }
 
@@ -910,73 +910,73 @@ parser DeribitOrdersapiParser(packet_in packet, out headers_t hdr, inout metadat
     state parse_mass_quote_response_message {
         packet.extract(hdr.mass_quote_response_message);
         meta.dispatched = 1;
-        meta.mass_quote_response_message_mass_quote_response_message_quotes_group_remaining = hdr.mass_quote_response_message.num_in_group;
-        transition select(meta.mass_quote_response_message_mass_quote_response_message_quotes_group_remaining) {
-            16w0: read_mass_quote_response_message_mass_quote_response_message_bid_fills_group;
-            default: parse_mass_quote_response_message_mass_quote_response_message_quotes_group;
+        meta.mass_quote_response_message_quote_response_group_remaining = hdr.mass_quote_response_message.num_in_group;
+        transition select(meta.mass_quote_response_message_quote_response_group_remaining) {
+            16w0: read_mass_quote_response_message_bid_fills_group;
+            default: parse_mass_quote_response_message_quote_response_group;
         }
     }
 
-    state parse_mass_quote_response_message_mass_quote_response_message_quotes_group {
-        packet.extract(hdr.mass_quote_response_message_mass_quote_response_message_quotes_group.next);
-        meta.mass_quote_response_message_mass_quote_response_message_quotes_group_remaining = meta.mass_quote_response_message_mass_quote_response_message_quotes_group_remaining - 1;
-        transition select(meta.mass_quote_response_message_mass_quote_response_message_quotes_group_remaining) {
-            16w0: read_mass_quote_response_message_mass_quote_response_message_bid_fills_group;
-            default: parse_mass_quote_response_message_mass_quote_response_message_quotes_group;
+    state parse_mass_quote_response_message_quote_response_group {
+        packet.extract(hdr.mass_quote_response_message_quote_response_group.next);
+        meta.mass_quote_response_message_quote_response_group_remaining = meta.mass_quote_response_message_quote_response_group_remaining - 1;
+        transition select(meta.mass_quote_response_message_quote_response_group_remaining) {
+            16w0: read_mass_quote_response_message_bid_fills_group;
+            default: parse_mass_quote_response_message_quote_response_group;
         }
     }
 
-    state read_mass_quote_response_message_mass_quote_response_message_bid_fills_group {
-        packet.extract(hdr.mass_quote_response_message_mass_quote_response_message_bid_fills_group_header);
-        meta.mass_quote_response_message_mass_quote_response_message_bid_fills_group_remaining = hdr.mass_quote_response_message_mass_quote_response_message_bid_fills_group_header.num_in_group;
-        transition select(meta.mass_quote_response_message_mass_quote_response_message_bid_fills_group_remaining) {
-            16w0: read_mass_quote_response_message_mass_quote_response_message_ask_fills_group;
-            default: parse_mass_quote_response_message_mass_quote_response_message_bid_fills_group;
+    state read_mass_quote_response_message_bid_fills_group {
+        packet.extract(hdr.mass_quote_response_message_bid_fills_group_header);
+        meta.mass_quote_response_message_bid_fills_group_remaining = hdr.mass_quote_response_message_bid_fills_group_header.num_in_group;
+        transition select(meta.mass_quote_response_message_bid_fills_group_remaining) {
+            16w0: read_mass_quote_response_message_ask_fills_group;
+            default: parse_mass_quote_response_message_bid_fills_group;
         }
     }
 
-    state parse_mass_quote_response_message_mass_quote_response_message_bid_fills_group {
-        packet.extract(hdr.mass_quote_response_message_mass_quote_response_message_bid_fills_group.next);
-        meta.mass_quote_response_message_mass_quote_response_message_bid_fills_group_remaining = meta.mass_quote_response_message_mass_quote_response_message_bid_fills_group_remaining - 1;
-        transition select(meta.mass_quote_response_message_mass_quote_response_message_bid_fills_group_remaining) {
-            16w0: read_mass_quote_response_message_mass_quote_response_message_ask_fills_group;
-            default: parse_mass_quote_response_message_mass_quote_response_message_bid_fills_group;
+    state parse_mass_quote_response_message_bid_fills_group {
+        packet.extract(hdr.mass_quote_response_message_bid_fills_group.next);
+        meta.mass_quote_response_message_bid_fills_group_remaining = meta.mass_quote_response_message_bid_fills_group_remaining - 1;
+        transition select(meta.mass_quote_response_message_bid_fills_group_remaining) {
+            16w0: read_mass_quote_response_message_ask_fills_group;
+            default: parse_mass_quote_response_message_bid_fills_group;
         }
     }
 
-    state read_mass_quote_response_message_mass_quote_response_message_ask_fills_group {
-        packet.extract(hdr.mass_quote_response_message_mass_quote_response_message_ask_fills_group_header);
-        meta.mass_quote_response_message_mass_quote_response_message_ask_fills_group_remaining = hdr.mass_quote_response_message_mass_quote_response_message_ask_fills_group_header.num_in_group;
-        transition select(meta.mass_quote_response_message_mass_quote_response_message_ask_fills_group_remaining) {
-            16w0: read_mass_quote_response_message_mass_quote_response_message_legs_group;
-            default: parse_mass_quote_response_message_mass_quote_response_message_ask_fills_group;
+    state read_mass_quote_response_message_ask_fills_group {
+        packet.extract(hdr.mass_quote_response_message_ask_fills_group_header);
+        meta.mass_quote_response_message_ask_fills_group_remaining = hdr.mass_quote_response_message_ask_fills_group_header.num_in_group;
+        transition select(meta.mass_quote_response_message_ask_fills_group_remaining) {
+            16w0: read_mass_quote_response_message_legs_group;
+            default: parse_mass_quote_response_message_ask_fills_group;
         }
     }
 
-    state parse_mass_quote_response_message_mass_quote_response_message_ask_fills_group {
-        packet.extract(hdr.mass_quote_response_message_mass_quote_response_message_ask_fills_group.next);
-        meta.mass_quote_response_message_mass_quote_response_message_ask_fills_group_remaining = meta.mass_quote_response_message_mass_quote_response_message_ask_fills_group_remaining - 1;
-        transition select(meta.mass_quote_response_message_mass_quote_response_message_ask_fills_group_remaining) {
-            16w0: read_mass_quote_response_message_mass_quote_response_message_legs_group;
-            default: parse_mass_quote_response_message_mass_quote_response_message_ask_fills_group;
+    state parse_mass_quote_response_message_ask_fills_group {
+        packet.extract(hdr.mass_quote_response_message_ask_fills_group.next);
+        meta.mass_quote_response_message_ask_fills_group_remaining = meta.mass_quote_response_message_ask_fills_group_remaining - 1;
+        transition select(meta.mass_quote_response_message_ask_fills_group_remaining) {
+            16w0: read_mass_quote_response_message_legs_group;
+            default: parse_mass_quote_response_message_ask_fills_group;
         }
     }
 
-    state read_mass_quote_response_message_mass_quote_response_message_legs_group {
-        packet.extract(hdr.mass_quote_response_message_mass_quote_response_message_legs_group_header);
-        meta.mass_quote_response_message_mass_quote_response_message_legs_group_remaining = hdr.mass_quote_response_message_mass_quote_response_message_legs_group_header.num_in_group;
-        transition select(meta.mass_quote_response_message_mass_quote_response_message_legs_group_remaining) {
+    state read_mass_quote_response_message_legs_group {
+        packet.extract(hdr.mass_quote_response_message_legs_group_header);
+        meta.mass_quote_response_message_legs_group_remaining = hdr.mass_quote_response_message_legs_group_header.num_in_group;
+        transition select(meta.mass_quote_response_message_legs_group_remaining) {
             16w0: accept;
-            default: parse_mass_quote_response_message_mass_quote_response_message_legs_group;
+            default: parse_mass_quote_response_message_legs_group;
         }
     }
 
-    state parse_mass_quote_response_message_mass_quote_response_message_legs_group {
-        packet.extract(hdr.mass_quote_response_message_mass_quote_response_message_legs_group.next);
-        meta.mass_quote_response_message_mass_quote_response_message_legs_group_remaining = meta.mass_quote_response_message_mass_quote_response_message_legs_group_remaining - 1;
-        transition select(meta.mass_quote_response_message_mass_quote_response_message_legs_group_remaining) {
+    state parse_mass_quote_response_message_legs_group {
+        packet.extract(hdr.mass_quote_response_message_legs_group.next);
+        meta.mass_quote_response_message_legs_group_remaining = meta.mass_quote_response_message_legs_group_remaining - 1;
+        transition select(meta.mass_quote_response_message_legs_group_remaining) {
             16w0: accept;
-            default: parse_mass_quote_response_message_mass_quote_response_message_legs_group;
+            default: parse_mass_quote_response_message_legs_group;
         }
     }
 
@@ -1001,148 +1001,148 @@ parser DeribitOrdersapiParser(packet_in packet, out headers_t hdr, inout metadat
     state parse_order_filled_message {
         packet.extract(hdr.order_filled_message);
         meta.dispatched = 1;
-        meta.order_filled_message_order_filled_message_fills_group_remaining = hdr.order_filled_message.num_in_group;
-        transition select(meta.order_filled_message_order_filled_message_fills_group_remaining) {
-            16w0: read_order_filled_message_order_filled_message_legs_group;
-            default: parse_order_filled_message_order_filled_message_fills_group;
+        meta.order_filled_message_order_filled_fills_group_remaining = hdr.order_filled_message.num_in_group;
+        transition select(meta.order_filled_message_order_filled_fills_group_remaining) {
+            16w0: read_order_filled_message_order_filled_legs_group;
+            default: parse_order_filled_message_order_filled_fills_group;
         }
     }
 
-    state parse_order_filled_message_order_filled_message_fills_group {
-        packet.extract(hdr.order_filled_message_order_filled_message_fills_group.next);
-        meta.order_filled_message_order_filled_message_fills_group_remaining = meta.order_filled_message_order_filled_message_fills_group_remaining - 1;
-        transition select(meta.order_filled_message_order_filled_message_fills_group_remaining) {
-            16w0: read_order_filled_message_order_filled_message_legs_group;
-            default: parse_order_filled_message_order_filled_message_fills_group;
+    state parse_order_filled_message_order_filled_fills_group {
+        packet.extract(hdr.order_filled_message_order_filled_fills_group.next);
+        meta.order_filled_message_order_filled_fills_group_remaining = meta.order_filled_message_order_filled_fills_group_remaining - 1;
+        transition select(meta.order_filled_message_order_filled_fills_group_remaining) {
+            16w0: read_order_filled_message_order_filled_legs_group;
+            default: parse_order_filled_message_order_filled_fills_group;
         }
     }
 
-    state read_order_filled_message_order_filled_message_legs_group {
-        packet.extract(hdr.order_filled_message_order_filled_message_legs_group_header);
-        meta.order_filled_message_order_filled_message_legs_group_remaining = hdr.order_filled_message_order_filled_message_legs_group_header.num_in_group;
-        transition select(meta.order_filled_message_order_filled_message_legs_group_remaining) {
+    state read_order_filled_message_order_filled_legs_group {
+        packet.extract(hdr.order_filled_message_order_filled_legs_group_header);
+        meta.order_filled_message_order_filled_legs_group_remaining = hdr.order_filled_message_order_filled_legs_group_header.num_in_group;
+        transition select(meta.order_filled_message_order_filled_legs_group_remaining) {
             16w0: accept;
-            default: parse_order_filled_message_order_filled_message_legs_group;
+            default: parse_order_filled_message_order_filled_legs_group;
         }
     }
 
-    state parse_order_filled_message_order_filled_message_legs_group {
-        packet.extract(hdr.order_filled_message_order_filled_message_legs_group.next);
-        meta.order_filled_message_order_filled_message_legs_group_remaining = meta.order_filled_message_order_filled_message_legs_group_remaining - 1;
-        transition select(meta.order_filled_message_order_filled_message_legs_group_remaining) {
+    state parse_order_filled_message_order_filled_legs_group {
+        packet.extract(hdr.order_filled_message_order_filled_legs_group.next);
+        meta.order_filled_message_order_filled_legs_group_remaining = meta.order_filled_message_order_filled_legs_group_remaining - 1;
+        transition select(meta.order_filled_message_order_filled_legs_group_remaining) {
             16w0: accept;
-            default: parse_order_filled_message_order_filled_message_legs_group;
+            default: parse_order_filled_message_order_filled_legs_group;
         }
     }
 
     state parse_orders_canceled_message {
         packet.extract(hdr.orders_canceled_message);
         meta.dispatched = 1;
-        meta.orders_canceled_message_orders_canceled_message_orders_group_remaining = hdr.orders_canceled_message.num_in_group;
-        transition select(meta.orders_canceled_message_orders_canceled_message_orders_group_remaining) {
+        meta.orders_canceled_message_orders_canceled_group_remaining = hdr.orders_canceled_message.num_in_group;
+        transition select(meta.orders_canceled_message_orders_canceled_group_remaining) {
             16w0: accept;
-            default: parse_orders_canceled_message_orders_canceled_message_orders_group;
+            default: parse_orders_canceled_message_orders_canceled_group;
         }
     }
 
-    state parse_orders_canceled_message_orders_canceled_message_orders_group {
-        packet.extract(hdr.orders_canceled_message_orders_canceled_message_orders_group.next);
-        meta.orders_canceled_message_orders_canceled_message_orders_group_remaining = meta.orders_canceled_message_orders_canceled_message_orders_group_remaining - 1;
-        transition select(meta.orders_canceled_message_orders_canceled_message_orders_group_remaining) {
+    state parse_orders_canceled_message_orders_canceled_group {
+        packet.extract(hdr.orders_canceled_message_orders_canceled_group.next);
+        meta.orders_canceled_message_orders_canceled_group_remaining = meta.orders_canceled_message_orders_canceled_group_remaining - 1;
+        transition select(meta.orders_canceled_message_orders_canceled_group_remaining) {
             16w0: accept;
-            default: parse_orders_canceled_message_orders_canceled_message_orders_group;
+            default: parse_orders_canceled_message_orders_canceled_group;
         }
     }
 
     state parse_order_placed_message {
         packet.extract(hdr.order_placed_message);
         meta.dispatched = 1;
-        meta.order_placed_message_order_placed_message_fills_group_remaining = hdr.order_placed_message.num_in_group;
-        transition select(meta.order_placed_message_order_placed_message_fills_group_remaining) {
-            16w0: read_order_placed_message_order_placed_message_legs_group;
-            default: parse_order_placed_message_order_placed_message_fills_group;
+        meta.order_placed_message_fills_group_remaining = hdr.order_placed_message.num_in_group;
+        transition select(meta.order_placed_message_fills_group_remaining) {
+            16w0: read_order_placed_message_legs_group;
+            default: parse_order_placed_message_fills_group;
         }
     }
 
-    state parse_order_placed_message_order_placed_message_fills_group {
-        packet.extract(hdr.order_placed_message_order_placed_message_fills_group.next);
-        meta.order_placed_message_order_placed_message_fills_group_remaining = meta.order_placed_message_order_placed_message_fills_group_remaining - 1;
-        transition select(meta.order_placed_message_order_placed_message_fills_group_remaining) {
-            16w0: read_order_placed_message_order_placed_message_legs_group;
-            default: parse_order_placed_message_order_placed_message_fills_group;
+    state parse_order_placed_message_fills_group {
+        packet.extract(hdr.order_placed_message_fills_group.next);
+        meta.order_placed_message_fills_group_remaining = meta.order_placed_message_fills_group_remaining - 1;
+        transition select(meta.order_placed_message_fills_group_remaining) {
+            16w0: read_order_placed_message_legs_group;
+            default: parse_order_placed_message_fills_group;
         }
     }
 
-    state read_order_placed_message_order_placed_message_legs_group {
-        packet.extract(hdr.order_placed_message_order_placed_message_legs_group_header);
-        meta.order_placed_message_order_placed_message_legs_group_remaining = hdr.order_placed_message_order_placed_message_legs_group_header.num_in_group;
-        transition select(meta.order_placed_message_order_placed_message_legs_group_remaining) {
+    state read_order_placed_message_legs_group {
+        packet.extract(hdr.order_placed_message_legs_group_header);
+        meta.order_placed_message_legs_group_remaining = hdr.order_placed_message_legs_group_header.num_in_group;
+        transition select(meta.order_placed_message_legs_group_remaining) {
             16w0: accept;
-            default: parse_order_placed_message_order_placed_message_legs_group;
+            default: parse_order_placed_message_legs_group;
         }
     }
 
-    state parse_order_placed_message_order_placed_message_legs_group {
-        packet.extract(hdr.order_placed_message_order_placed_message_legs_group.next);
-        meta.order_placed_message_order_placed_message_legs_group_remaining = meta.order_placed_message_order_placed_message_legs_group_remaining - 1;
-        transition select(meta.order_placed_message_order_placed_message_legs_group_remaining) {
+    state parse_order_placed_message_legs_group {
+        packet.extract(hdr.order_placed_message_legs_group.next);
+        meta.order_placed_message_legs_group_remaining = meta.order_placed_message_legs_group_remaining - 1;
+        transition select(meta.order_placed_message_legs_group_remaining) {
             16w0: accept;
-            default: parse_order_placed_message_order_placed_message_legs_group;
+            default: parse_order_placed_message_legs_group;
         }
     }
 
     state parse_mass_quote_orders_placed_message {
         packet.extract(hdr.mass_quote_orders_placed_message);
         meta.dispatched = 1;
-        meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group_remaining = hdr.mass_quote_orders_placed_message.num_in_group;
-        transition select(meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group_remaining) {
-            16w0: read_mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group;
-            default: parse_mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group;
+        meta.mass_quote_orders_placed_message_orders_placed_group_remaining = hdr.mass_quote_orders_placed_message.num_in_group;
+        transition select(meta.mass_quote_orders_placed_message_orders_placed_group_remaining) {
+            16w0: read_mass_quote_orders_placed_message_orders_placed_fills_group;
+            default: parse_mass_quote_orders_placed_message_orders_placed_group;
         }
     }
 
-    state parse_mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group {
-        packet.extract(hdr.mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group.next);
-        meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group_remaining = meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group_remaining - 1;
-        transition select(meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group_remaining) {
-            16w0: read_mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group;
-            default: parse_mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group;
+    state parse_mass_quote_orders_placed_message_orders_placed_group {
+        packet.extract(hdr.mass_quote_orders_placed_message_orders_placed_group.next);
+        meta.mass_quote_orders_placed_message_orders_placed_group_remaining = meta.mass_quote_orders_placed_message_orders_placed_group_remaining - 1;
+        transition select(meta.mass_quote_orders_placed_message_orders_placed_group_remaining) {
+            16w0: read_mass_quote_orders_placed_message_orders_placed_fills_group;
+            default: parse_mass_quote_orders_placed_message_orders_placed_group;
         }
     }
 
-    state read_mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group {
-        packet.extract(hdr.mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_header);
-        meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_remaining = hdr.mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_header.num_in_group;
-        transition select(meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_remaining) {
-            16w0: read_mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group;
-            default: parse_mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group;
+    state read_mass_quote_orders_placed_message_orders_placed_fills_group {
+        packet.extract(hdr.mass_quote_orders_placed_message_orders_placed_fills_group_header);
+        meta.mass_quote_orders_placed_message_orders_placed_fills_group_remaining = hdr.mass_quote_orders_placed_message_orders_placed_fills_group_header.num_in_group;
+        transition select(meta.mass_quote_orders_placed_message_orders_placed_fills_group_remaining) {
+            16w0: read_mass_quote_orders_placed_message_legs_group;
+            default: parse_mass_quote_orders_placed_message_orders_placed_fills_group;
         }
     }
 
-    state parse_mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group {
-        packet.extract(hdr.mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group.next);
-        meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_remaining = meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_remaining - 1;
-        transition select(meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_remaining) {
-            16w0: read_mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group;
-            default: parse_mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group;
+    state parse_mass_quote_orders_placed_message_orders_placed_fills_group {
+        packet.extract(hdr.mass_quote_orders_placed_message_orders_placed_fills_group.next);
+        meta.mass_quote_orders_placed_message_orders_placed_fills_group_remaining = meta.mass_quote_orders_placed_message_orders_placed_fills_group_remaining - 1;
+        transition select(meta.mass_quote_orders_placed_message_orders_placed_fills_group_remaining) {
+            16w0: read_mass_quote_orders_placed_message_legs_group;
+            default: parse_mass_quote_orders_placed_message_orders_placed_fills_group;
         }
     }
 
-    state read_mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group {
-        packet.extract(hdr.mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_header);
-        meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_remaining = hdr.mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_header.num_in_group;
-        transition select(meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_remaining) {
+    state read_mass_quote_orders_placed_message_legs_group {
+        packet.extract(hdr.mass_quote_orders_placed_message_legs_group_header);
+        meta.mass_quote_orders_placed_message_legs_group_remaining = hdr.mass_quote_orders_placed_message_legs_group_header.num_in_group;
+        transition select(meta.mass_quote_orders_placed_message_legs_group_remaining) {
             16w0: accept;
-            default: parse_mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group;
+            default: parse_mass_quote_orders_placed_message_legs_group;
         }
     }
 
-    state parse_mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group {
-        packet.extract(hdr.mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group.next);
-        meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_remaining = meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_remaining - 1;
-        transition select(meta.mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_remaining) {
+    state parse_mass_quote_orders_placed_message_legs_group {
+        packet.extract(hdr.mass_quote_orders_placed_message_legs_group.next);
+        meta.mass_quote_orders_placed_message_legs_group_remaining = meta.mass_quote_orders_placed_message_legs_group_remaining - 1;
+        transition select(meta.mass_quote_orders_placed_message_legs_group_remaining) {
             16w0: accept;
-            default: parse_mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group;
+            default: parse_mass_quote_orders_placed_message_legs_group;
         }
     }
 
@@ -1215,48 +1215,48 @@ control DeribitOrdersapiDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.cancel_order_request_message);
         packet.emit(hdr.cancel_order_by_id_request_message);
         packet.emit(hdr.mass_quote_request_message);
-        packet.emit(hdr.mass_quote_request_message_mass_quote_request_message_quotes_group);
+        packet.emit(hdr.mass_quote_request_message_quote_request_group);
         packet.emit(hdr.mass_cancel_request_message);
         packet.emit(hdr.mass_quote_cancel_request_message);
         packet.emit(hdr.new_order_response_message);
-        packet.emit(hdr.new_order_response_message_new_order_response_message_fills_group);
-        packet.emit(hdr.new_order_response_message_new_order_response_message_legs_group_header);
-        packet.emit(hdr.new_order_response_message_new_order_response_message_legs_group);
+        packet.emit(hdr.new_order_response_message_fills_group);
+        packet.emit(hdr.new_order_response_message_legs_group_header);
+        packet.emit(hdr.new_order_response_message_legs_group);
         packet.emit(hdr.new_order_reject_message);
         packet.emit(hdr.amend_order_response_message);
-        packet.emit(hdr.amend_order_response_message_amend_order_response_message_fills_group);
-        packet.emit(hdr.amend_order_response_message_amend_order_response_message_legs_group_header);
-        packet.emit(hdr.amend_order_response_message_amend_order_response_message_legs_group);
+        packet.emit(hdr.amend_order_response_message_fills_group);
+        packet.emit(hdr.amend_order_response_message_legs_group_header);
+        packet.emit(hdr.amend_order_response_message_legs_group);
         packet.emit(hdr.amend_order_reject_message);
         packet.emit(hdr.cancel_order_response_message);
         packet.emit(hdr.cancel_order_reject_message);
         packet.emit(hdr.mass_quote_response_message);
-        packet.emit(hdr.mass_quote_response_message_mass_quote_response_message_quotes_group);
-        packet.emit(hdr.mass_quote_response_message_mass_quote_response_message_bid_fills_group_header);
-        packet.emit(hdr.mass_quote_response_message_mass_quote_response_message_bid_fills_group);
-        packet.emit(hdr.mass_quote_response_message_mass_quote_response_message_ask_fills_group_header);
-        packet.emit(hdr.mass_quote_response_message_mass_quote_response_message_ask_fills_group);
-        packet.emit(hdr.mass_quote_response_message_mass_quote_response_message_legs_group_header);
-        packet.emit(hdr.mass_quote_response_message_mass_quote_response_message_legs_group);
+        packet.emit(hdr.mass_quote_response_message_quote_response_group);
+        packet.emit(hdr.mass_quote_response_message_bid_fills_group_header);
+        packet.emit(hdr.mass_quote_response_message_bid_fills_group);
+        packet.emit(hdr.mass_quote_response_message_ask_fills_group_header);
+        packet.emit(hdr.mass_quote_response_message_ask_fills_group);
+        packet.emit(hdr.mass_quote_response_message_legs_group_header);
+        packet.emit(hdr.mass_quote_response_message_legs_group);
         packet.emit(hdr.mass_quote_reject_message);
         packet.emit(hdr.mass_cancel_response_message);
         packet.emit(hdr.mass_cancel_reject_message);
         packet.emit(hdr.order_filled_message);
-        packet.emit(hdr.order_filled_message_order_filled_message_fills_group);
-        packet.emit(hdr.order_filled_message_order_filled_message_legs_group_header);
-        packet.emit(hdr.order_filled_message_order_filled_message_legs_group);
+        packet.emit(hdr.order_filled_message_order_filled_fills_group);
+        packet.emit(hdr.order_filled_message_order_filled_legs_group_header);
+        packet.emit(hdr.order_filled_message_order_filled_legs_group);
         packet.emit(hdr.orders_canceled_message);
-        packet.emit(hdr.orders_canceled_message_orders_canceled_message_orders_group);
+        packet.emit(hdr.orders_canceled_message_orders_canceled_group);
         packet.emit(hdr.order_placed_message);
-        packet.emit(hdr.order_placed_message_order_placed_message_fills_group);
-        packet.emit(hdr.order_placed_message_order_placed_message_legs_group_header);
-        packet.emit(hdr.order_placed_message_order_placed_message_legs_group);
+        packet.emit(hdr.order_placed_message_fills_group);
+        packet.emit(hdr.order_placed_message_legs_group_header);
+        packet.emit(hdr.order_placed_message_legs_group);
         packet.emit(hdr.mass_quote_orders_placed_message);
-        packet.emit(hdr.mass_quote_orders_placed_message_mass_quote_orders_placed_message_orders_group);
-        packet.emit(hdr.mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group_header);
-        packet.emit(hdr.mass_quote_orders_placed_message_mass_quote_orders_placed_message_fills_group);
-        packet.emit(hdr.mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group_header);
-        packet.emit(hdr.mass_quote_orders_placed_message_mass_quote_orders_placed_message_legs_group);
+        packet.emit(hdr.mass_quote_orders_placed_message_orders_placed_group);
+        packet.emit(hdr.mass_quote_orders_placed_message_orders_placed_fills_group_header);
+        packet.emit(hdr.mass_quote_orders_placed_message_orders_placed_fills_group);
+        packet.emit(hdr.mass_quote_orders_placed_message_legs_group_header);
+        packet.emit(hdr.mass_quote_orders_placed_message_legs_group);
         packet.emit(hdr.mass_quote_mmp_triggered_message);
         packet.emit(hdr.orders_mmp_triggered_message);
         packet.emit(hdr.mass_quote_mmp_unfrozen_message);

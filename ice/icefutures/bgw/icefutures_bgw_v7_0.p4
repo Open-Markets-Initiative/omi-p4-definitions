@@ -138,28 +138,28 @@ header security_definition_report_strategy_message_t {
     bit<16> num_in_group;
 }
 
-header security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group_t {
+header security_definition_report_strategy_message_block_details_group_t {
     bit<8> block_details_block_type;
     bit<24> block_details_trade_type;
     bit<64> block_details_min_qty;
 }
 
-header security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_header_t {
+header security_definition_report_strategy_message_security_alt_id_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_t {
+header security_definition_report_strategy_message_security_alt_id_group_t {
     bit<240> security_alt_id;
     bit<24> security_alt_id_source;
 }
 
-header security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_header_t {
+header security_definition_report_strategy_message_report_strategy_legs_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_t {
+header security_definition_report_strategy_message_report_strategy_legs_group_t {
     bit<32> leg_symbol;
     bit<8> leg_security_type;
     bit<16> leg_security_sub_type;
@@ -240,18 +240,18 @@ header security_definition_report_message_t {
     bit<16> num_in_group;
 }
 
-header security_definition_report_message_security_definition_report_message_no_block_details_group_t {
+header security_definition_report_message_block_details_group_t {
     bit<8> block_details_block_type;
     bit<24> block_details_trade_type;
     bit<64> block_details_min_qty;
 }
 
-header security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_header_t {
+header security_definition_report_message_security_alt_id_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_t {
+header security_definition_report_message_security_alt_id_group_t {
     bit<240> security_alt_id;
     bit<24> security_alt_id_source;
 }
@@ -304,7 +304,7 @@ header ip_request_message_t {
     bit<16> num_in_group;
 }
 
-header ip_request_message_i_p_request_message_no_users_group_t {
+header ip_request_message_ip_request_users_group_t {
     bit<160> user_id;
 }
 
@@ -315,7 +315,7 @@ header ip_report_message_t {
     bit<16> num_in_group;
 }
 
-header ip_report_message_i_p_report_message_no_users_group_t {
+header ip_report_message_ip_report_users_group_t {
     bit<160> user_id;
     bit<8> success;
     bit<120> ip_address;
@@ -473,7 +473,7 @@ header new_order_cross_request_message_t {
     bit<16> num_in_group;
 }
 
-header new_order_cross_request_message_new_order_cross_request_message_no_sides_group_t {
+header new_order_cross_request_message_cross_sides_group_t {
     bit<8> side;
     bit<64> cl_ord_id;
     bit<32> give_up_clearing_firm;
@@ -501,12 +501,12 @@ header new_order_cross_request_message_new_order_cross_request_message_no_sides_
     bit<328> on_behalf_of_location_id;
 }
 
-header new_order_cross_request_message_new_order_cross_request_message_no_legs_group_header_t {
+header new_order_cross_request_message_cross_legs_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header new_order_cross_request_message_new_order_cross_request_message_no_legs_group_t {
+header new_order_cross_request_message_cross_legs_group_t {
     bit<32> leg_symbol_optional;
     bit<8> leg_security_id_source;
     bit<32> leg_opt_attribute;
@@ -523,11 +523,11 @@ header order_mass_cancel_request_message_t {
     bit<8> side_optional;
     bit<32> symbol_optional;
     bit<64> cl_ord_id;
-    bit<32> market_type_i_d_optional;
+    bit<32> market_type_id_optional;
     bit<64> price_optional;
     bit<8> mass_cancel_request_type;
     bit<8> time_in_force_optional;
-    bit<328> on_behalf_of_sub_i_d_optional;
+    bit<328> on_behalf_of_sub_id_optional;
 }
 
 header mass_quote_request_message_t {
@@ -548,7 +548,7 @@ header mass_quote_request_message_t {
     bit<16> num_in_group;
 }
 
-header mass_quote_request_message_mass_quote_request_message_no_quote_sets_group_t {
+header mass_quote_request_message_request_quote_sets_group_t {
     bit<32> quote_set_id;
     bit<32> underlying_symbol;
     bit<32> quote_entry_id;
@@ -567,7 +567,7 @@ header quote_cancel_request_message_t {
     bit<16> num_in_group;
 }
 
-header quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group_t {
+header quote_cancel_request_message_quote_entries_group_t {
     bit<32> underlying_symbol_optional;
     bit<32> underlying_security_id;
     bit<32> underlying_product;
@@ -578,7 +578,7 @@ header security_definition_request_create_strategy_message_t {
     bit<8> security_request_type;
     bit<32> market_type_id;
     bit<16> security_sub_type_optional;
-    bit<32> product_i_d_optional;
+    bit<32> product_id_optional;
     bit<16> start_date;
     bit<16> end_date;
     bit<8> security_type;
@@ -586,7 +586,7 @@ header security_definition_request_create_strategy_message_t {
     bit<16> num_in_group;
 }
 
-header security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group_t {
+header security_definition_request_create_strategy_message_create_strategy_legs_group_t {
     bit<32> leg_symbol;
     bit<8> leg_security_type;
     bit<8> leg_side;
@@ -602,7 +602,7 @@ header security_definition_request_create_flex_message_t {
     bit<32> market_type_id;
     bit<8> security_type;
     bit<16> maturity_date;
-    bit<32> product_i_d_optional;
+    bit<32> product_id_optional;
     bit<32> symbol_optional;
     bit<64> strike_price;
 }
@@ -637,7 +637,7 @@ header execution_report_modify_message_t {
     bit<8> side;
     bit<64> original_system_id;
     bit<64> original_creation_timestamp;
-    bit<64> orig_cl_ord_i_d_optional;
+    bit<64> orig_cl_ord_id_optional;
     bit<64> leaves_qty;
     bit<64> cum_qty;
     bit<64> price_optional;
@@ -664,11 +664,11 @@ header execution_report_cancel_message_t {
     bit<8> side;
     bit<64> original_system_id;
     bit<64> original_creation_timestamp;
-    bit<64> orig_cl_ord_i_d_optional;
+    bit<64> orig_cl_ord_id_optional;
     bit<64> me_acceptance_time;
     bit<32> exchange_code;
     bit<8> cancel_reason;
-    bit<64> cross_i_d_optional;
+    bit<64> cross_id_optional;
     bit<800> text;
 }
 
@@ -683,7 +683,7 @@ header execution_report_reject_message_t {
     bit<8> side;
     bit<64> original_system_id;
     bit<64> original_creation_timestamp;
-    bit<64> orig_cl_ord_i_d_optional;
+    bit<64> orig_cl_ord_id_optional;
     bit<8> order_status;
     bit<8> reject_response_to;
     bit<8> reject_reason;
@@ -735,13 +735,13 @@ header execution_report_snapshot_message_t {
     bit<240> memo;
     bit<160> allocation_account;
     bit<328> on_behalf_of_comp_id;
-    bit<328> on_behalf_of_sub_i_d_optional;
-    bit<328> on_behalf_of_location_i_d_optional;
+    bit<328> on_behalf_of_sub_id_optional;
+    bit<328> on_behalf_of_location_id_optional;
 }
 
 header execution_report_trade_message_t {
     bit<160> originator_user_id;
-    bit<64> exec_i_d_int_64;
+    bit<64> exec_id_int_64;
     bit<64> cl_ord_id;
     bit<32> symbol;
     bit<8> ord_type;
@@ -769,7 +769,7 @@ header execution_report_trade_message_t {
     bit<64> last_par_px;
     bit<64> delivery_start_date;
     bit<64> delivery_end_date;
-    bit<64> cross_i_d_optional;
+    bit<64> cross_id_optional;
     bit<8> cross_type_optional;
     bit<8> waiver_indicator;
     bit<24> trade_type;
@@ -802,7 +802,7 @@ header order_mass_cancel_report_message_t {
     bit<32> symbol_optional;
     bit<64> cl_ord_id;
     bit<64> transact_time;
-    bit<32> market_type_i_d_optional;
+    bit<32> market_type_id_optional;
     bit<8> mass_cancel_request_type;
     bit<8> mass_cancel_response;
     bit<8> mass_cancel_reject_reason;
@@ -824,7 +824,7 @@ header mass_quote_report_message_t {
     bit<16> num_in_group;
 }
 
-header mass_quote_report_message_mass_quote_report_message_no_quote_sets_group_t {
+header mass_quote_report_message_report_quote_sets_group_t {
     bit<32> quote_set_id;
     bit<32> underlying_symbol;
     bit<32> quote_entry_id;
@@ -854,19 +854,19 @@ header sequence_reset_message_t {
 
 struct metadata_t {
     bit<1> dispatched;
-    bit<16> security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group_remaining;
-    bit<16> security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_remaining;
-    bit<16> security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_remaining;
-    bit<16> security_definition_report_message_security_definition_report_message_no_block_details_group_remaining;
-    bit<16> security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_remaining;
-    bit<16> ip_request_message_i_p_request_message_no_users_group_remaining;
-    bit<16> ip_report_message_i_p_report_message_no_users_group_remaining;
-    bit<16> new_order_cross_request_message_new_order_cross_request_message_no_sides_group_remaining;
-    bit<16> new_order_cross_request_message_new_order_cross_request_message_no_legs_group_remaining;
-    bit<16> mass_quote_request_message_mass_quote_request_message_no_quote_sets_group_remaining;
-    bit<16> quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group_remaining;
-    bit<16> security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group_remaining;
-    bit<16> mass_quote_report_message_mass_quote_report_message_no_quote_sets_group_remaining;
+    bit<16> security_definition_report_strategy_message_block_details_group_remaining;
+    bit<16> security_definition_report_strategy_message_security_alt_id_group_remaining;
+    bit<16> security_definition_report_strategy_message_report_strategy_legs_group_remaining;
+    bit<16> security_definition_report_message_block_details_group_remaining;
+    bit<16> security_definition_report_message_security_alt_id_group_remaining;
+    bit<16> ip_request_message_ip_request_users_group_remaining;
+    bit<16> ip_report_message_ip_report_users_group_remaining;
+    bit<16> new_order_cross_request_message_cross_sides_group_remaining;
+    bit<16> new_order_cross_request_message_cross_legs_group_remaining;
+    bit<16> mass_quote_request_message_request_quote_sets_group_remaining;
+    bit<16> quote_cancel_request_message_quote_entries_group_remaining;
+    bit<16> security_definition_request_create_strategy_message_create_strategy_legs_group_remaining;
+    bit<16> mass_quote_report_message_report_quote_sets_group_remaining;
 }
 
 struct headers_t {
@@ -879,22 +879,22 @@ struct headers_t {
     error_message_t error_message;
     news_message_t news_message;
     security_definition_report_strategy_message_t security_definition_report_strategy_message;
-    security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group_t security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group[MAX_MESSAGES];
-    security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_header_t security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_header;
-    security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_t security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group[MAX_MESSAGES];
-    security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_header_t security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_header;
-    security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_t security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group[MAX_MESSAGES];
+    security_definition_report_strategy_message_block_details_group_t security_definition_report_strategy_message_block_details_group[MAX_MESSAGES];
+    security_definition_report_strategy_message_security_alt_id_group_header_t security_definition_report_strategy_message_security_alt_id_group_header;
+    security_definition_report_strategy_message_security_alt_id_group_t security_definition_report_strategy_message_security_alt_id_group[MAX_MESSAGES];
+    security_definition_report_strategy_message_report_strategy_legs_group_header_t security_definition_report_strategy_message_report_strategy_legs_group_header;
+    security_definition_report_strategy_message_report_strategy_legs_group_t security_definition_report_strategy_message_report_strategy_legs_group[MAX_MESSAGES];
     security_definition_report_message_t security_definition_report_message;
-    security_definition_report_message_security_definition_report_message_no_block_details_group_t security_definition_report_message_security_definition_report_message_no_block_details_group[MAX_MESSAGES];
-    security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_header_t security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_header;
-    security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_t security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group[MAX_MESSAGES];
+    security_definition_report_message_block_details_group_t security_definition_report_message_block_details_group[MAX_MESSAGES];
+    security_definition_report_message_security_alt_id_group_header_t security_definition_report_message_security_alt_id_group_header;
+    security_definition_report_message_security_alt_id_group_t security_definition_report_message_security_alt_id_group[MAX_MESSAGES];
     security_definition_reject_message_t security_definition_reject_message;
     security_definition_request_message_t security_definition_request_message;
     security_definition_report_product_message_t security_definition_report_product_message;
     ip_request_message_t ip_request_message;
-    ip_request_message_i_p_request_message_no_users_group_t ip_request_message_i_p_request_message_no_users_group[MAX_MESSAGES];
+    ip_request_message_ip_request_users_group_t ip_request_message_ip_request_users_group[MAX_MESSAGES];
     ip_report_message_t ip_report_message;
-    ip_report_message_i_p_report_message_no_users_group_t ip_report_message_i_p_report_message_no_users_group[MAX_MESSAGES];
+    ip_report_message_ip_report_users_group_t ip_report_message_ip_report_users_group[MAX_MESSAGES];
     trader_logon_request_message_t trader_logon_request_message;
     trader_logon_report_message_t trader_logon_report_message;
     trader_logout_request_message_t trader_logout_request_message;
@@ -904,16 +904,16 @@ struct headers_t {
     cancel_request_message_t cancel_request_message;
     quote_request_message_t quote_request_message;
     new_order_cross_request_message_t new_order_cross_request_message;
-    new_order_cross_request_message_new_order_cross_request_message_no_sides_group_t new_order_cross_request_message_new_order_cross_request_message_no_sides_group[MAX_MESSAGES];
-    new_order_cross_request_message_new_order_cross_request_message_no_legs_group_header_t new_order_cross_request_message_new_order_cross_request_message_no_legs_group_header;
-    new_order_cross_request_message_new_order_cross_request_message_no_legs_group_t new_order_cross_request_message_new_order_cross_request_message_no_legs_group[MAX_MESSAGES];
+    new_order_cross_request_message_cross_sides_group_t new_order_cross_request_message_cross_sides_group[MAX_MESSAGES];
+    new_order_cross_request_message_cross_legs_group_header_t new_order_cross_request_message_cross_legs_group_header;
+    new_order_cross_request_message_cross_legs_group_t new_order_cross_request_message_cross_legs_group[MAX_MESSAGES];
     order_mass_cancel_request_message_t order_mass_cancel_request_message;
     mass_quote_request_message_t mass_quote_request_message;
-    mass_quote_request_message_mass_quote_request_message_no_quote_sets_group_t mass_quote_request_message_mass_quote_request_message_no_quote_sets_group[MAX_MESSAGES];
+    mass_quote_request_message_request_quote_sets_group_t mass_quote_request_message_request_quote_sets_group[MAX_MESSAGES];
     quote_cancel_request_message_t quote_cancel_request_message;
-    quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group_t quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group[MAX_MESSAGES];
+    quote_cancel_request_message_quote_entries_group_t quote_cancel_request_message_quote_entries_group[MAX_MESSAGES];
     security_definition_request_create_strategy_message_t security_definition_request_create_strategy_message;
-    security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group_t security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group[MAX_MESSAGES];
+    security_definition_request_create_strategy_message_create_strategy_legs_group_t security_definition_request_create_strategy_message_create_strategy_legs_group[MAX_MESSAGES];
     security_definition_request_create_flex_message_t security_definition_request_create_flex_message;
     execution_report_new_message_t execution_report_new_message;
     execution_report_modify_message_t execution_report_modify_message;
@@ -925,7 +925,7 @@ struct headers_t {
     new_order_cross_report_message_t new_order_cross_report_message;
     order_mass_cancel_report_message_t order_mass_cancel_report_message;
     mass_quote_report_message_t mass_quote_report_message;
-    mass_quote_report_message_mass_quote_report_message_no_quote_sets_group_t mass_quote_report_message_mass_quote_report_message_no_quote_sets_group[MAX_MESSAGES];
+    mass_quote_report_message_report_quote_sets_group_t mass_quote_report_message_report_quote_sets_group[MAX_MESSAGES];
     resend_request_message_t resend_request_message;
     resend_report_message_t resend_report_message;
     sequence_reset_message_t sequence_reset_message;
@@ -1031,92 +1031,92 @@ parser IcefuturesBgwParser(packet_in packet, out headers_t hdr, inout metadata_t
     state parse_security_definition_report_strategy_message {
         packet.extract(hdr.security_definition_report_strategy_message);
         meta.dispatched = 1;
-        meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group_remaining = hdr.security_definition_report_strategy_message.num_in_group;
-        transition select(meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group_remaining) {
-            16w0: read_security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group;
-            default: parse_security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group;
+        meta.security_definition_report_strategy_message_block_details_group_remaining = hdr.security_definition_report_strategy_message.num_in_group;
+        transition select(meta.security_definition_report_strategy_message_block_details_group_remaining) {
+            16w0: read_security_definition_report_strategy_message_security_alt_id_group;
+            default: parse_security_definition_report_strategy_message_block_details_group;
         }
     }
 
-    state parse_security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group {
-        packet.extract(hdr.security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group.next);
-        meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group_remaining = meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group_remaining - 1;
-        transition select(meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group_remaining) {
-            16w0: read_security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group;
-            default: parse_security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group;
+    state parse_security_definition_report_strategy_message_block_details_group {
+        packet.extract(hdr.security_definition_report_strategy_message_block_details_group.next);
+        meta.security_definition_report_strategy_message_block_details_group_remaining = meta.security_definition_report_strategy_message_block_details_group_remaining - 1;
+        transition select(meta.security_definition_report_strategy_message_block_details_group_remaining) {
+            16w0: read_security_definition_report_strategy_message_security_alt_id_group;
+            default: parse_security_definition_report_strategy_message_block_details_group;
         }
     }
 
-    state read_security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group {
-        packet.extract(hdr.security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_header);
-        meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_remaining = hdr.security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_header.num_in_group;
-        transition select(meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_remaining) {
-            16w0: read_security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group;
-            default: parse_security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group;
+    state read_security_definition_report_strategy_message_security_alt_id_group {
+        packet.extract(hdr.security_definition_report_strategy_message_security_alt_id_group_header);
+        meta.security_definition_report_strategy_message_security_alt_id_group_remaining = hdr.security_definition_report_strategy_message_security_alt_id_group_header.num_in_group;
+        transition select(meta.security_definition_report_strategy_message_security_alt_id_group_remaining) {
+            16w0: read_security_definition_report_strategy_message_report_strategy_legs_group;
+            default: parse_security_definition_report_strategy_message_security_alt_id_group;
         }
     }
 
-    state parse_security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group {
-        packet.extract(hdr.security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group.next);
-        meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_remaining = meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_remaining - 1;
-        transition select(meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_remaining) {
-            16w0: read_security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group;
-            default: parse_security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group;
+    state parse_security_definition_report_strategy_message_security_alt_id_group {
+        packet.extract(hdr.security_definition_report_strategy_message_security_alt_id_group.next);
+        meta.security_definition_report_strategy_message_security_alt_id_group_remaining = meta.security_definition_report_strategy_message_security_alt_id_group_remaining - 1;
+        transition select(meta.security_definition_report_strategy_message_security_alt_id_group_remaining) {
+            16w0: read_security_definition_report_strategy_message_report_strategy_legs_group;
+            default: parse_security_definition_report_strategy_message_security_alt_id_group;
         }
     }
 
-    state read_security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group {
-        packet.extract(hdr.security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_header);
-        meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_remaining = hdr.security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_header.num_in_group;
-        transition select(meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_remaining) {
+    state read_security_definition_report_strategy_message_report_strategy_legs_group {
+        packet.extract(hdr.security_definition_report_strategy_message_report_strategy_legs_group_header);
+        meta.security_definition_report_strategy_message_report_strategy_legs_group_remaining = hdr.security_definition_report_strategy_message_report_strategy_legs_group_header.num_in_group;
+        transition select(meta.security_definition_report_strategy_message_report_strategy_legs_group_remaining) {
             16w0: accept;
-            default: parse_security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group;
+            default: parse_security_definition_report_strategy_message_report_strategy_legs_group;
         }
     }
 
-    state parse_security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group {
-        packet.extract(hdr.security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group.next);
-        meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_remaining = meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_remaining - 1;
-        transition select(meta.security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_remaining) {
+    state parse_security_definition_report_strategy_message_report_strategy_legs_group {
+        packet.extract(hdr.security_definition_report_strategy_message_report_strategy_legs_group.next);
+        meta.security_definition_report_strategy_message_report_strategy_legs_group_remaining = meta.security_definition_report_strategy_message_report_strategy_legs_group_remaining - 1;
+        transition select(meta.security_definition_report_strategy_message_report_strategy_legs_group_remaining) {
             16w0: accept;
-            default: parse_security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group;
+            default: parse_security_definition_report_strategy_message_report_strategy_legs_group;
         }
     }
 
     state parse_security_definition_report_message {
         packet.extract(hdr.security_definition_report_message);
         meta.dispatched = 1;
-        meta.security_definition_report_message_security_definition_report_message_no_block_details_group_remaining = hdr.security_definition_report_message.num_in_group;
-        transition select(meta.security_definition_report_message_security_definition_report_message_no_block_details_group_remaining) {
-            16w0: read_security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group;
-            default: parse_security_definition_report_message_security_definition_report_message_no_block_details_group;
+        meta.security_definition_report_message_block_details_group_remaining = hdr.security_definition_report_message.num_in_group;
+        transition select(meta.security_definition_report_message_block_details_group_remaining) {
+            16w0: read_security_definition_report_message_security_alt_id_group;
+            default: parse_security_definition_report_message_block_details_group;
         }
     }
 
-    state parse_security_definition_report_message_security_definition_report_message_no_block_details_group {
-        packet.extract(hdr.security_definition_report_message_security_definition_report_message_no_block_details_group.next);
-        meta.security_definition_report_message_security_definition_report_message_no_block_details_group_remaining = meta.security_definition_report_message_security_definition_report_message_no_block_details_group_remaining - 1;
-        transition select(meta.security_definition_report_message_security_definition_report_message_no_block_details_group_remaining) {
-            16w0: read_security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group;
-            default: parse_security_definition_report_message_security_definition_report_message_no_block_details_group;
+    state parse_security_definition_report_message_block_details_group {
+        packet.extract(hdr.security_definition_report_message_block_details_group.next);
+        meta.security_definition_report_message_block_details_group_remaining = meta.security_definition_report_message_block_details_group_remaining - 1;
+        transition select(meta.security_definition_report_message_block_details_group_remaining) {
+            16w0: read_security_definition_report_message_security_alt_id_group;
+            default: parse_security_definition_report_message_block_details_group;
         }
     }
 
-    state read_security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group {
-        packet.extract(hdr.security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_header);
-        meta.security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_remaining = hdr.security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_header.num_in_group;
-        transition select(meta.security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_remaining) {
+    state read_security_definition_report_message_security_alt_id_group {
+        packet.extract(hdr.security_definition_report_message_security_alt_id_group_header);
+        meta.security_definition_report_message_security_alt_id_group_remaining = hdr.security_definition_report_message_security_alt_id_group_header.num_in_group;
+        transition select(meta.security_definition_report_message_security_alt_id_group_remaining) {
             16w0: accept;
-            default: parse_security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group;
+            default: parse_security_definition_report_message_security_alt_id_group;
         }
     }
 
-    state parse_security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group {
-        packet.extract(hdr.security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group.next);
-        meta.security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_remaining = meta.security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_remaining - 1;
-        transition select(meta.security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_remaining) {
+    state parse_security_definition_report_message_security_alt_id_group {
+        packet.extract(hdr.security_definition_report_message_security_alt_id_group.next);
+        meta.security_definition_report_message_security_alt_id_group_remaining = meta.security_definition_report_message_security_alt_id_group_remaining - 1;
+        transition select(meta.security_definition_report_message_security_alt_id_group_remaining) {
             16w0: accept;
-            default: parse_security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group;
+            default: parse_security_definition_report_message_security_alt_id_group;
         }
     }
 
@@ -1141,38 +1141,38 @@ parser IcefuturesBgwParser(packet_in packet, out headers_t hdr, inout metadata_t
     state parse_ip_request_message {
         packet.extract(hdr.ip_request_message);
         meta.dispatched = 1;
-        meta.ip_request_message_i_p_request_message_no_users_group_remaining = hdr.ip_request_message.num_in_group;
-        transition select(meta.ip_request_message_i_p_request_message_no_users_group_remaining) {
+        meta.ip_request_message_ip_request_users_group_remaining = hdr.ip_request_message.num_in_group;
+        transition select(meta.ip_request_message_ip_request_users_group_remaining) {
             16w0: accept;
-            default: parse_ip_request_message_i_p_request_message_no_users_group;
+            default: parse_ip_request_message_ip_request_users_group;
         }
     }
 
-    state parse_ip_request_message_i_p_request_message_no_users_group {
-        packet.extract(hdr.ip_request_message_i_p_request_message_no_users_group.next);
-        meta.ip_request_message_i_p_request_message_no_users_group_remaining = meta.ip_request_message_i_p_request_message_no_users_group_remaining - 1;
-        transition select(meta.ip_request_message_i_p_request_message_no_users_group_remaining) {
+    state parse_ip_request_message_ip_request_users_group {
+        packet.extract(hdr.ip_request_message_ip_request_users_group.next);
+        meta.ip_request_message_ip_request_users_group_remaining = meta.ip_request_message_ip_request_users_group_remaining - 1;
+        transition select(meta.ip_request_message_ip_request_users_group_remaining) {
             16w0: accept;
-            default: parse_ip_request_message_i_p_request_message_no_users_group;
+            default: parse_ip_request_message_ip_request_users_group;
         }
     }
 
     state parse_ip_report_message {
         packet.extract(hdr.ip_report_message);
         meta.dispatched = 1;
-        meta.ip_report_message_i_p_report_message_no_users_group_remaining = hdr.ip_report_message.num_in_group;
-        transition select(meta.ip_report_message_i_p_report_message_no_users_group_remaining) {
+        meta.ip_report_message_ip_report_users_group_remaining = hdr.ip_report_message.num_in_group;
+        transition select(meta.ip_report_message_ip_report_users_group_remaining) {
             16w0: accept;
-            default: parse_ip_report_message_i_p_report_message_no_users_group;
+            default: parse_ip_report_message_ip_report_users_group;
         }
     }
 
-    state parse_ip_report_message_i_p_report_message_no_users_group {
-        packet.extract(hdr.ip_report_message_i_p_report_message_no_users_group.next);
-        meta.ip_report_message_i_p_report_message_no_users_group_remaining = meta.ip_report_message_i_p_report_message_no_users_group_remaining - 1;
-        transition select(meta.ip_report_message_i_p_report_message_no_users_group_remaining) {
+    state parse_ip_report_message_ip_report_users_group {
+        packet.extract(hdr.ip_report_message_ip_report_users_group.next);
+        meta.ip_report_message_ip_report_users_group_remaining = meta.ip_report_message_ip_report_users_group_remaining - 1;
+        transition select(meta.ip_report_message_ip_report_users_group_remaining) {
             16w0: accept;
-            default: parse_ip_report_message_i_p_report_message_no_users_group;
+            default: parse_ip_report_message_ip_report_users_group;
         }
     }
 
@@ -1227,37 +1227,37 @@ parser IcefuturesBgwParser(packet_in packet, out headers_t hdr, inout metadata_t
     state parse_new_order_cross_request_message {
         packet.extract(hdr.new_order_cross_request_message);
         meta.dispatched = 1;
-        meta.new_order_cross_request_message_new_order_cross_request_message_no_sides_group_remaining = hdr.new_order_cross_request_message.num_in_group;
-        transition select(meta.new_order_cross_request_message_new_order_cross_request_message_no_sides_group_remaining) {
-            16w0: read_new_order_cross_request_message_new_order_cross_request_message_no_legs_group;
-            default: parse_new_order_cross_request_message_new_order_cross_request_message_no_sides_group;
+        meta.new_order_cross_request_message_cross_sides_group_remaining = hdr.new_order_cross_request_message.num_in_group;
+        transition select(meta.new_order_cross_request_message_cross_sides_group_remaining) {
+            16w0: read_new_order_cross_request_message_cross_legs_group;
+            default: parse_new_order_cross_request_message_cross_sides_group;
         }
     }
 
-    state parse_new_order_cross_request_message_new_order_cross_request_message_no_sides_group {
-        packet.extract(hdr.new_order_cross_request_message_new_order_cross_request_message_no_sides_group.next);
-        meta.new_order_cross_request_message_new_order_cross_request_message_no_sides_group_remaining = meta.new_order_cross_request_message_new_order_cross_request_message_no_sides_group_remaining - 1;
-        transition select(meta.new_order_cross_request_message_new_order_cross_request_message_no_sides_group_remaining) {
-            16w0: read_new_order_cross_request_message_new_order_cross_request_message_no_legs_group;
-            default: parse_new_order_cross_request_message_new_order_cross_request_message_no_sides_group;
+    state parse_new_order_cross_request_message_cross_sides_group {
+        packet.extract(hdr.new_order_cross_request_message_cross_sides_group.next);
+        meta.new_order_cross_request_message_cross_sides_group_remaining = meta.new_order_cross_request_message_cross_sides_group_remaining - 1;
+        transition select(meta.new_order_cross_request_message_cross_sides_group_remaining) {
+            16w0: read_new_order_cross_request_message_cross_legs_group;
+            default: parse_new_order_cross_request_message_cross_sides_group;
         }
     }
 
-    state read_new_order_cross_request_message_new_order_cross_request_message_no_legs_group {
-        packet.extract(hdr.new_order_cross_request_message_new_order_cross_request_message_no_legs_group_header);
-        meta.new_order_cross_request_message_new_order_cross_request_message_no_legs_group_remaining = hdr.new_order_cross_request_message_new_order_cross_request_message_no_legs_group_header.num_in_group;
-        transition select(meta.new_order_cross_request_message_new_order_cross_request_message_no_legs_group_remaining) {
+    state read_new_order_cross_request_message_cross_legs_group {
+        packet.extract(hdr.new_order_cross_request_message_cross_legs_group_header);
+        meta.new_order_cross_request_message_cross_legs_group_remaining = hdr.new_order_cross_request_message_cross_legs_group_header.num_in_group;
+        transition select(meta.new_order_cross_request_message_cross_legs_group_remaining) {
             16w0: accept;
-            default: parse_new_order_cross_request_message_new_order_cross_request_message_no_legs_group;
+            default: parse_new_order_cross_request_message_cross_legs_group;
         }
     }
 
-    state parse_new_order_cross_request_message_new_order_cross_request_message_no_legs_group {
-        packet.extract(hdr.new_order_cross_request_message_new_order_cross_request_message_no_legs_group.next);
-        meta.new_order_cross_request_message_new_order_cross_request_message_no_legs_group_remaining = meta.new_order_cross_request_message_new_order_cross_request_message_no_legs_group_remaining - 1;
-        transition select(meta.new_order_cross_request_message_new_order_cross_request_message_no_legs_group_remaining) {
+    state parse_new_order_cross_request_message_cross_legs_group {
+        packet.extract(hdr.new_order_cross_request_message_cross_legs_group.next);
+        meta.new_order_cross_request_message_cross_legs_group_remaining = meta.new_order_cross_request_message_cross_legs_group_remaining - 1;
+        transition select(meta.new_order_cross_request_message_cross_legs_group_remaining) {
             16w0: accept;
-            default: parse_new_order_cross_request_message_new_order_cross_request_message_no_legs_group;
+            default: parse_new_order_cross_request_message_cross_legs_group;
         }
     }
 
@@ -1270,57 +1270,57 @@ parser IcefuturesBgwParser(packet_in packet, out headers_t hdr, inout metadata_t
     state parse_mass_quote_request_message {
         packet.extract(hdr.mass_quote_request_message);
         meta.dispatched = 1;
-        meta.mass_quote_request_message_mass_quote_request_message_no_quote_sets_group_remaining = hdr.mass_quote_request_message.num_in_group;
-        transition select(meta.mass_quote_request_message_mass_quote_request_message_no_quote_sets_group_remaining) {
+        meta.mass_quote_request_message_request_quote_sets_group_remaining = hdr.mass_quote_request_message.num_in_group;
+        transition select(meta.mass_quote_request_message_request_quote_sets_group_remaining) {
             16w0: accept;
-            default: parse_mass_quote_request_message_mass_quote_request_message_no_quote_sets_group;
+            default: parse_mass_quote_request_message_request_quote_sets_group;
         }
     }
 
-    state parse_mass_quote_request_message_mass_quote_request_message_no_quote_sets_group {
-        packet.extract(hdr.mass_quote_request_message_mass_quote_request_message_no_quote_sets_group.next);
-        meta.mass_quote_request_message_mass_quote_request_message_no_quote_sets_group_remaining = meta.mass_quote_request_message_mass_quote_request_message_no_quote_sets_group_remaining - 1;
-        transition select(meta.mass_quote_request_message_mass_quote_request_message_no_quote_sets_group_remaining) {
+    state parse_mass_quote_request_message_request_quote_sets_group {
+        packet.extract(hdr.mass_quote_request_message_request_quote_sets_group.next);
+        meta.mass_quote_request_message_request_quote_sets_group_remaining = meta.mass_quote_request_message_request_quote_sets_group_remaining - 1;
+        transition select(meta.mass_quote_request_message_request_quote_sets_group_remaining) {
             16w0: accept;
-            default: parse_mass_quote_request_message_mass_quote_request_message_no_quote_sets_group;
+            default: parse_mass_quote_request_message_request_quote_sets_group;
         }
     }
 
     state parse_quote_cancel_request_message {
         packet.extract(hdr.quote_cancel_request_message);
         meta.dispatched = 1;
-        meta.quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group_remaining = hdr.quote_cancel_request_message.num_in_group;
-        transition select(meta.quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group_remaining) {
+        meta.quote_cancel_request_message_quote_entries_group_remaining = hdr.quote_cancel_request_message.num_in_group;
+        transition select(meta.quote_cancel_request_message_quote_entries_group_remaining) {
             16w0: accept;
-            default: parse_quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group;
+            default: parse_quote_cancel_request_message_quote_entries_group;
         }
     }
 
-    state parse_quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group {
-        packet.extract(hdr.quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group.next);
-        meta.quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group_remaining = meta.quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group_remaining - 1;
-        transition select(meta.quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group_remaining) {
+    state parse_quote_cancel_request_message_quote_entries_group {
+        packet.extract(hdr.quote_cancel_request_message_quote_entries_group.next);
+        meta.quote_cancel_request_message_quote_entries_group_remaining = meta.quote_cancel_request_message_quote_entries_group_remaining - 1;
+        transition select(meta.quote_cancel_request_message_quote_entries_group_remaining) {
             16w0: accept;
-            default: parse_quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group;
+            default: parse_quote_cancel_request_message_quote_entries_group;
         }
     }
 
     state parse_security_definition_request_create_strategy_message {
         packet.extract(hdr.security_definition_request_create_strategy_message);
         meta.dispatched = 1;
-        meta.security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group_remaining = hdr.security_definition_request_create_strategy_message.num_in_group;
-        transition select(meta.security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group_remaining) {
+        meta.security_definition_request_create_strategy_message_create_strategy_legs_group_remaining = hdr.security_definition_request_create_strategy_message.num_in_group;
+        transition select(meta.security_definition_request_create_strategy_message_create_strategy_legs_group_remaining) {
             16w0: accept;
-            default: parse_security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group;
+            default: parse_security_definition_request_create_strategy_message_create_strategy_legs_group;
         }
     }
 
-    state parse_security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group {
-        packet.extract(hdr.security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group.next);
-        meta.security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group_remaining = meta.security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group_remaining - 1;
-        transition select(meta.security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group_remaining) {
+    state parse_security_definition_request_create_strategy_message_create_strategy_legs_group {
+        packet.extract(hdr.security_definition_request_create_strategy_message_create_strategy_legs_group.next);
+        meta.security_definition_request_create_strategy_message_create_strategy_legs_group_remaining = meta.security_definition_request_create_strategy_message_create_strategy_legs_group_remaining - 1;
+        transition select(meta.security_definition_request_create_strategy_message_create_strategy_legs_group_remaining) {
             16w0: accept;
-            default: parse_security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group;
+            default: parse_security_definition_request_create_strategy_message_create_strategy_legs_group;
         }
     }
 
@@ -1387,19 +1387,19 @@ parser IcefuturesBgwParser(packet_in packet, out headers_t hdr, inout metadata_t
     state parse_mass_quote_report_message {
         packet.extract(hdr.mass_quote_report_message);
         meta.dispatched = 1;
-        meta.mass_quote_report_message_mass_quote_report_message_no_quote_sets_group_remaining = hdr.mass_quote_report_message.num_in_group;
-        transition select(meta.mass_quote_report_message_mass_quote_report_message_no_quote_sets_group_remaining) {
+        meta.mass_quote_report_message_report_quote_sets_group_remaining = hdr.mass_quote_report_message.num_in_group;
+        transition select(meta.mass_quote_report_message_report_quote_sets_group_remaining) {
             16w0: accept;
-            default: parse_mass_quote_report_message_mass_quote_report_message_no_quote_sets_group;
+            default: parse_mass_quote_report_message_report_quote_sets_group;
         }
     }
 
-    state parse_mass_quote_report_message_mass_quote_report_message_no_quote_sets_group {
-        packet.extract(hdr.mass_quote_report_message_mass_quote_report_message_no_quote_sets_group.next);
-        meta.mass_quote_report_message_mass_quote_report_message_no_quote_sets_group_remaining = meta.mass_quote_report_message_mass_quote_report_message_no_quote_sets_group_remaining - 1;
-        transition select(meta.mass_quote_report_message_mass_quote_report_message_no_quote_sets_group_remaining) {
+    state parse_mass_quote_report_message_report_quote_sets_group {
+        packet.extract(hdr.mass_quote_report_message_report_quote_sets_group.next);
+        meta.mass_quote_report_message_report_quote_sets_group_remaining = meta.mass_quote_report_message_report_quote_sets_group_remaining - 1;
+        transition select(meta.mass_quote_report_message_report_quote_sets_group_remaining) {
             16w0: accept;
-            default: parse_mass_quote_report_message_mass_quote_report_message_no_quote_sets_group;
+            default: parse_mass_quote_report_message_report_quote_sets_group;
         }
     }
 
@@ -1460,22 +1460,22 @@ control IcefuturesBgwDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.error_message);
         packet.emit(hdr.news_message);
         packet.emit(hdr.security_definition_report_strategy_message);
-        packet.emit(hdr.security_definition_report_strategy_message_security_definition_report_strategy_message_no_block_details_group);
-        packet.emit(hdr.security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group_header);
-        packet.emit(hdr.security_definition_report_strategy_message_security_definition_report_strategy_message_no_security_alt_i_d_group);
-        packet.emit(hdr.security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group_header);
-        packet.emit(hdr.security_definition_report_strategy_message_security_definition_report_strategy_message_no_legs_group);
+        packet.emit(hdr.security_definition_report_strategy_message_block_details_group);
+        packet.emit(hdr.security_definition_report_strategy_message_security_alt_id_group_header);
+        packet.emit(hdr.security_definition_report_strategy_message_security_alt_id_group);
+        packet.emit(hdr.security_definition_report_strategy_message_report_strategy_legs_group_header);
+        packet.emit(hdr.security_definition_report_strategy_message_report_strategy_legs_group);
         packet.emit(hdr.security_definition_report_message);
-        packet.emit(hdr.security_definition_report_message_security_definition_report_message_no_block_details_group);
-        packet.emit(hdr.security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group_header);
-        packet.emit(hdr.security_definition_report_message_security_definition_report_message_no_security_alt_i_d_group);
+        packet.emit(hdr.security_definition_report_message_block_details_group);
+        packet.emit(hdr.security_definition_report_message_security_alt_id_group_header);
+        packet.emit(hdr.security_definition_report_message_security_alt_id_group);
         packet.emit(hdr.security_definition_reject_message);
         packet.emit(hdr.security_definition_request_message);
         packet.emit(hdr.security_definition_report_product_message);
         packet.emit(hdr.ip_request_message);
-        packet.emit(hdr.ip_request_message_i_p_request_message_no_users_group);
+        packet.emit(hdr.ip_request_message_ip_request_users_group);
         packet.emit(hdr.ip_report_message);
-        packet.emit(hdr.ip_report_message_i_p_report_message_no_users_group);
+        packet.emit(hdr.ip_report_message_ip_report_users_group);
         packet.emit(hdr.trader_logon_request_message);
         packet.emit(hdr.trader_logon_report_message);
         packet.emit(hdr.trader_logout_request_message);
@@ -1485,16 +1485,16 @@ control IcefuturesBgwDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.cancel_request_message);
         packet.emit(hdr.quote_request_message);
         packet.emit(hdr.new_order_cross_request_message);
-        packet.emit(hdr.new_order_cross_request_message_new_order_cross_request_message_no_sides_group);
-        packet.emit(hdr.new_order_cross_request_message_new_order_cross_request_message_no_legs_group_header);
-        packet.emit(hdr.new_order_cross_request_message_new_order_cross_request_message_no_legs_group);
+        packet.emit(hdr.new_order_cross_request_message_cross_sides_group);
+        packet.emit(hdr.new_order_cross_request_message_cross_legs_group_header);
+        packet.emit(hdr.new_order_cross_request_message_cross_legs_group);
         packet.emit(hdr.order_mass_cancel_request_message);
         packet.emit(hdr.mass_quote_request_message);
-        packet.emit(hdr.mass_quote_request_message_mass_quote_request_message_no_quote_sets_group);
+        packet.emit(hdr.mass_quote_request_message_request_quote_sets_group);
         packet.emit(hdr.quote_cancel_request_message);
-        packet.emit(hdr.quote_cancel_request_message_quote_cancel_request_message_no_quote_entries_group);
+        packet.emit(hdr.quote_cancel_request_message_quote_entries_group);
         packet.emit(hdr.security_definition_request_create_strategy_message);
-        packet.emit(hdr.security_definition_request_create_strategy_message_security_definition_request_create_strategy_message_no_legs_group);
+        packet.emit(hdr.security_definition_request_create_strategy_message_create_strategy_legs_group);
         packet.emit(hdr.security_definition_request_create_flex_message);
         packet.emit(hdr.execution_report_new_message);
         packet.emit(hdr.execution_report_modify_message);
@@ -1506,7 +1506,7 @@ control IcefuturesBgwDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.new_order_cross_report_message);
         packet.emit(hdr.order_mass_cancel_report_message);
         packet.emit(hdr.mass_quote_report_message);
-        packet.emit(hdr.mass_quote_report_message_mass_quote_report_message_no_quote_sets_group);
+        packet.emit(hdr.mass_quote_report_message_report_quote_sets_group);
         packet.emit(hdr.resend_request_message);
         packet.emit(hdr.resend_report_message);
         packet.emit(hdr.sequence_reset_message);

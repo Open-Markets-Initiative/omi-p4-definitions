@@ -85,7 +85,7 @@ header security_mass_status_message_t {
     bit<16> num_in_group_uint_16;
 }
 
-header security_mass_status_message_security_mass_status_message_no_related_sym_group_t {
+header security_mass_status_message_related_sym_group_t {
     bit<32> security_id;
     bit<8> security_trading_status;
 }
@@ -103,7 +103,7 @@ header security_group_status_message_t {
 
 struct metadata_t {
     bit<1> dispatched;
-    bit<16> security_mass_status_message_security_mass_status_message_no_related_sym_group_remaining;
+    bit<16> security_mass_status_message_related_sym_group_remaining;
 }
 
 struct headers_t {
@@ -113,7 +113,7 @@ struct headers_t {
     security_definition_update_report_message_t security_definition_update_report_message;
     trading_session_status_message_t trading_session_status_message;
     security_mass_status_message_t security_mass_status_message;
-    security_mass_status_message_security_mass_status_message_no_related_sym_group_t security_mass_status_message_security_mass_status_message_no_related_sym_group[MAX_MESSAGES];
+    security_mass_status_message_related_sym_group_t security_mass_status_message_related_sym_group[MAX_MESSAGES];
     security_group_status_message_t security_group_status_message;
 }
 
@@ -164,19 +164,19 @@ parser SpectraOptinfoincrementalParser(packet_in packet, out headers_t hdr, inou
     state parse_security_mass_status_message {
         packet.extract(hdr.security_mass_status_message);
         meta.dispatched = 1;
-        meta.security_mass_status_message_security_mass_status_message_no_related_sym_group_remaining = hdr.security_mass_status_message.num_in_group_uint_16;
-        transition select(meta.security_mass_status_message_security_mass_status_message_no_related_sym_group_remaining) {
+        meta.security_mass_status_message_related_sym_group_remaining = hdr.security_mass_status_message.num_in_group_uint_16;
+        transition select(meta.security_mass_status_message_related_sym_group_remaining) {
             16w0: accept;
-            default: parse_security_mass_status_message_security_mass_status_message_no_related_sym_group;
+            default: parse_security_mass_status_message_related_sym_group;
         }
     }
 
-    state parse_security_mass_status_message_security_mass_status_message_no_related_sym_group {
-        packet.extract(hdr.security_mass_status_message_security_mass_status_message_no_related_sym_group.next);
-        meta.security_mass_status_message_security_mass_status_message_no_related_sym_group_remaining = meta.security_mass_status_message_security_mass_status_message_no_related_sym_group_remaining - 1;
-        transition select(meta.security_mass_status_message_security_mass_status_message_no_related_sym_group_remaining) {
+    state parse_security_mass_status_message_related_sym_group {
+        packet.extract(hdr.security_mass_status_message_related_sym_group.next);
+        meta.security_mass_status_message_related_sym_group_remaining = meta.security_mass_status_message_related_sym_group_remaining - 1;
+        transition select(meta.security_mass_status_message_related_sym_group_remaining) {
             16w0: accept;
-            default: parse_security_mass_status_message_security_mass_status_message_no_related_sym_group;
+            default: parse_security_mass_status_message_related_sym_group;
         }
     }
 
@@ -222,7 +222,7 @@ control SpectraOptinfoincrementalDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.security_definition_update_report_message);
         packet.emit(hdr.trading_session_status_message);
         packet.emit(hdr.security_mass_status_message);
-        packet.emit(hdr.security_mass_status_message_security_mass_status_message_no_related_sym_group);
+        packet.emit(hdr.security_mass_status_message_related_sym_group);
         packet.emit(hdr.security_group_status_message);
     }
 }

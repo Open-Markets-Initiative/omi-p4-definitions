@@ -70,17 +70,17 @@ header instrument_definition_message_t {
     bit<16> num_in_group;
 }
 
-header instrument_definition_message_instrument_definition_message_large_tick_sizes_group_t {
+header instrument_definition_message_large_tick_sizes_group_t {
     bit<64> large_tick_size;
     bit<64> threshold_price;
 }
 
-header instrument_definition_message_instrument_definition_message_legs_group_header_t {
+header instrument_definition_message_legs_group_header_t {
     bit<16> block_length;
     bit<16> num_in_group;
 }
 
-header instrument_definition_message_instrument_definition_message_legs_group_t {
+header instrument_definition_message_legs_group_t {
     bit<64> leg_instrument_id;
     bit<8> ratio;
 }
@@ -218,17 +218,17 @@ header retransmit_reject_message_t {
 
 struct metadata_t {
     bit<1> dispatched;
-    bit<16> instrument_definition_message_instrument_definition_message_large_tick_sizes_group_remaining;
-    bit<16> instrument_definition_message_instrument_definition_message_legs_group_remaining;
+    bit<16> instrument_definition_message_large_tick_sizes_group_remaining;
+    bit<16> instrument_definition_message_legs_group_remaining;
 }
 
 struct headers_t {
     packet_header_t packet_header;
     md_message_t md_message[MAX_MESSAGES];
     instrument_definition_message_t instrument_definition_message[MAX_MESSAGES];
-    instrument_definition_message_instrument_definition_message_large_tick_sizes_group_t instrument_definition_message_instrument_definition_message_large_tick_sizes_group[MAX_MESSAGES];
-    instrument_definition_message_instrument_definition_message_legs_group_header_t instrument_definition_message_instrument_definition_message_legs_group_header;
-    instrument_definition_message_instrument_definition_message_legs_group_t instrument_definition_message_instrument_definition_message_legs_group[MAX_MESSAGES];
+    instrument_definition_message_large_tick_sizes_group_t instrument_definition_message_large_tick_sizes_group[MAX_MESSAGES];
+    instrument_definition_message_legs_group_header_t instrument_definition_message_legs_group_header;
+    instrument_definition_message_legs_group_t instrument_definition_message_legs_group[MAX_MESSAGES];
     index_definition_message_t index_definition_message[MAX_MESSAGES];
     index_info_message_t index_info_message[MAX_MESSAGES];
     instrument_info_message_t instrument_info_message[MAX_MESSAGES];
@@ -294,37 +294,37 @@ parser DeribitMarketdataapiParser(packet_in packet, out headers_t hdr, inout met
     state parse_instrument_definition_message {
         packet.extract(hdr.instrument_definition_message.next);
         meta.dispatched = 1;
-        meta.instrument_definition_message_instrument_definition_message_large_tick_sizes_group_remaining = hdr.instrument_definition_message.last.num_in_group;
-        transition select(meta.instrument_definition_message_instrument_definition_message_large_tick_sizes_group_remaining) {
-            16w0: read_instrument_definition_message_instrument_definition_message_legs_group;
-            default: parse_instrument_definition_message_instrument_definition_message_large_tick_sizes_group;
+        meta.instrument_definition_message_large_tick_sizes_group_remaining = hdr.instrument_definition_message.last.num_in_group;
+        transition select(meta.instrument_definition_message_large_tick_sizes_group_remaining) {
+            16w0: read_instrument_definition_message_legs_group;
+            default: parse_instrument_definition_message_large_tick_sizes_group;
         }
     }
 
-    state parse_instrument_definition_message_instrument_definition_message_large_tick_sizes_group {
-        packet.extract(hdr.instrument_definition_message_instrument_definition_message_large_tick_sizes_group.next);
-        meta.instrument_definition_message_instrument_definition_message_large_tick_sizes_group_remaining = meta.instrument_definition_message_instrument_definition_message_large_tick_sizes_group_remaining - 1;
-        transition select(meta.instrument_definition_message_instrument_definition_message_large_tick_sizes_group_remaining) {
-            16w0: read_instrument_definition_message_instrument_definition_message_legs_group;
-            default: parse_instrument_definition_message_instrument_definition_message_large_tick_sizes_group;
+    state parse_instrument_definition_message_large_tick_sizes_group {
+        packet.extract(hdr.instrument_definition_message_large_tick_sizes_group.next);
+        meta.instrument_definition_message_large_tick_sizes_group_remaining = meta.instrument_definition_message_large_tick_sizes_group_remaining - 1;
+        transition select(meta.instrument_definition_message_large_tick_sizes_group_remaining) {
+            16w0: read_instrument_definition_message_legs_group;
+            default: parse_instrument_definition_message_large_tick_sizes_group;
         }
     }
 
-    state read_instrument_definition_message_instrument_definition_message_legs_group {
-        packet.extract(hdr.instrument_definition_message_instrument_definition_message_legs_group_header);
-        meta.instrument_definition_message_instrument_definition_message_legs_group_remaining = hdr.instrument_definition_message_instrument_definition_message_legs_group_header.num_in_group;
-        transition select(meta.instrument_definition_message_instrument_definition_message_legs_group_remaining) {
+    state read_instrument_definition_message_legs_group {
+        packet.extract(hdr.instrument_definition_message_legs_group_header);
+        meta.instrument_definition_message_legs_group_remaining = hdr.instrument_definition_message_legs_group_header.num_in_group;
+        transition select(meta.instrument_definition_message_legs_group_remaining) {
             16w0: parse_md_message;
-            default: parse_instrument_definition_message_instrument_definition_message_legs_group;
+            default: parse_instrument_definition_message_legs_group;
         }
     }
 
-    state parse_instrument_definition_message_instrument_definition_message_legs_group {
-        packet.extract(hdr.instrument_definition_message_instrument_definition_message_legs_group.next);
-        meta.instrument_definition_message_instrument_definition_message_legs_group_remaining = meta.instrument_definition_message_instrument_definition_message_legs_group_remaining - 1;
-        transition select(meta.instrument_definition_message_instrument_definition_message_legs_group_remaining) {
+    state parse_instrument_definition_message_legs_group {
+        packet.extract(hdr.instrument_definition_message_legs_group.next);
+        meta.instrument_definition_message_legs_group_remaining = meta.instrument_definition_message_legs_group_remaining - 1;
+        transition select(meta.instrument_definition_message_legs_group_remaining) {
             16w0: parse_md_message;
-            default: parse_instrument_definition_message_instrument_definition_message_legs_group;
+            default: parse_instrument_definition_message_legs_group;
         }
     }
 
@@ -475,9 +475,9 @@ control DeribitMarketdataapiDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.packet_header);
         packet.emit(hdr.md_message);
         packet.emit(hdr.instrument_definition_message);
-        packet.emit(hdr.instrument_definition_message_instrument_definition_message_large_tick_sizes_group);
-        packet.emit(hdr.instrument_definition_message_instrument_definition_message_legs_group_header);
-        packet.emit(hdr.instrument_definition_message_instrument_definition_message_legs_group);
+        packet.emit(hdr.instrument_definition_message_large_tick_sizes_group);
+        packet.emit(hdr.instrument_definition_message_legs_group_header);
+        packet.emit(hdr.instrument_definition_message_legs_group);
         packet.emit(hdr.index_definition_message);
         packet.emit(hdr.index_info_message);
         packet.emit(hdr.instrument_info_message);

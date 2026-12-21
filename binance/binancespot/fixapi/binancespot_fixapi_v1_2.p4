@@ -142,7 +142,7 @@ header execution_report_message_t {
     bit<16> num_in_group_uint_16;
 }
 
-header execution_report_message_execution_report_message_misc_fees_group_t {
+header execution_report_message_misc_fees_group_t {
     bit<8> exponent;
     bit<64> misc_fee_amt;
     bit<8> misc_fee_type;
@@ -256,7 +256,7 @@ header new_order_list_message_t {
     bit<8> num_in_group_uint_8;
 }
 
-header new_order_list_message_new_order_list_message_orders_group_t {
+header new_order_list_message_new_order_list_orders_group_t {
     bit<8> price_exponent;
     bit<8> qty_exponent;
     bit<64> order_qty_optional;
@@ -306,7 +306,7 @@ header list_status_message_t {
     bit<8> num_in_group_uint_8;
 }
 
-header list_status_message_list_status_message_orders_group_t {
+header list_status_message_list_status_orders_group_t {
     bit<64> order_id;
     bit<8> ord_rej_reason;
     bit<32> error_code_optional;
@@ -360,7 +360,7 @@ header limit_response_message_t {
     bit<8> num_in_group_uint_8;
 }
 
-header limit_response_message_limit_response_message_limit_indicators_group_t {
+header limit_response_message_limit_indicators_group_t {
     bit<8> limit_type;
     bit<64> limit_count;
     bit<64> limit_max;
@@ -379,7 +379,7 @@ header instrument_list_message_t {
     bit<16> num_in_group_uint_16;
 }
 
-header instrument_list_message_instrument_list_message_related_sym_group_t {
+header instrument_list_message_instrument_list_related_sym_group_t {
     bit<8> price_exponent;
     bit<8> qty_exponent;
     bit<64> min_trade_vol;
@@ -403,16 +403,16 @@ header market_data_request_message_t {
     bit<16> num_in_group_uint_16;
 }
 
-header market_data_request_message_market_data_request_message_related_sym_group_t {
+header market_data_request_message_market_data_request_related_sym_group_t {
     bit<8> symbol_length;
 }
 
-header market_data_request_message_market_data_request_message_m_d_entry_types_group_header_t {
+header market_data_request_message_md_entry_types_group_header_t {
     bit<8> block_length_uint_8;
     bit<8> num_in_group_uint_8;
 }
 
-header market_data_request_message_market_data_request_message_m_d_entry_types_group_t {
+header market_data_request_message_md_entry_types_group_t {
     bit<8> md_entry_type;
 }
 
@@ -431,17 +431,17 @@ header market_data_snapshot_message_t {
     bit<16> num_in_group_uint_16;
 }
 
-header market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group_t {
+header market_data_snapshot_message_snapshot_md_entries_bids_group_t {
     bit<64> md_entry_px;
     bit<64> md_entry_size;
 }
 
-header market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_header_t {
+header market_data_snapshot_message_snapshot_md_entries_asks_group_header_t {
     bit<8> block_length_uint_8;
     bit<16> num_in_group_uint_16;
 }
 
-header market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_t {
+header market_data_snapshot_message_snapshot_md_entries_asks_group_t {
     bit<64> md_entry_px;
     bit<64> md_entry_size;
 }
@@ -454,7 +454,7 @@ header market_data_incremental_trade_message_t {
     bit<32> num_in_group_uint_32;
 }
 
-header market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group_t {
+header market_data_incremental_trade_message_trade_md_entries_group_t {
     bit<64> trade_id;
     bit<64> md_entry_px;
     bit<64> md_entry_size;
@@ -469,17 +469,17 @@ header market_data_incremental_book_ticker_message_t {
     bit<8> num_in_group_uint_8;
 }
 
-header market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group_t {
+header market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group_t {
     bit<64> md_entry_px;
     bit<64> md_entry_size_optional;
 }
 
-header market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_header_t {
+header market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_header_t {
     bit<8> block_length_uint_8;
     bit<8> num_in_group_uint_8;
 }
 
-header market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_t {
+header market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_t {
     bit<64> md_entry_px;
     bit<64> md_entry_size_optional;
 }
@@ -493,17 +493,17 @@ header market_data_incremental_depth_message_t {
     bit<16> num_in_group_uint_16;
 }
 
-header market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group_t {
+header market_data_incremental_depth_message_depth_md_entries_bids_group_t {
     bit<64> md_entry_px;
     bit<64> md_entry_size_optional;
 }
 
-header market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_header_t {
+header market_data_incremental_depth_message_depth_md_entries_asks_group_header_t {
     bit<8> block_length_uint_8;
     bit<16> num_in_group_uint_16;
 }
 
-header market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_t {
+header market_data_incremental_depth_message_depth_md_entries_asks_group_t {
     bit<64> md_entry_px;
     bit<64> md_entry_size_optional;
 }
@@ -514,20 +514,20 @@ header news_message_t {
 
 struct metadata_t {
     bit<1> dispatched;
-    bit<16> execution_report_message_execution_report_message_misc_fees_group_remaining;
-    bit<8> new_order_list_message_new_order_list_message_orders_group_remaining;
-    bit<8> list_status_message_list_status_message_orders_group_remaining;
-    bit<8> limit_response_message_limit_response_message_limit_indicators_group_remaining;
-    bit<16> instrument_list_message_instrument_list_message_related_sym_group_remaining;
-    bit<16> market_data_request_message_market_data_request_message_related_sym_group_remaining;
-    bit<8> market_data_request_message_market_data_request_message_m_d_entry_types_group_remaining;
-    bit<16> market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group_remaining;
-    bit<16> market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_remaining;
-    bit<32> market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group_remaining;
-    bit<8> market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group_remaining;
-    bit<8> market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_remaining;
-    bit<16> market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group_remaining;
-    bit<16> market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_remaining;
+    bit<16> execution_report_message_misc_fees_group_remaining;
+    bit<8> new_order_list_message_new_order_list_orders_group_remaining;
+    bit<8> list_status_message_list_status_orders_group_remaining;
+    bit<8> limit_response_message_limit_indicators_group_remaining;
+    bit<16> instrument_list_message_instrument_list_related_sym_group_remaining;
+    bit<16> market_data_request_message_market_data_request_related_sym_group_remaining;
+    bit<8> market_data_request_message_md_entry_types_group_remaining;
+    bit<16> market_data_snapshot_message_snapshot_md_entries_bids_group_remaining;
+    bit<16> market_data_snapshot_message_snapshot_md_entries_asks_group_remaining;
+    bit<32> market_data_incremental_trade_message_trade_md_entries_group_remaining;
+    bit<8> market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group_remaining;
+    bit<8> market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_remaining;
+    bit<16> market_data_incremental_depth_message_depth_md_entries_bids_group_remaining;
+    bit<16> market_data_incremental_depth_message_depth_md_entries_asks_group_remaining;
 }
 
 struct headers_t {
@@ -538,46 +538,46 @@ struct headers_t {
     logout_message_t logout_message;
     execution_report_ack_message_t execution_report_ack_message;
     execution_report_message_t execution_report_message;
-    execution_report_message_execution_report_message_misc_fees_group_t execution_report_message_execution_report_message_misc_fees_group[MAX_MESSAGES];
+    execution_report_message_misc_fees_group_t execution_report_message_misc_fees_group[MAX_MESSAGES];
     order_cancel_reject_message_t order_cancel_reject_message;
     order_cancel_request_and_new_order_single_message_t order_cancel_request_and_new_order_single_message;
     logon_message_t logon_message;
     logon_ack_message_t logon_ack_message;
     new_order_single_message_t new_order_single_message;
     new_order_list_message_t new_order_list_message;
-    new_order_list_message_new_order_list_message_orders_group_t new_order_list_message_new_order_list_message_orders_group[MAX_MESSAGES];
+    new_order_list_message_new_order_list_orders_group_t new_order_list_message_new_order_list_orders_group[MAX_MESSAGES];
     order_cancel_request_message_t order_cancel_request_message;
     list_status_message_t list_status_message;
-    list_status_message_list_status_message_orders_group_t list_status_message_list_status_message_orders_group[MAX_MESSAGES];
+    list_status_message_list_status_orders_group_t list_status_message_list_status_orders_group[MAX_MESSAGES];
     order_mass_cancel_request_message_t order_mass_cancel_request_message;
     order_mass_cancel_report_message_t order_mass_cancel_report_message;
     order_amend_keep_priority_request_message_t order_amend_keep_priority_request_message;
     order_amend_reject_message_t order_amend_reject_message;
     limit_query_message_t limit_query_message;
     limit_response_message_t limit_response_message;
-    limit_response_message_limit_response_message_limit_indicators_group_t limit_response_message_limit_response_message_limit_indicators_group[MAX_MESSAGES];
+    limit_response_message_limit_indicators_group_t limit_response_message_limit_indicators_group[MAX_MESSAGES];
     instrument_list_request_message_t instrument_list_request_message;
     instrument_list_message_t instrument_list_message;
-    instrument_list_message_instrument_list_message_related_sym_group_t instrument_list_message_instrument_list_message_related_sym_group[MAX_MESSAGES];
+    instrument_list_message_instrument_list_related_sym_group_t instrument_list_message_instrument_list_related_sym_group[MAX_MESSAGES];
     market_data_request_message_t market_data_request_message;
-    market_data_request_message_market_data_request_message_related_sym_group_t market_data_request_message_market_data_request_message_related_sym_group[MAX_MESSAGES];
-    market_data_request_message_market_data_request_message_m_d_entry_types_group_header_t market_data_request_message_market_data_request_message_m_d_entry_types_group_header;
-    market_data_request_message_market_data_request_message_m_d_entry_types_group_t market_data_request_message_market_data_request_message_m_d_entry_types_group[MAX_MESSAGES];
+    market_data_request_message_market_data_request_related_sym_group_t market_data_request_message_market_data_request_related_sym_group[MAX_MESSAGES];
+    market_data_request_message_md_entry_types_group_header_t market_data_request_message_md_entry_types_group_header;
+    market_data_request_message_md_entry_types_group_t market_data_request_message_md_entry_types_group[MAX_MESSAGES];
     market_data_request_reject_message_t market_data_request_reject_message;
     market_data_snapshot_message_t market_data_snapshot_message;
-    market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group_t market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group[MAX_MESSAGES];
-    market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_header_t market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_header;
-    market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_t market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group[MAX_MESSAGES];
+    market_data_snapshot_message_snapshot_md_entries_bids_group_t market_data_snapshot_message_snapshot_md_entries_bids_group[MAX_MESSAGES];
+    market_data_snapshot_message_snapshot_md_entries_asks_group_header_t market_data_snapshot_message_snapshot_md_entries_asks_group_header;
+    market_data_snapshot_message_snapshot_md_entries_asks_group_t market_data_snapshot_message_snapshot_md_entries_asks_group[MAX_MESSAGES];
     market_data_incremental_trade_message_t market_data_incremental_trade_message;
-    market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group_t market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group[MAX_MESSAGES];
+    market_data_incremental_trade_message_trade_md_entries_group_t market_data_incremental_trade_message_trade_md_entries_group[MAX_MESSAGES];
     market_data_incremental_book_ticker_message_t market_data_incremental_book_ticker_message;
-    market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group_t market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group[MAX_MESSAGES];
-    market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_header_t market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_header;
-    market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_t market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group[MAX_MESSAGES];
+    market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group_t market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group[MAX_MESSAGES];
+    market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_header_t market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_header;
+    market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_t market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group[MAX_MESSAGES];
     market_data_incremental_depth_message_t market_data_incremental_depth_message;
-    market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group_t market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group[MAX_MESSAGES];
-    market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_header_t market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_header;
-    market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_t market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group[MAX_MESSAGES];
+    market_data_incremental_depth_message_depth_md_entries_bids_group_t market_data_incremental_depth_message_depth_md_entries_bids_group[MAX_MESSAGES];
+    market_data_incremental_depth_message_depth_md_entries_asks_group_header_t market_data_incremental_depth_message_depth_md_entries_asks_group_header;
+    market_data_incremental_depth_message_depth_md_entries_asks_group_t market_data_incremental_depth_message_depth_md_entries_asks_group[MAX_MESSAGES];
     news_message_t news_message;
 }
 
@@ -651,19 +651,19 @@ parser BinancespotFixapiParser(packet_in packet, out headers_t hdr, inout metada
     state parse_execution_report_message {
         packet.extract(hdr.execution_report_message);
         meta.dispatched = 1;
-        meta.execution_report_message_execution_report_message_misc_fees_group_remaining = hdr.execution_report_message.num_in_group_uint_16;
-        transition select(meta.execution_report_message_execution_report_message_misc_fees_group_remaining) {
+        meta.execution_report_message_misc_fees_group_remaining = hdr.execution_report_message.num_in_group_uint_16;
+        transition select(meta.execution_report_message_misc_fees_group_remaining) {
             16w0: accept;
-            default: parse_execution_report_message_execution_report_message_misc_fees_group;
+            default: parse_execution_report_message_misc_fees_group;
         }
     }
 
-    state parse_execution_report_message_execution_report_message_misc_fees_group {
-        packet.extract(hdr.execution_report_message_execution_report_message_misc_fees_group.next);
-        meta.execution_report_message_execution_report_message_misc_fees_group_remaining = meta.execution_report_message_execution_report_message_misc_fees_group_remaining - 1;
-        transition select(meta.execution_report_message_execution_report_message_misc_fees_group_remaining) {
+    state parse_execution_report_message_misc_fees_group {
+        packet.extract(hdr.execution_report_message_misc_fees_group.next);
+        meta.execution_report_message_misc_fees_group_remaining = meta.execution_report_message_misc_fees_group_remaining - 1;
+        transition select(meta.execution_report_message_misc_fees_group_remaining) {
             16w0: accept;
-            default: parse_execution_report_message_execution_report_message_misc_fees_group;
+            default: parse_execution_report_message_misc_fees_group;
         }
     }
 
@@ -700,19 +700,19 @@ parser BinancespotFixapiParser(packet_in packet, out headers_t hdr, inout metada
     state parse_new_order_list_message {
         packet.extract(hdr.new_order_list_message);
         meta.dispatched = 1;
-        meta.new_order_list_message_new_order_list_message_orders_group_remaining = hdr.new_order_list_message.num_in_group_uint_8;
-        transition select(meta.new_order_list_message_new_order_list_message_orders_group_remaining) {
+        meta.new_order_list_message_new_order_list_orders_group_remaining = hdr.new_order_list_message.num_in_group_uint_8;
+        transition select(meta.new_order_list_message_new_order_list_orders_group_remaining) {
             8w0: accept;
-            default: parse_new_order_list_message_new_order_list_message_orders_group;
+            default: parse_new_order_list_message_new_order_list_orders_group;
         }
     }
 
-    state parse_new_order_list_message_new_order_list_message_orders_group {
-        packet.extract(hdr.new_order_list_message_new_order_list_message_orders_group.next);
-        meta.new_order_list_message_new_order_list_message_orders_group_remaining = meta.new_order_list_message_new_order_list_message_orders_group_remaining - 1;
-        transition select(meta.new_order_list_message_new_order_list_message_orders_group_remaining) {
+    state parse_new_order_list_message_new_order_list_orders_group {
+        packet.extract(hdr.new_order_list_message_new_order_list_orders_group.next);
+        meta.new_order_list_message_new_order_list_orders_group_remaining = meta.new_order_list_message_new_order_list_orders_group_remaining - 1;
+        transition select(meta.new_order_list_message_new_order_list_orders_group_remaining) {
             8w0: accept;
-            default: parse_new_order_list_message_new_order_list_message_orders_group;
+            default: parse_new_order_list_message_new_order_list_orders_group;
         }
     }
 
@@ -725,19 +725,19 @@ parser BinancespotFixapiParser(packet_in packet, out headers_t hdr, inout metada
     state parse_list_status_message {
         packet.extract(hdr.list_status_message);
         meta.dispatched = 1;
-        meta.list_status_message_list_status_message_orders_group_remaining = hdr.list_status_message.num_in_group_uint_8;
-        transition select(meta.list_status_message_list_status_message_orders_group_remaining) {
+        meta.list_status_message_list_status_orders_group_remaining = hdr.list_status_message.num_in_group_uint_8;
+        transition select(meta.list_status_message_list_status_orders_group_remaining) {
             8w0: accept;
-            default: parse_list_status_message_list_status_message_orders_group;
+            default: parse_list_status_message_list_status_orders_group;
         }
     }
 
-    state parse_list_status_message_list_status_message_orders_group {
-        packet.extract(hdr.list_status_message_list_status_message_orders_group.next);
-        meta.list_status_message_list_status_message_orders_group_remaining = meta.list_status_message_list_status_message_orders_group_remaining - 1;
-        transition select(meta.list_status_message_list_status_message_orders_group_remaining) {
+    state parse_list_status_message_list_status_orders_group {
+        packet.extract(hdr.list_status_message_list_status_orders_group.next);
+        meta.list_status_message_list_status_orders_group_remaining = meta.list_status_message_list_status_orders_group_remaining - 1;
+        transition select(meta.list_status_message_list_status_orders_group_remaining) {
             8w0: accept;
-            default: parse_list_status_message_list_status_message_orders_group;
+            default: parse_list_status_message_list_status_orders_group;
         }
     }
 
@@ -774,19 +774,19 @@ parser BinancespotFixapiParser(packet_in packet, out headers_t hdr, inout metada
     state parse_limit_response_message {
         packet.extract(hdr.limit_response_message);
         meta.dispatched = 1;
-        meta.limit_response_message_limit_response_message_limit_indicators_group_remaining = hdr.limit_response_message.num_in_group_uint_8;
-        transition select(meta.limit_response_message_limit_response_message_limit_indicators_group_remaining) {
+        meta.limit_response_message_limit_indicators_group_remaining = hdr.limit_response_message.num_in_group_uint_8;
+        transition select(meta.limit_response_message_limit_indicators_group_remaining) {
             8w0: accept;
-            default: parse_limit_response_message_limit_response_message_limit_indicators_group;
+            default: parse_limit_response_message_limit_indicators_group;
         }
     }
 
-    state parse_limit_response_message_limit_response_message_limit_indicators_group {
-        packet.extract(hdr.limit_response_message_limit_response_message_limit_indicators_group.next);
-        meta.limit_response_message_limit_response_message_limit_indicators_group_remaining = meta.limit_response_message_limit_response_message_limit_indicators_group_remaining - 1;
-        transition select(meta.limit_response_message_limit_response_message_limit_indicators_group_remaining) {
+    state parse_limit_response_message_limit_indicators_group {
+        packet.extract(hdr.limit_response_message_limit_indicators_group.next);
+        meta.limit_response_message_limit_indicators_group_remaining = meta.limit_response_message_limit_indicators_group_remaining - 1;
+        transition select(meta.limit_response_message_limit_indicators_group_remaining) {
             8w0: accept;
-            default: parse_limit_response_message_limit_response_message_limit_indicators_group;
+            default: parse_limit_response_message_limit_indicators_group;
         }
     }
 
@@ -799,56 +799,56 @@ parser BinancespotFixapiParser(packet_in packet, out headers_t hdr, inout metada
     state parse_instrument_list_message {
         packet.extract(hdr.instrument_list_message);
         meta.dispatched = 1;
-        meta.instrument_list_message_instrument_list_message_related_sym_group_remaining = hdr.instrument_list_message.num_in_group_uint_16;
-        transition select(meta.instrument_list_message_instrument_list_message_related_sym_group_remaining) {
+        meta.instrument_list_message_instrument_list_related_sym_group_remaining = hdr.instrument_list_message.num_in_group_uint_16;
+        transition select(meta.instrument_list_message_instrument_list_related_sym_group_remaining) {
             16w0: accept;
-            default: parse_instrument_list_message_instrument_list_message_related_sym_group;
+            default: parse_instrument_list_message_instrument_list_related_sym_group;
         }
     }
 
-    state parse_instrument_list_message_instrument_list_message_related_sym_group {
-        packet.extract(hdr.instrument_list_message_instrument_list_message_related_sym_group.next);
-        meta.instrument_list_message_instrument_list_message_related_sym_group_remaining = meta.instrument_list_message_instrument_list_message_related_sym_group_remaining - 1;
-        transition select(meta.instrument_list_message_instrument_list_message_related_sym_group_remaining) {
+    state parse_instrument_list_message_instrument_list_related_sym_group {
+        packet.extract(hdr.instrument_list_message_instrument_list_related_sym_group.next);
+        meta.instrument_list_message_instrument_list_related_sym_group_remaining = meta.instrument_list_message_instrument_list_related_sym_group_remaining - 1;
+        transition select(meta.instrument_list_message_instrument_list_related_sym_group_remaining) {
             16w0: accept;
-            default: parse_instrument_list_message_instrument_list_message_related_sym_group;
+            default: parse_instrument_list_message_instrument_list_related_sym_group;
         }
     }
 
     state parse_market_data_request_message {
         packet.extract(hdr.market_data_request_message);
         meta.dispatched = 1;
-        meta.market_data_request_message_market_data_request_message_related_sym_group_remaining = hdr.market_data_request_message.num_in_group_uint_16;
-        transition select(meta.market_data_request_message_market_data_request_message_related_sym_group_remaining) {
-            16w0: read_market_data_request_message_market_data_request_message_m_d_entry_types_group;
-            default: parse_market_data_request_message_market_data_request_message_related_sym_group;
+        meta.market_data_request_message_market_data_request_related_sym_group_remaining = hdr.market_data_request_message.num_in_group_uint_16;
+        transition select(meta.market_data_request_message_market_data_request_related_sym_group_remaining) {
+            16w0: read_market_data_request_message_md_entry_types_group;
+            default: parse_market_data_request_message_market_data_request_related_sym_group;
         }
     }
 
-    state parse_market_data_request_message_market_data_request_message_related_sym_group {
-        packet.extract(hdr.market_data_request_message_market_data_request_message_related_sym_group.next);
-        meta.market_data_request_message_market_data_request_message_related_sym_group_remaining = meta.market_data_request_message_market_data_request_message_related_sym_group_remaining - 1;
-        transition select(meta.market_data_request_message_market_data_request_message_related_sym_group_remaining) {
-            16w0: read_market_data_request_message_market_data_request_message_m_d_entry_types_group;
-            default: parse_market_data_request_message_market_data_request_message_related_sym_group;
+    state parse_market_data_request_message_market_data_request_related_sym_group {
+        packet.extract(hdr.market_data_request_message_market_data_request_related_sym_group.next);
+        meta.market_data_request_message_market_data_request_related_sym_group_remaining = meta.market_data_request_message_market_data_request_related_sym_group_remaining - 1;
+        transition select(meta.market_data_request_message_market_data_request_related_sym_group_remaining) {
+            16w0: read_market_data_request_message_md_entry_types_group;
+            default: parse_market_data_request_message_market_data_request_related_sym_group;
         }
     }
 
-    state read_market_data_request_message_market_data_request_message_m_d_entry_types_group {
-        packet.extract(hdr.market_data_request_message_market_data_request_message_m_d_entry_types_group_header);
-        meta.market_data_request_message_market_data_request_message_m_d_entry_types_group_remaining = hdr.market_data_request_message_market_data_request_message_m_d_entry_types_group_header.num_in_group_uint_8;
-        transition select(meta.market_data_request_message_market_data_request_message_m_d_entry_types_group_remaining) {
+    state read_market_data_request_message_md_entry_types_group {
+        packet.extract(hdr.market_data_request_message_md_entry_types_group_header);
+        meta.market_data_request_message_md_entry_types_group_remaining = hdr.market_data_request_message_md_entry_types_group_header.num_in_group_uint_8;
+        transition select(meta.market_data_request_message_md_entry_types_group_remaining) {
             8w0: accept;
-            default: parse_market_data_request_message_market_data_request_message_m_d_entry_types_group;
+            default: parse_market_data_request_message_md_entry_types_group;
         }
     }
 
-    state parse_market_data_request_message_market_data_request_message_m_d_entry_types_group {
-        packet.extract(hdr.market_data_request_message_market_data_request_message_m_d_entry_types_group.next);
-        meta.market_data_request_message_market_data_request_message_m_d_entry_types_group_remaining = meta.market_data_request_message_market_data_request_message_m_d_entry_types_group_remaining - 1;
-        transition select(meta.market_data_request_message_market_data_request_message_m_d_entry_types_group_remaining) {
+    state parse_market_data_request_message_md_entry_types_group {
+        packet.extract(hdr.market_data_request_message_md_entry_types_group.next);
+        meta.market_data_request_message_md_entry_types_group_remaining = meta.market_data_request_message_md_entry_types_group_remaining - 1;
+        transition select(meta.market_data_request_message_md_entry_types_group_remaining) {
             8w0: accept;
-            default: parse_market_data_request_message_market_data_request_message_m_d_entry_types_group;
+            default: parse_market_data_request_message_md_entry_types_group;
         }
     }
 
@@ -861,130 +861,130 @@ parser BinancespotFixapiParser(packet_in packet, out headers_t hdr, inout metada
     state parse_market_data_snapshot_message {
         packet.extract(hdr.market_data_snapshot_message);
         meta.dispatched = 1;
-        meta.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group_remaining = hdr.market_data_snapshot_message.num_in_group_uint_16;
-        transition select(meta.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group_remaining) {
-            16w0: read_market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group;
-            default: parse_market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group;
+        meta.market_data_snapshot_message_snapshot_md_entries_bids_group_remaining = hdr.market_data_snapshot_message.num_in_group_uint_16;
+        transition select(meta.market_data_snapshot_message_snapshot_md_entries_bids_group_remaining) {
+            16w0: read_market_data_snapshot_message_snapshot_md_entries_asks_group;
+            default: parse_market_data_snapshot_message_snapshot_md_entries_bids_group;
         }
     }
 
-    state parse_market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group {
-        packet.extract(hdr.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group.next);
-        meta.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group_remaining = meta.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group_remaining - 1;
-        transition select(meta.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group_remaining) {
-            16w0: read_market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group;
-            default: parse_market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group;
+    state parse_market_data_snapshot_message_snapshot_md_entries_bids_group {
+        packet.extract(hdr.market_data_snapshot_message_snapshot_md_entries_bids_group.next);
+        meta.market_data_snapshot_message_snapshot_md_entries_bids_group_remaining = meta.market_data_snapshot_message_snapshot_md_entries_bids_group_remaining - 1;
+        transition select(meta.market_data_snapshot_message_snapshot_md_entries_bids_group_remaining) {
+            16w0: read_market_data_snapshot_message_snapshot_md_entries_asks_group;
+            default: parse_market_data_snapshot_message_snapshot_md_entries_bids_group;
         }
     }
 
-    state read_market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group {
-        packet.extract(hdr.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_header);
-        meta.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_remaining = hdr.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_header.num_in_group_uint_16;
-        transition select(meta.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_remaining) {
+    state read_market_data_snapshot_message_snapshot_md_entries_asks_group {
+        packet.extract(hdr.market_data_snapshot_message_snapshot_md_entries_asks_group_header);
+        meta.market_data_snapshot_message_snapshot_md_entries_asks_group_remaining = hdr.market_data_snapshot_message_snapshot_md_entries_asks_group_header.num_in_group_uint_16;
+        transition select(meta.market_data_snapshot_message_snapshot_md_entries_asks_group_remaining) {
             16w0: accept;
-            default: parse_market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group;
+            default: parse_market_data_snapshot_message_snapshot_md_entries_asks_group;
         }
     }
 
-    state parse_market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group {
-        packet.extract(hdr.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group.next);
-        meta.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_remaining = meta.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_remaining - 1;
-        transition select(meta.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_remaining) {
+    state parse_market_data_snapshot_message_snapshot_md_entries_asks_group {
+        packet.extract(hdr.market_data_snapshot_message_snapshot_md_entries_asks_group.next);
+        meta.market_data_snapshot_message_snapshot_md_entries_asks_group_remaining = meta.market_data_snapshot_message_snapshot_md_entries_asks_group_remaining - 1;
+        transition select(meta.market_data_snapshot_message_snapshot_md_entries_asks_group_remaining) {
             16w0: accept;
-            default: parse_market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group;
+            default: parse_market_data_snapshot_message_snapshot_md_entries_asks_group;
         }
     }
 
     state parse_market_data_incremental_trade_message {
         packet.extract(hdr.market_data_incremental_trade_message);
         meta.dispatched = 1;
-        meta.market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group_remaining = hdr.market_data_incremental_trade_message.num_in_group_uint_32;
-        transition select(meta.market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group_remaining) {
+        meta.market_data_incremental_trade_message_trade_md_entries_group_remaining = hdr.market_data_incremental_trade_message.num_in_group_uint_32;
+        transition select(meta.market_data_incremental_trade_message_trade_md_entries_group_remaining) {
             32w0: accept;
-            default: parse_market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group;
+            default: parse_market_data_incremental_trade_message_trade_md_entries_group;
         }
     }
 
-    state parse_market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group {
-        packet.extract(hdr.market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group.next);
-        meta.market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group_remaining = meta.market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group_remaining - 1;
-        transition select(meta.market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group_remaining) {
+    state parse_market_data_incremental_trade_message_trade_md_entries_group {
+        packet.extract(hdr.market_data_incremental_trade_message_trade_md_entries_group.next);
+        meta.market_data_incremental_trade_message_trade_md_entries_group_remaining = meta.market_data_incremental_trade_message_trade_md_entries_group_remaining - 1;
+        transition select(meta.market_data_incremental_trade_message_trade_md_entries_group_remaining) {
             32w0: accept;
-            default: parse_market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group;
+            default: parse_market_data_incremental_trade_message_trade_md_entries_group;
         }
     }
 
     state parse_market_data_incremental_book_ticker_message {
         packet.extract(hdr.market_data_incremental_book_ticker_message);
         meta.dispatched = 1;
-        meta.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group_remaining = hdr.market_data_incremental_book_ticker_message.num_in_group_uint_8;
-        transition select(meta.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group_remaining) {
-            8w0: read_market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group;
-            default: parse_market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group;
+        meta.market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group_remaining = hdr.market_data_incremental_book_ticker_message.num_in_group_uint_8;
+        transition select(meta.market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group_remaining) {
+            8w0: read_market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group;
+            default: parse_market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group;
         }
     }
 
-    state parse_market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group {
-        packet.extract(hdr.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group.next);
-        meta.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group_remaining = meta.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group_remaining - 1;
-        transition select(meta.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group_remaining) {
-            8w0: read_market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group;
-            default: parse_market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group;
+    state parse_market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group {
+        packet.extract(hdr.market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group.next);
+        meta.market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group_remaining = meta.market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group_remaining - 1;
+        transition select(meta.market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group_remaining) {
+            8w0: read_market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group;
+            default: parse_market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group;
         }
     }
 
-    state read_market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group {
-        packet.extract(hdr.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_header);
-        meta.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_remaining = hdr.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_header.num_in_group_uint_8;
-        transition select(meta.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_remaining) {
+    state read_market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group {
+        packet.extract(hdr.market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_header);
+        meta.market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_remaining = hdr.market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_header.num_in_group_uint_8;
+        transition select(meta.market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_remaining) {
             8w0: accept;
-            default: parse_market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group;
+            default: parse_market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group;
         }
     }
 
-    state parse_market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group {
-        packet.extract(hdr.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group.next);
-        meta.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_remaining = meta.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_remaining - 1;
-        transition select(meta.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_remaining) {
+    state parse_market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group {
+        packet.extract(hdr.market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group.next);
+        meta.market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_remaining = meta.market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_remaining - 1;
+        transition select(meta.market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_remaining) {
             8w0: accept;
-            default: parse_market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group;
+            default: parse_market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group;
         }
     }
 
     state parse_market_data_incremental_depth_message {
         packet.extract(hdr.market_data_incremental_depth_message);
         meta.dispatched = 1;
-        meta.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group_remaining = hdr.market_data_incremental_depth_message.num_in_group_uint_16;
-        transition select(meta.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group_remaining) {
-            16w0: read_market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group;
-            default: parse_market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group;
+        meta.market_data_incremental_depth_message_depth_md_entries_bids_group_remaining = hdr.market_data_incremental_depth_message.num_in_group_uint_16;
+        transition select(meta.market_data_incremental_depth_message_depth_md_entries_bids_group_remaining) {
+            16w0: read_market_data_incremental_depth_message_depth_md_entries_asks_group;
+            default: parse_market_data_incremental_depth_message_depth_md_entries_bids_group;
         }
     }
 
-    state parse_market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group {
-        packet.extract(hdr.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group.next);
-        meta.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group_remaining = meta.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group_remaining - 1;
-        transition select(meta.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group_remaining) {
-            16w0: read_market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group;
-            default: parse_market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group;
+    state parse_market_data_incremental_depth_message_depth_md_entries_bids_group {
+        packet.extract(hdr.market_data_incremental_depth_message_depth_md_entries_bids_group.next);
+        meta.market_data_incremental_depth_message_depth_md_entries_bids_group_remaining = meta.market_data_incremental_depth_message_depth_md_entries_bids_group_remaining - 1;
+        transition select(meta.market_data_incremental_depth_message_depth_md_entries_bids_group_remaining) {
+            16w0: read_market_data_incremental_depth_message_depth_md_entries_asks_group;
+            default: parse_market_data_incremental_depth_message_depth_md_entries_bids_group;
         }
     }
 
-    state read_market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group {
-        packet.extract(hdr.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_header);
-        meta.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_remaining = hdr.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_header.num_in_group_uint_16;
-        transition select(meta.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_remaining) {
+    state read_market_data_incremental_depth_message_depth_md_entries_asks_group {
+        packet.extract(hdr.market_data_incremental_depth_message_depth_md_entries_asks_group_header);
+        meta.market_data_incremental_depth_message_depth_md_entries_asks_group_remaining = hdr.market_data_incremental_depth_message_depth_md_entries_asks_group_header.num_in_group_uint_16;
+        transition select(meta.market_data_incremental_depth_message_depth_md_entries_asks_group_remaining) {
             16w0: accept;
-            default: parse_market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group;
+            default: parse_market_data_incremental_depth_message_depth_md_entries_asks_group;
         }
     }
 
-    state parse_market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group {
-        packet.extract(hdr.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group.next);
-        meta.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_remaining = meta.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_remaining - 1;
-        transition select(meta.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_remaining) {
+    state parse_market_data_incremental_depth_message_depth_md_entries_asks_group {
+        packet.extract(hdr.market_data_incremental_depth_message_depth_md_entries_asks_group.next);
+        meta.market_data_incremental_depth_message_depth_md_entries_asks_group_remaining = meta.market_data_incremental_depth_message_depth_md_entries_asks_group_remaining - 1;
+        transition select(meta.market_data_incremental_depth_message_depth_md_entries_asks_group_remaining) {
             16w0: accept;
-            default: parse_market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group;
+            default: parse_market_data_incremental_depth_message_depth_md_entries_asks_group;
         }
     }
 
@@ -1031,46 +1031,46 @@ control BinancespotFixapiDeparser(packet_out packet, in headers_t hdr) {
         packet.emit(hdr.logout_message);
         packet.emit(hdr.execution_report_ack_message);
         packet.emit(hdr.execution_report_message);
-        packet.emit(hdr.execution_report_message_execution_report_message_misc_fees_group);
+        packet.emit(hdr.execution_report_message_misc_fees_group);
         packet.emit(hdr.order_cancel_reject_message);
         packet.emit(hdr.order_cancel_request_and_new_order_single_message);
         packet.emit(hdr.logon_message);
         packet.emit(hdr.logon_ack_message);
         packet.emit(hdr.new_order_single_message);
         packet.emit(hdr.new_order_list_message);
-        packet.emit(hdr.new_order_list_message_new_order_list_message_orders_group);
+        packet.emit(hdr.new_order_list_message_new_order_list_orders_group);
         packet.emit(hdr.order_cancel_request_message);
         packet.emit(hdr.list_status_message);
-        packet.emit(hdr.list_status_message_list_status_message_orders_group);
+        packet.emit(hdr.list_status_message_list_status_orders_group);
         packet.emit(hdr.order_mass_cancel_request_message);
         packet.emit(hdr.order_mass_cancel_report_message);
         packet.emit(hdr.order_amend_keep_priority_request_message);
         packet.emit(hdr.order_amend_reject_message);
         packet.emit(hdr.limit_query_message);
         packet.emit(hdr.limit_response_message);
-        packet.emit(hdr.limit_response_message_limit_response_message_limit_indicators_group);
+        packet.emit(hdr.limit_response_message_limit_indicators_group);
         packet.emit(hdr.instrument_list_request_message);
         packet.emit(hdr.instrument_list_message);
-        packet.emit(hdr.instrument_list_message_instrument_list_message_related_sym_group);
+        packet.emit(hdr.instrument_list_message_instrument_list_related_sym_group);
         packet.emit(hdr.market_data_request_message);
-        packet.emit(hdr.market_data_request_message_market_data_request_message_related_sym_group);
-        packet.emit(hdr.market_data_request_message_market_data_request_message_m_d_entry_types_group_header);
-        packet.emit(hdr.market_data_request_message_market_data_request_message_m_d_entry_types_group);
+        packet.emit(hdr.market_data_request_message_market_data_request_related_sym_group);
+        packet.emit(hdr.market_data_request_message_md_entry_types_group_header);
+        packet.emit(hdr.market_data_request_message_md_entry_types_group);
         packet.emit(hdr.market_data_request_reject_message);
         packet.emit(hdr.market_data_snapshot_message);
-        packet.emit(hdr.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_bids_group);
-        packet.emit(hdr.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group_header);
-        packet.emit(hdr.market_data_snapshot_message_market_data_snapshot_message_m_d_entries_asks_group);
+        packet.emit(hdr.market_data_snapshot_message_snapshot_md_entries_bids_group);
+        packet.emit(hdr.market_data_snapshot_message_snapshot_md_entries_asks_group_header);
+        packet.emit(hdr.market_data_snapshot_message_snapshot_md_entries_asks_group);
         packet.emit(hdr.market_data_incremental_trade_message);
-        packet.emit(hdr.market_data_incremental_trade_message_market_data_incremental_trade_message_m_d_entries_group);
+        packet.emit(hdr.market_data_incremental_trade_message_trade_md_entries_group);
         packet.emit(hdr.market_data_incremental_book_ticker_message);
-        packet.emit(hdr.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_bids_group);
-        packet.emit(hdr.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group_header);
-        packet.emit(hdr.market_data_incremental_book_ticker_message_market_data_incremental_book_ticker_message_m_d_entries_asks_group);
+        packet.emit(hdr.market_data_incremental_book_ticker_message_book_ticker_md_entries_bids_group);
+        packet.emit(hdr.market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group_header);
+        packet.emit(hdr.market_data_incremental_book_ticker_message_book_ticker_md_entries_asks_group);
         packet.emit(hdr.market_data_incremental_depth_message);
-        packet.emit(hdr.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_bids_group);
-        packet.emit(hdr.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group_header);
-        packet.emit(hdr.market_data_incremental_depth_message_market_data_incremental_depth_message_m_d_entries_asks_group);
+        packet.emit(hdr.market_data_incremental_depth_message_depth_md_entries_bids_group);
+        packet.emit(hdr.market_data_incremental_depth_message_depth_md_entries_asks_group_header);
+        packet.emit(hdr.market_data_incremental_depth_message_depth_md_entries_asks_group);
         packet.emit(hdr.news_message);
     }
 }

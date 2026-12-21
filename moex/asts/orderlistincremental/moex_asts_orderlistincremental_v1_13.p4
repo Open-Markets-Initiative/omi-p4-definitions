@@ -50,7 +50,7 @@ header best_prices_message_t {
     bit<8> num_in_group;
 }
 
-header best_prices_message_best_prices_message_no_m_d_entries_group_t {
+header best_prices_message_best_prices_md_entries_group_t {
     bit<64> mkt_bid_px;
     bit<64> mkt_offer_px;
     bit<64> mkt_bid_size;
@@ -99,13 +99,13 @@ header trade_message_t {
 
 struct metadata_t {
     bit<1> dispatched;
-    bit<8> best_prices_message_best_prices_message_no_m_d_entries_group_remaining;
+    bit<8> best_prices_message_best_prices_md_entries_group_remaining;
 }
 
 struct headers_t {
     market_data_packet_header_t market_data_packet_header;
     best_prices_message_t best_prices_message;
-    best_prices_message_best_prices_message_no_m_d_entries_group_t best_prices_message_best_prices_message_no_m_d_entries_group[MAX_MESSAGES];
+    best_prices_message_best_prices_md_entries_group_t best_prices_message_best_prices_md_entries_group[MAX_MESSAGES];
     order_update_message_t order_update_message;
     order_execution_message_t order_execution_message;
     trade_message_t trade_message;
@@ -133,19 +133,19 @@ parser MoexAstsOrderlistincrementalParser(packet_in packet, out headers_t hdr, i
     state parse_best_prices_message {
         packet.extract(hdr.best_prices_message);
         meta.dispatched = 1;
-        meta.best_prices_message_best_prices_message_no_m_d_entries_group_remaining = hdr.best_prices_message.num_in_group;
-        transition select(meta.best_prices_message_best_prices_message_no_m_d_entries_group_remaining) {
+        meta.best_prices_message_best_prices_md_entries_group_remaining = hdr.best_prices_message.num_in_group;
+        transition select(meta.best_prices_message_best_prices_md_entries_group_remaining) {
             8w0: accept;
-            default: parse_best_prices_message_best_prices_message_no_m_d_entries_group;
+            default: parse_best_prices_message_best_prices_md_entries_group;
         }
     }
 
-    state parse_best_prices_message_best_prices_message_no_m_d_entries_group {
-        packet.extract(hdr.best_prices_message_best_prices_message_no_m_d_entries_group.next);
-        meta.best_prices_message_best_prices_message_no_m_d_entries_group_remaining = meta.best_prices_message_best_prices_message_no_m_d_entries_group_remaining - 1;
-        transition select(meta.best_prices_message_best_prices_message_no_m_d_entries_group_remaining) {
+    state parse_best_prices_message_best_prices_md_entries_group {
+        packet.extract(hdr.best_prices_message_best_prices_md_entries_group.next);
+        meta.best_prices_message_best_prices_md_entries_group_remaining = meta.best_prices_message_best_prices_md_entries_group_remaining - 1;
+        transition select(meta.best_prices_message_best_prices_md_entries_group_remaining) {
             8w0: accept;
-            default: parse_best_prices_message_best_prices_message_no_m_d_entries_group;
+            default: parse_best_prices_message_best_prices_md_entries_group;
         }
     }
 
@@ -204,7 +204,7 @@ control MoexAstsOrderlistincrementalDeparser(packet_out packet, in headers_t hdr
     apply {
         packet.emit(hdr.market_data_packet_header);
         packet.emit(hdr.best_prices_message);
-        packet.emit(hdr.best_prices_message_best_prices_message_no_m_d_entries_group);
+        packet.emit(hdr.best_prices_message_best_prices_md_entries_group);
         packet.emit(hdr.order_update_message);
         packet.emit(hdr.order_execution_message);
         packet.emit(hdr.trade_message);
